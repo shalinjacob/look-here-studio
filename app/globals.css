@@ -254,6 +254,16 @@ input { font: inherit; }
 .tile__foot { margin-top: 10px; }
 .tile__price { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
 
+/* home: fresh-off-the-floor spotlight */
+.fresh { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: center; margin-top: clamp(40px, 5vw, 72px); padding-top: clamp(28px, 4vw, 48px); border-top: 1px solid var(--ink); }
+.fresh__photo { display: block; background: var(--paper-2); }
+.fresh__photo img { display: block; width: 100%; height: auto; }
+.fresh__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; max-width: 46ch; }
+.fresh__tag { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; color: var(--navy); }
+.fresh__title { font-family: var(--display); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.02; font-size: clamp(30px, 4vw, 52px); text-transform: uppercase; margin: 0; }
+.fresh__copy p { font-family: var(--mono); font-size: 14px; color: var(--muted); line-height: 1.7; margin: 0; }
+@media (max-width: 760px) { .fresh { grid-template-columns: 1fr; } }
+
 /* objects preview section */
 .objects__head { display: grid; grid-template-columns: 1fr 3fr; gap: clamp(24px, 5vw, 72px); margin-block: clamp(28px,4vw,56px) clamp(32px,4vw,56px); align-items: start; }
 .objects__title { font-family: var(--display); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.02; font-size: clamp(30px, 4vw, 52px); text-transform: uppercase; }
