@@ -52,16 +52,12 @@ export default function WhyLookHere() {
           </Reveal>
           <Reveal className="why__body why2__body">
             <p>
-              Look Here Studio creates playful objects for the home — mirrors,
-              lights, clocks, wall pieces and small things that bring more
-              personality into everyday spaces.
+              Look Here Studio makes playful objects for the home: mirrors,
+              lights, clocks, wall pieces and small things with personality.
             </p>
             <p>
-              We work with colour, reflection, type, shape and light, using
-              materials like acrylic, metal, mirror and print to make pieces
-              that feel useful, unexpected and a little unnecessary.
+              Useful, unexpected and a little unnecessary. Which is sort of the point.
             </p>
-            <p>Which is sort of the point.</p>
           </Reveal>
 
           <div className="why__cta why2__cta">
