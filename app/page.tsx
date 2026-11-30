@@ -7,7 +7,6 @@ import WhyLookHere from "@/components/sections/WhyLookHere";
 import ObjectsPreview from "@/components/sections/ObjectsPreview";
 import MadeHere from "@/components/sections/MadeHere";
 import CurrentDrop from "@/components/sections/CurrentDrop";
-import NewObjects from "@/components/sections/NewObjects";
 import NewsletterSection from "@/components/sections/NewsletterSection";
 import JsonLd from "@/components/JsonLd";
 import { standardReturnPolicyLd } from "@/lib/structuredData";
@@ -65,7 +64,6 @@ export default function HomePage() {
       <PetParentFeature />
       <WhyLookHere />
       <CurrentDrop />
-      <NewObjects />
       <ObjectsPreview />
       <MadeHere />
       <NewsletterSection />
