@@ -20,7 +20,7 @@ export default function SmallRunsFeature() {
           <span className="slabel__note">SHORT BATCHES.<br />MADE TO ORDER IN BENGALURU.</span>
         </div>
 
-        <div className="objects__head">
+        <div className="objects__head objects__head--wide">
           <h2 className="objects__title">Small runs, ready to order.</h2>
           <p className="objects__intro">
             Fridge magnets, vinyl tees, fabric art and wall decals, cut and

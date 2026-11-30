@@ -277,6 +277,8 @@ input { font: inherit; }
 /* objects preview section */
 .objects__head { display: grid; grid-template-columns: 1fr 3fr; gap: clamp(24px, 5vw, 72px); margin-block: clamp(28px,4vw,56px) clamp(32px,4vw,56px); align-items: start; }
 .objects__title { font-family: var(--display); font-weight: 700; color: var(--ink); letter-spacing: -0.02em; line-height: 1.02; font-size: clamp(30px, 4vw, 52px); text-transform: uppercase; }
+.objects__head--wide { grid-template-columns: 1fr; gap: clamp(14px, 2vw, 24px); }
+.objects__head--wide .objects__intro { max-width: 68ch; }
 .objects__intro { font-family: var(--mono); font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 30ch; }
 .objects__foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; margin-top: clamp(32px,4vw,56px); padding-top: 22px; border-top: 1px solid var(--ink); }
 .objects__foot-links { display: flex; gap: 28px; font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--faint); }
