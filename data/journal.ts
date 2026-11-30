@@ -300,7 +300,7 @@ export const journal: JournalPost[] = [
     excerpt:
       "The most-used object on your table is usually the ugliest. It really doesn't have to be.",
     description:
-      "Coasters stop condensation and heat from leaving rings on wood and stone. Why they matter, what to look for, and why ours are wavy, patterned and cork-backed.",
+      "Coasters stop condensation and heat from leaving rings on wood and stone. Why they matter, what to look for, and why ours are wavy and patterned.",
     readingTime: "",
     answer:
       "Yes. A cold glass drips condensation and a hot mug leaves heat, and either one can leave a pale ring on wood or a mark on stone. A coaster with a soft, absorbent base, like cork, stops that. It also doesn't have to be the ugliest thing on your table.",
@@ -322,14 +322,14 @@ export const journal: JournalPost[] = [
       {
         heading: "What are Look Here coasters like?",
         paras: [
-          "Our [Patterned Coasters](/objects/patterned-coasters) come as a set of four, each 10 × 10 cm with a wavy edge and its own pattern: stripes, checks, ripples, no two the same. They're cast resin with a cork base, so they protect the table and wash clean by hand. {price:patterned-coasters} for the set.",
+          "Our [Patterned Coasters](/objects/patterned-coasters) come in seven wavy-edged patterns (stripes, checks, ripples, dots, daisies and a sunburst), each about 10 × 10 cm. Mix and match a set of 2 ({price:patterned-coasters}), 4 (₹799), 6 (₹1,299) or all 7 (₹1,699).",
           "Small object, bigger day. That's the whole coaster manifesto, and we're standing by it.",
         ],
       },
     ],
     faq: [
       { q: "Do coasters protect wooden tables?", a: "Yes. They stop condensation and heat from leaving rings, especially if the base is cork." },
-      { q: "How do I clean resin coasters?", a: "Hand wash them. The cork base keeps your table safe." },
+      { q: "How do I clean our coasters?", a: "Wipe them with a damp cloth and dry them straight away. Don't soak them." },
       { q: "Are coasters a good housewarming gift?", a: "A good set is: everyone uses them, nobody buys nice ones for themselves. Pair them with [X + O](/objects/x-plus-o) for a coffee-table gift." },
     ],
     products: ["patterned-coasters", "x-plus-o"],
@@ -366,7 +366,7 @@ export const journal: JournalPost[] = [
       {
         heading: "Gift ideas by budget",
         paras: [
-          "Under ₹5,000: [Patterned Coasters](/objects/patterned-coasters) ({price:patterned-coasters}) or [X + O](/objects/x-plus-o) ({price:x-plus-o}). Under ₹10,000: the [Layer Clock](/objects/layer-clock) ({price:layer-clock}), the [Acrylic Lamp](/objects/acrylic-lamp) ({price:acrylic-lamp}) or a [Custom Lightbox](/objects/custom-lightbox) ({price:custom-lightbox}). Statement gifts: the [Pink Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}) or [Love More](/objects/love-more) ({price:love-more}).",
+          "Under ₹5,000: [Patterned Coasters](/objects/patterned-coasters) (a set of two is {price:patterned-coasters}) or [X + O](/objects/x-plus-o) ({price:x-plus-o}). Under ₹10,000: the [Layer Clock](/objects/layer-clock) ({price:layer-clock}), the [Acrylic Lamp](/objects/acrylic-lamp) ({price:acrylic-lamp}) or a [Custom Lightbox](/objects/custom-lightbox) ({price:custom-lightbox}). Statement gifts: the [Pink Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}) or [Love More](/objects/love-more) ({price:love-more}).",
           "Want it done for you? Our [ready-made edits](/gift-guide) put three objects together, at their usual prices.",
         ],
       },
@@ -489,7 +489,7 @@ export const journal: JournalPost[] = [
     ],
     faq: [
       { q: "What is a good gift for the home?", a: "Something they'll see every day but wouldn't buy themselves: a statement clock, a lightbox with their own words, a word panel for a bare wall, or a table game for card night. See our [gift guide](/gift-guide) for more, sorted by budget." },
-      { q: "Is there a gift under ₹5,000?", a: "Yes: [X + O](/objects/x-plus-o) ({price:x-plus-o}) or the [Patterned Coasters](/objects/patterned-coasters) ({price:patterned-coasters} for a set of four)." },
+      { q: "Is there a gift under ₹5,000?", a: "Yes: [X + O](/objects/x-plus-o) ({price:x-plus-o}) or the [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹799)." },
       { q: "How long does an order take?", a: "Every piece is made to order and dispatched within 10 working days. Free shipping on orders over ₹999 (₹599 in Bengaluru)." },
       { q: "Can you add a gift note?", a: "Yes. Tick “This is a gift” in your cart and add a note; we handwrite it on a card." },
       { q: "Can I personalise a gift?", a: "Yes, with the [Custom Lightbox](/objects/custom-lightbox), [Four-Letter Words](/objects/four-letter-words) or the [Pickleball Shadow Box](/objects/pickleball-shadow-box). We confirm the details on WhatsApp before we make it." },

@@ -7,7 +7,6 @@ const SLUGS = [
   "no-insurance-magnet",
   "swan-revolt-magnet",
   "trying-to-get-my-shit-together",
-  "gold-elephant-decals",
 ];
 
 export default function SmallRunsFeature() {
@@ -21,7 +20,7 @@ export default function SmallRunsFeature() {
           <span className="slabel__note">SHORT BATCHES.<br />MADE TO ORDER IN BENGALURU.</span>
         </div>
 
-        <div className="objects__head">
+        <div className="objects__head objects__head--wide">
           <h2 className="objects__title">Small runs, ready to order.</h2>
           <p className="objects__intro">
             Fridge magnets, vinyl tees, fabric art and wall decals, cut and
@@ -30,7 +29,7 @@ export default function SmallRunsFeature() {
           </p>
         </div>
 
-        <div className="tilegrid">
+        <div className="tilegrid tilegrid--three">
           {items.map((p, i) => (
             <ProductTile key={p.slug} product={p} delay={(i % 4) * 60} />
           ))}

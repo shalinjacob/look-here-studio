@@ -209,9 +209,9 @@ export const categories: Category[] = [
     name: "Table decor",
     metaTitle: "Designer Table Decor: Lamp, Coasters & Table Game | Look Here Studio",
     metaDescription:
-      "A fluorescent acrylic table lamp, wavy patterned coasters and a gold-and-marble-look acrylic noughts and crosses set. Made to order in Bengaluru.",
+      "A fluorescent acrylic table lamp, wavy patterned coasters you can mix and match, and a gold-and-marble-look acrylic noughts and crosses set. Made to order in Bengaluru.",
     answer:
-      "For tables and shelves, Look Here Studio makes the [Acrylic Lamp](/objects/acrylic-lamp), a glowing slab of fluorescent orange acrylic ({price:acrylic-lamp}), [Patterned Coasters](/objects/patterned-coasters), four wavy resin coasters with cork bases ({price:patterned-coasters}), and [X + O](/objects/x-plus-o), noughts and crosses in acrylic that looks like brass on marble ({price:x-plus-o}). All made to order in Bengaluru.",
+      "For tables and shelves, Look Here Studio makes the [Acrylic Lamp](/objects/acrylic-lamp), a glowing slab of fluorescent orange acrylic ({price:acrylic-lamp}), [Patterned Coasters](/objects/patterned-coasters), wavy coasters in seven patterns that you can mix and match, in sets from {price:patterned-coasters}, and [X + O](/objects/x-plus-o), noughts and crosses in acrylic that looks like brass on marble ({price:x-plus-o}). All made to order in Bengaluru.",
     sections: [
       {
         heading: "What makes a good coffee-table object?",
@@ -221,9 +221,9 @@ export const categories: Category[] = [
       },
     ],
     faq: [
-      { q: "Is there a good table gift under ₹5,000?", a: "Yes: [Patterned Coasters](/objects/patterned-coasters) ({price:patterned-coasters} for four) or [X + O](/objects/x-plus-o) ({price:x-plus-o})." },
+      { q: "Is there a good table gift under ₹5,000?", a: "Yes: [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹799) or [X + O](/objects/x-plus-o) ({price:x-plus-o})." },
       { q: "Does the Acrylic Lamp come with a bulb?", a: "Yes, a globe bulb is included. It plugs into a regular socket." },
-      { q: "How do I care for the coasters?", a: "Hand wash them. The cork base keeps your table safe." },
+      { q: "Can I choose which coaster patterns I get?", a: "Yes. Choose a set of 2, 4, 6 or 7, and pick exactly which of the seven patterns go in it. A set of 7 is one of each." },
     ],
     products: ["acrylic-lamp", "patterned-coasters", "x-plus-o"],
     posts: ["coasters-deserve-better", "brass-gets-better-when-you-ignore-it", "acrylic-is-not-plastic"],
