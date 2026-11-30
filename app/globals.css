@@ -233,6 +233,7 @@ input { font: inherit; }
    PRODUCT TILE + grids
    ========================================================================== */
 .tilegrid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(24px, 3vw, 48px) clamp(20px, 2.4vw, 40px); }
+.tilegrid--three { grid-template-columns: repeat(3, 1fr); }
 .tilegrid--preview { grid-template-columns: 1.1fr 1fr 1fr; }
 .tile__link { display: block; }
 .tile__frame { position: relative; aspect-ratio: 3 / 4; display: grid; place-items: center; padding: 8%; overflow: hidden; background: transparent; }

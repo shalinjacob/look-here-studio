@@ -7,7 +7,6 @@ const SLUGS = [
   "no-insurance-magnet",
   "swan-revolt-magnet",
   "trying-to-get-my-shit-together",
-  "gold-elephant-decals",
 ];
 
 export default function SmallRunsFeature() {
@@ -30,7 +29,7 @@ export default function SmallRunsFeature() {
           </p>
         </div>
 
-        <div className="tilegrid">
+        <div className="tilegrid tilegrid--three">
           {items.map((p, i) => (
             <ProductTile key={p.slug} product={p} delay={(i % 4) * 60} />
           ))}
