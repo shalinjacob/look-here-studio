@@ -14,6 +14,9 @@ const SHOWN = [
 // 04 / WHY LOOK HERE: centred statement, small thumbnails on top, centred statement below.
 export default function WhyLookHere() {
   const items = SHOWN.map(getProduct).filter((p): p is Product => !!p && !!p.images[0]);
+  // pyramid: rows of 1, 2, 3, 4, 5 … (the last row takes whatever is left)
+  const rows: Product[][] = [];
+  for (let i = 0, n = 1; i < items.length; i += n, n++) rows.push(items.slice(i, i + n));
   return (
     <section className="section" id="why" aria-label="Why Look Here">
       <div className="wrap">
@@ -23,24 +26,26 @@ export default function WhyLookHere() {
         </div>
 
         <div className="why2">
-          <ul className="why2__grid" aria-label="A few things we make">
-            {items.map((p) => (
-              <li key={p.slug}>
-                <Link href={`/objects/${p.slug}`} title={p.name} aria-label={p.name}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={p.images[0]}
-                    alt=""
-                    width={56}
-                    height={56}
-                    loading="lazy"
-                    decoding="async"
-                    style={{ objectFit: p.imageFit === "contain" ? "contain" : "cover" }}
-                  />
-                </Link>
-              </li>
+          <div className="why2__grid" role="list" aria-label="A few things we make">
+            {rows.map((row, r) => (
+              <div className="why2__row" key={r} role="presentation">
+                {row.map((p) => (
+                  <Link key={p.slug} role="listitem" href={`/objects/${p.slug}`} title={p.name} aria-label={p.name}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={p.images[0]}
+                      alt=""
+                      width={56}
+                      height={56}
+                      loading="lazy"
+                      decoding="async"
+                      style={{ objectFit: p.imageFit === "contain" ? "contain" : "cover" }}
+                    />
+                  </Link>
+                ))}
+              </div>
             ))}
-          </ul>
+          </div>
 
           <Reveal as="h2" className="why__head why2__head">
             Objects for the home, designed to be noticed.
