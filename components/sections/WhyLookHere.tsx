@@ -1,22 +1,27 @@
-import Link from "next/link";
 import CTA from "../CTA";
 import Reveal from "../Reveal";
 import { getProduct } from "@/data/products";
-import type { Product } from "@/lib/types";
+import ThumbRotator, { type Thumb } from "./ThumbRotator";
 
-// 13 pieces from across the range
-const SHOWN = [
-  "patterned-coasters", "layer-clock", "pink-wavy-mirror", "acrylic-lamp", "x-plus-o",
-  "four-letter-words", "custom-lightbox", "old-habits", "clear-ledge", "trying-to-get-my-shit-together",
-  "no-insurance-magnet", "tee-custom-pet-parent", "gold-elephant-decals",
+// Shown first (these fill the two rows on load); the rest of the range swaps in over time.
+const FIRST = [
+  "patterned-coasters", "layer-clock", "pink-wavy-mirror", "acrylic-lamp", "x-plus-o", "four-letter-words",
+  "custom-lightbox", "old-habits", "clear-ledge", "trying-to-get-my-shit-together", "no-insurance-magnet", "gold-elephant-decals",
+];
+const MORE = [
+  "layered-wall-clock", "ripple-mirror", "love-more", "slim-led-quote-frame", "smoke-and-feathers", "hearts-and-crosses",
+  "strip-frame", "square-frame", "swan-revolt-magnet", "carnation-wall-stickers", "poppy-wall-stickers", "tee-chic-sheeps",
+  "tee-uninstall-astrology", "cat-nap-print", "chilli-jar-print", "photo-frame-magnet",
 ];
 
-// 03 / WHY LOOK HERE: centred statement, small thumbnails on top, centred statement below.
+// 03 / WHY LOOK HERE
+// Reading order on purpose: headline (what is this place?) -> proof (a changing wall of real
+// products) -> one short line of voice -> a single next step.
 export default function WhyLookHere() {
-  const items = SHOWN.map(getProduct).filter((p): p is Product => !!p && !!p.images[0]);
-  // pyramid: rows of 1, 2, 3, 4, 5 … (the last row takes whatever is left)
-  const rows: Product[][] = [];
-  for (let i = 0, n = 1; i < items.length; i += n, n++) rows.push(items.slice(i, i + n));
+  const pool: Thumb[] = [...FIRST, ...MORE]
+    .map(getProduct)
+    .filter((p): p is NonNullable<typeof p> => !!p && !!p.images[0])
+    .map((p) => ({ slug: p.slug, name: p.name, img: p.images[0], fit: p.imageFit === "contain" ? "contain" : "cover" }));
   return (
     <section className="section" id="why" aria-label="Why Look Here">
       <div className="wrap">
@@ -26,30 +31,12 @@ export default function WhyLookHere() {
         </div>
 
         <div className="why2">
-          <div className="why2__grid" role="list" aria-label="A few things we make">
-            {rows.map((row, r) => (
-              <div className="why2__row" key={r} role="presentation">
-                {row.map((p) => (
-                  <Link key={p.slug} role="listitem" href={`/objects/${p.slug}`} title={p.name} aria-label={p.name}>
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={p.images[0]}
-                      alt=""
-                      width={56}
-                      height={56}
-                      loading="lazy"
-                      decoding="async"
-                      style={{ objectFit: p.imageFit === "contain" ? "contain" : "cover" }}
-                    />
-                  </Link>
-                ))}
-              </div>
-            ))}
-          </div>
-
           <Reveal as="h2" className="why__head why2__head">
             Objects for the home, designed to be noticed.
           </Reveal>
+
+          <ThumbRotator pool={pool} />
+
           <Reveal className="why__body why2__body">
             <p>
               Look Here Studio makes playful objects for the home: mirrors,
