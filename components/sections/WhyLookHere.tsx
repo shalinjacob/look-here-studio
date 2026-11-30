@@ -11,7 +11,7 @@ const SHOWN = [
   "no-insurance-magnet", "tee-custom-pet-parent", "gold-elephant-decals",
 ];
 
-// 04 / WHY LOOK HERE: centred statement, small thumbnails on top, centred statement below.
+// 03 / WHY LOOK HERE: centred statement, small thumbnails on top, centred statement below.
 export default function WhyLookHere() {
   const items = SHOWN.map(getProduct).filter((p): p is Product => !!p && !!p.images[0]);
   // pyramid: rows of 1, 2, 3, 4, 5 … (the last row takes whatever is left)
@@ -21,7 +21,7 @@ export default function WhyLookHere() {
     <section className="section" id="why" aria-label="Why Look Here">
       <div className="wrap">
         <div className="slabel">
-          <span>04 / WHY LOOK HERE</span>
+          <span>03 / WHY LOOK HERE</span>
           <span className="slabel__note">A SMALL STUDIO<br />FOR A BRIGHTER HOME.</span>
         </div>
 
