@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
+import FreshCoasters from "@/components/sections/FreshCoasters";
 import SmallRunsFeature from "@/components/sections/SmallRunsFeature";
 import PetParentFeature from "@/components/sections/PetParentFeature";
 import WhyLookHere from "@/components/sections/WhyLookHere";
@@ -59,6 +60,7 @@ export default function HomePage() {
     <>
       <JsonLd data={orgLd} />
       <Hero />
+      <FreshCoasters />
       <SmallRunsFeature />
       <PetParentFeature />
       <WhyLookHere />
