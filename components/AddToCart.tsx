@@ -34,6 +34,8 @@ export default function AddToCart({ product }: { product: Product }) {
   const variants = product.variants ?? [];
   const [vid, setVid] = useState(variants[0]?.id);
   const [word, setWord] = useState("");
+  // mix-and-match: how many of each design the buyer has put in the pack
+  const [mix, setMix] = useState<Record<string, number>>({});
   const fields = product.personalise ?? [];
   const [values, setValues] = useState<Record<string, string>>(() =>
     Object.fromEntries((product.personalise ?? []).map((f) => [f.id, f.defaultValue ?? ""]))
@@ -58,6 +60,14 @@ export default function AddToCart({ product }: { product: Product }) {
   const captureRef = useRef<(() => Promise<string | null>) | null>(null);
   const [saving, setSaving] = useState(false);
   const v = variants.find((x) => x.id === vid);
+  const mm = product.mixAndMatch;
+  const packSize = mm ? v?.count ?? 1 : 0;
+  const mixTotal = Object.values(mix).reduce((n, c) => n + c, 0);
+  const mixLeft = packSize - mixTotal;
+  const mixLabel = (mm?.designs ?? [])
+    .filter((d) => mix[d.id] > 0)
+    .map((d) => (mix[d.id] > 1 ? `${d.label} ×${mix[d.id]}` : d.label))
+    .join(", ");
   const missing = options.filter((o) => !chosen[o.id]);
   const optionPrice =
     (product.price ?? 0) +
@@ -70,6 +80,7 @@ export default function AddToCart({ product }: { product: Product }) {
       return c ? `${noun(o.legend)}: ${c.label}` : "";
     }),
     v && variants.length > 1 ? `${noun(product.variantLegend ?? "CHOOSE YOUR OPTION")}: ${v.label}` : "",
+    mm && mixLabel ? `patterns: ${mixLabel}` : "",
   ]
     .filter(Boolean)
     .join(", ");
@@ -82,12 +93,14 @@ export default function AddToCart({ product }: { product: Product }) {
     (!!v?.custom && word.trim().length === 0) ||
     fields.some((f) => !(values[f.id] ?? "").trim()) ||
     (needsPhoto && !photoReady) ||
+    (!!mm && mixLeft !== 0) ||
     missing.length > 0;
   // what is still missing, spelled out under the button
   const todo = [
     ...missing.map((o) => o.legend.replace(/^CHOOSE YOUR /, "").toLowerCase()),
     ...fields.filter((f) => !(values[f.id] ?? "").trim()).map((f) => (f.id === "name" ? "pet's name" : "title")),
     ...(needsPhoto && !photoReady ? ["your pet's photo"] : []),
+    ...(mm && mixLeft > 0 ? [`${mixLeft} more ${mixLeft === 1 ? mm.noun : mm.noun + "s"}`] : []),
   ];
 
   const optionsUi = (
@@ -161,6 +174,12 @@ export default function AddToCart({ product }: { product: Product }) {
   function pick(id: string) {
     setVid(id);
     setAdded(false);
+    if (mm) {
+      const n = variants.find((x) => x.id === id)?.count ?? 1;
+      // a pack of everything starts as one of each; otherwise keep the picks that still fit
+      if (n === mm.designs.length) setMix(Object.fromEntries(mm.designs.map((d) => [d.id, 1])));
+      else if (mixTotal > n) setMix({});
+    }
     const img = variants.find((x) => x.id === id)?.image;
     if (img) window.dispatchEvent(new CustomEvent(GALLERY_SHOW, { detail: img }));
   }
@@ -170,6 +189,19 @@ export default function AddToCart({ product }: { product: Product }) {
     setAdded(false);
     const img = options.find((o) => o.id === optionId)?.choices.find((c) => c.id === choiceId)?.image;
     if (img) window.dispatchEvent(new CustomEvent(GALLERY_SHOW, { detail: img }));
+  }
+
+  function bump(id: string, delta: 1 | -1) {
+    const d = mm?.designs.find((x) => x.id === id);
+    if (d?.image && delta > 0) window.dispatchEvent(new CustomEvent(GALLERY_SHOW, { detail: d.image }));
+    setMix((m) => {
+      const cur = m[id] ?? 0;
+      const total = Object.values(m).reduce((n, c) => n + c, 0);
+      if (delta > 0 && total >= packSize) return m;
+      if (delta < 0 && cur === 0) return m;
+      return { ...m, [id]: cur + delta };
+    });
+    setAdded(false);
   }
 
   async function handleAdd() {
@@ -212,6 +244,16 @@ export default function AddToCart({ product }: { product: Product }) {
         label: fields.map((f) => `${f.cartLabel}: ${values[f.id].trim()}`).join(" · "),
         price: product.price!,
         personalised: true,
+      });
+      setAdded(true);
+      return;
+    }
+    if (mm && v) {
+      const first = mm.designs.find((d) => mix[d.id] > 0);
+      addItem(product, 1, {
+        label: `${v.label}: ${mixLabel}`,
+        price: v.price,
+        image: packSize === 1 ? first?.image : v.image,
       });
       setAdded(true);
       return;
@@ -268,6 +310,37 @@ export default function AddToCart({ product }: { product: Product }) {
               <small>We&apos;ll confirm the lettering with you on WhatsApp.</small>
             </label>
           )}
+        </fieldset>
+      )}
+
+      {mm && (
+        <fieldset className="variants mix">
+          <legend className="variants__legend">{mm.legend}</legend>
+          <p className="mix__status" aria-live="polite">
+            {mixLeft > 0
+              ? `Choose ${mixLeft} more ${mixLeft === 1 ? mm.noun : mm.noun + "s"} (${mixTotal} of ${packSize})`
+              : `Your ${packSize === 1 ? mm.noun : `set of ${packSize}`} is ready ✓`}
+          </p>
+          <div className="mix__grid">
+            {mm.designs.map((d) => {
+              const n = mix[d.id] ?? 0;
+              return (
+                <div key={d.id} className={`mix__card${n > 0 ? " is-on" : ""}`}>
+                  {d.image && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img className="mix__img" src={d.image} alt="" width={96} height={96} loading="lazy" />
+                  )}
+                  <span className="mix__name">{d.label}</span>
+                  <span className="mix__ctl">
+                    <button type="button" aria-label={`Remove one ${d.label}`} onClick={() => bump(d.id, -1)} disabled={n === 0}>−</button>
+                    <span aria-live="polite">{n}</span>
+                    <button type="button" aria-label={`Add one ${d.label}`} onClick={() => bump(d.id, 1)} disabled={mixLeft <= 0}>+</button>
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <small className="variants__note">Want two of the same? Tap + twice.</small>
         </fieldset>
       )}
 

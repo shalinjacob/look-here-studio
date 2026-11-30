@@ -41,6 +41,16 @@ export interface ProductVariant {
   image?: string;
   /** customer types their own text (confirmed on WhatsApp) */
   custom?: boolean;
+  /** pack size: with `mixAndMatch`, how many designs the buyer picks */
+  count?: number;
+}
+
+/** pick-your-own-mix: the buyer fills a pack (variant.count) from these designs */
+export interface MixAndMatch {
+  legend: string; // "PICK YOUR PATTERNS"
+  /** singular noun for the item ("coaster") */
+  noun: string;
+  designs: { id: string; label: string; image?: string }[];
 }
 
 export interface QA {
@@ -107,6 +117,8 @@ export interface Product {
   variants?: ProductVariant[];
   /** heading above the variant picker (default "CHOOSE YOUR WORD") */
   variantLegend?: string;
+  /** buyer fills the chosen pack (variant.count) from a list of designs */
+  mixAndMatch?: MixAndMatch;
   /** several independent choices (fit × size × colour); price = price + deltas */
   options?: ProductOption[];
   /** show a size chart on the product page */

@@ -328,27 +328,56 @@ const objectsRaw: Product[] = [
     category: "Table Object",
     subcategory: "Tabletop",
     tags: ["table"],
-    occasions: ["just-because"],
-    shortDescription: "Set of four. Each one a different small argument.",
+    occasions: ["just-because", "housewarming"],
+    shortDescription: "Wavy-edged coasters in seven patterns. Mix and match a set of 2, 4, 6 or all 7.",
     description:
-      "Four wavy-edged coasters, each with its own pattern — stripes, checks, ripples. No two the same, on purpose. The rings your glass leaves actually look good on these.",
-    material: "Cast resin, cork base",
-    finish: "Gloss",
-    colour: "Assorted",
-    dimensions: "4 × (100 × 100 × 8 mm)",
-    price: 3200,
+      "Wavy, wonky and a little bit loud: coasters in seven patterns, from a sunburst and a daisy field to a warped check, polka dots and a blue ripple. Build a set of two, four, six or all seven and choose exactly which patterns go in it. Want two of the same? That's fine too. The rings your glass leaves actually look good on these.",
+    material: "Printed coaster, wavy-edge cut",
+    finish: "Printed",
+    colour: "Seven patterns",
+    dimensions: "Approx. 10 × 10 cm each",
+    price: 449,
     currency: "INR",
-    status: "coming-soon",
-    images: ["/objects/patterned-coasters-v2.webp"],
-    lifestyleImages: ["/lifestyle/patterned-coasters-1.webp"],
+    status: "available",
+    images: [
+      "/coasters/set-of-seven.webp",
+      "/coasters/sunburst.webp",
+      "/coasters/daisy.webp",
+      "/coasters/strawberry-check.webp",
+      "/coasters/lemon-stripe.webp",
+      "/coasters/wonky-check.webp",
+      "/coasters/polka-dot.webp",
+      "/coasters/blue-ripple.webp",
+    ],
+    lifestyleImages: [],
     imageFit: "cover",
+    variantLegend: "CHOOSE YOUR SET",
+    variants: [
+      { id: "two", label: "SET OF 2", note: "₹225 each", price: 449, count: 2 },
+      { id: "four", label: "SET OF 4", note: "₹200 each", price: 799, count: 4 },
+      { id: "six", label: "SET OF 6", note: "₹217 each", price: 1299, count: 6 },
+      { id: "seven", label: "SET OF 7", note: "one of every pattern", price: 1699, count: 7, image: "/coasters/set-of-seven.webp" },
+    ],
+    mixAndMatch: {
+      legend: "PICK YOUR PATTERNS",
+      noun: "coaster",
+      designs: [
+        { id: "sunburst", label: "Sunburst", image: "/coasters/sunburst.webp" },
+        { id: "daisy", label: "Daisy", image: "/coasters/daisy.webp" },
+        { id: "strawberry-check", label: "Strawberry Check", image: "/coasters/strawberry-check.webp" },
+        { id: "lemon-stripe", label: "Lemon Stripe", image: "/coasters/lemon-stripe.webp" },
+        { id: "wonky-check", label: "Wonky Check", image: "/coasters/wonky-check.webp" },
+        { id: "polka-dot", label: "Polka Dot", image: "/coasters/polka-dot.webp" },
+        { id: "blue-ripple", label: "Blue Ripple", image: "/coasters/blue-ripple.webp" },
+      ],
+    },
     leadTime: "Made to order · dispatched within 10 working days",
-    care: "Hand wash. Cork keeps your table safe.",
+    care: "Wipe clean with a damp cloth and dry it. Don't soak.",
     installation: "None. Put a drink on it.",
     featured: false,
     process: STD_PROCESS,
-    seoTitle: "Patterned Coasters: Set of 4 Wavy Resin Coasters",
-    seoDescription: "Four wavy-edged cast-resin coasters with cork bases, no two the same. Coasters deserve better. Made to order, {price}.",
+    seoTitle: "Patterned Coasters: Mix & Match Wavy Coasters from ₹449",
+    seoDescription: "Wavy-edged coasters in seven patterns. Mix and match a set of 2, 4, 6 or 7. Made to order in Bengaluru, from {price}.",
   },
   {
     id: "p024",
@@ -924,7 +953,10 @@ const objectsRaw: Product[] = [
 
 /** Nov 2026: only Small Runs are on sale. Every home object is "Coming soon":
  *  no cart, no WhatsApp ask, no price shown. To open one up, remove it from this map. */
-const objects: Product[] = objectsRaw.map((o) => ({ ...o, status: "coming-soon" as const }));
+const ON_SALE_OBJECTS = ["patterned-coasters"];
+const objects: Product[] = objectsRaw.map((o) =>
+  ON_SALE_OBJECTS.includes(o.slug) ? o : { ...o, status: "coming-soon" as const }
+);
 
 /** everything we sell: home objects + small runs */
 export const products: Product[] = [...objects, ...smallRuns];
