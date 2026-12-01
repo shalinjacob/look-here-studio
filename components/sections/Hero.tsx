@@ -10,19 +10,19 @@ export default function Hero() {
     <section className="hero" aria-label="Look Here Studio">
       <div className="wrap">
         <h1 className="hero__head">
-          SMALL RUNS{" "}
+          OBJECTS FOR{" "}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="hero__inline hero__inline--poppy" src="/small-runs/hero-poppy.webp" width={286} height={488} fetchPriority="high" alt="Red poppy wall sticker" />{" "}
-          FOR FRIDGES,{" "}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hero__inline hero__inline--magnet" src="/small-runs/hero-magnet-insurance.webp" width={700} height={469} fetchPriority="high" alt="You Have A Life, But No Insurance fridge magnet: a pop-art salesman pointing at you" />{" "}
           WALLS,{" "}
           {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img className="hero__inline hero__inline--magnet" src="/small-runs/hero-magnet-insurance.webp" width={700} height={469} fetchPriority="high" alt="You Have A Life, But No Insurance fridge magnet: a pop-art salesman pointing at you" />{" "}
+          TABLES,{" "}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="hero__inline hero__inline--frame" src="/small-runs/hero-fabric-frame.webp" width={863} height={1057} fetchPriority="high" alt="Trying To Get My Shit Together: white vinyl cat on a block-printed fabric, framed" />{" "}
-          TEES{" "}
+          SHELVES{" "}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="hero__inline hero__inline--tee" src="/small-runs/hero-tee.webp" width={963} height={882} fetchPriority="high" alt="Space Cat tee: a black oversized tee with a white astronaut cat print" />{" "}
-          AND DESKS THAT COULD USE A LITTLE MORE YOU.
+          AND EVERYWHERE THAT COULD USE A LITTLE MORE YOU.
         </h1>
 
         <div className="hero__foot">
