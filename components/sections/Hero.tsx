@@ -15,7 +15,7 @@ export default function Hero() {
           <img className="hero__inline hero__inline--frame" src="/art/hero-elephant.webp" width={330} height={440} fetchPriority="high" alt="The Elephant in the Room: an art print of a cobalt-blue elephant in a small terracotta room" />{" "}
           WALLS, TABLES,{" "}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hero__inline hero__inline--set" src="/coasters/hero-set.webp" width={402} height={440} fetchPriority="high" alt="Patterned Coasters: seven wavy-edged coasters in bright patterns" />{" "}
+          <img className="hero__inline hero__inline--coaster" src="/coasters/hero-sunburst.webp" width={390} height={400} fetchPriority="high" alt="Sunburst coaster: orange and peach rays around a circle, with a scalloped edge" />{" "}
           SHELVES AND EVERYWHERE{" "}
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img className="hero__inline hero__inline--clock" src="/objects/hero-layer-clock.webp" width={390} height={440} fetchPriority="high" alt="Layer Clock: square wall clock of stacked wavy layers in terracotta to orange" />{" "}
