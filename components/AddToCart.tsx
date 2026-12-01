@@ -9,6 +9,7 @@ import { SITE_URL } from "@/lib/site";
 import { buildWhatsAppLink, WA_SELECTION_EVENT } from "@/lib/whatsapp";
 import PetTeePreview from "./PetTeePreview";
 import { petText } from "@/lib/petTee";
+import { choiceDelta, priceForPicks } from "@/lib/pricing";
 
 /** pre-filled WhatsApp message for the wishlist: names the object, asks for name + pincode */
 function wishlistMessage(p: Product, selection?: string) {
@@ -69,9 +70,8 @@ export default function AddToCart({ product }: { product: Product }) {
     .map((d) => (mix[d.id] > 1 ? `${d.label} ×${mix[d.id]}` : d.label))
     .join(", ");
   const missing = options.filter((o) => !chosen[o.id]);
-  const optionPrice =
-    (product.price ?? 0) +
-    options.reduce((n, o) => n + (o.choices.find((c) => c.id === chosen[o.id])?.priceDelta ?? 0), 0);
+  const optionPrice = priceForPicks(product, chosen);
+  const pickedIds = Object.values(chosen);
   // tell the site-wide WhatsApp button what's picked ("size: L, colour: Black")
   const noun = (legend: string) => legend.replace(/^CHOOSE YOUR /, "").toLowerCase();
   const pickText = [
@@ -118,9 +118,9 @@ export default function AddToCart({ product }: { product: Product }) {
                 onClick={() => choose(o.id, c.id)}
               >
                 <span className="variants__label">{c.label}</span>
-                {(c.note || c.priceDelta !== undefined) && (
+                {(c.note || c.priceDelta !== undefined || c.deltaWhen) && (
                   <span className="variants__meta">
-                    {[c.note, c.priceDelta !== undefined && formatPrice((product.price ?? 0) + c.priceDelta, product.currency)]
+                    {[c.note, c.deltaWhen ? `+${formatPrice(choiceDelta(c, pickedIds), product.currency)}` : c.priceDelta !== undefined && formatPrice((product.price ?? 0) + c.priceDelta, product.currency)]
                       .filter(Boolean)
                       .join(" · ")}
                   </span>

@@ -854,6 +854,145 @@ const peppercornsPrint: Product = {
   seoDescription: "A two-colour A4 print of peppercorns spilling across the page, red and plum on cream. Print only or framed. Made in Bengaluru, {price}.",
 };
 
+
+// ---- art prints: one artwork, four sizes, three finishes ------------------
+
+const ART_PROCESS: ProcessStep[] = [
+  { step: "01", label: "PICK", note: "your size and finish" },
+  { step: "02", label: "PRINT", note: "colour-printed to size" },
+  { step: "03", label: "TRIM", note: "cut clean" },
+  { step: "04", label: "FRAME", note: "black or wooden frame, if you choose one" },
+  { step: "05", label: "PACK", note: "flat and protected" },
+];
+
+/** A4 print-only price, then the extra for each size and the extra for each frame at that size */
+const ART_PRICE = 599;
+const ART_SIZES = [
+  { id: "a4", label: "A4", note: "21 × 29.7 cm", delta: 0 },
+  { id: "a3", label: "A3", note: "29.7 × 42 cm", delta: 400 },
+  { id: "a2", label: "A2", note: "42 × 59.4 cm", delta: 1200 },
+  { id: "a1", label: "A1", note: "59.4 × 84.1 cm", delta: 2700 },
+];
+const ART_BLACK = { a4: 300, a3: 500, a2: 900, a1: 1600 };
+const ART_WOOD = { a4: 400, a3: 700, a2: 1200, a1: 2100 };
+
+interface ArtPrintSpec {
+  n: number;
+  slug: string;
+  name: string;
+  short: string;
+  blurb: string;
+  desc: string;
+  colour: string;
+  seo: string;
+  /** flat artwork first, then room shots */
+  images: string[];
+}
+
+function artPrint(a: ArtPrintSpec): Product {
+  return {
+    ...base,
+    id: `s${a.n}`,
+    objectNumber: `S${a.n}`,
+    slug: a.slug,
+    name: a.name,
+    shortName: a.short,
+    category: "Small Run",
+    subcategory: "Art print",
+    tags: ["wall", "frame", "art"],
+    occasions: ["just-because", "housewarming"],
+    shortDescription: a.blurb,
+    description: `${a.desc} Choose the print on its own to frame yourself, or have it framed in black or wood, ready to hang. Sizes from A4 up to A1.`,
+    material: "Colour print on paper, optional black or wooden frame",
+    finish: "Printed, with a black or wooden frame if chosen",
+    colour: a.colour,
+    dimensions: "A4 (21 × 29.7 cm) up to A1 (59.4 × 84.1 cm)",
+    price: ART_PRICE,
+    images: a.images,
+    options: [
+      {
+        id: "size",
+        legend: "CHOOSE YOUR SIZE",
+        choices: ART_SIZES.map((z) => ({ id: z.id, label: z.label, note: z.note, priceDelta: z.delta })),
+      },
+      {
+        id: "finish",
+        legend: "CHOOSE YOUR FINISH",
+        choices: [
+          { id: "print", label: "PRINT ONLY", note: "unframed" },
+          { id: "black", label: "BLACK FRAME", note: "ready to hang", deltaWhen: ART_BLACK },
+          { id: "wood", label: "WOODEN FRAME", note: "ready to hang", deltaWhen: ART_WOOD },
+        ],
+      },
+    ],
+    process: ART_PROCESS,
+    care: "Keep out of direct sunlight and away from damp so the colours don't fade. Dust a frame with a dry cloth.",
+    installation: "A framed print hangs from a single nail or screw, or leans on a shelf. An unframed print is yours to frame, tape or pin up.",
+    seoTitle: `${a.name}: Art Print, A4 to A1, Framed or Unframed`,
+    seoDescription: `${a.seo} A4 to A1, print only or in a black or wooden frame. Small run, made to order in Bengaluru, {price}.`,
+  };
+}
+
+const elephantPrint = artPrint({
+  n: 31,
+  slug: "elephant-in-the-room",
+  name: "The Elephant in the Room",
+  short: "Elephant in the Room",
+  blurb: "A huge cobalt elephant, squeezed into a small terracotta room with one wooden chair.",
+  desc: "A cobalt-blue elephant with a sleepy, unimpressed eye fills a small terracotta arch: one wooden chair, a pendant lamp, a barred window onto a banana leaf and a checkerboard floor. It is the elephant in the room, taken literally.",
+  colour: "Cobalt blue, terracotta, cream and black",
+  seo: "A huge cobalt elephant squeezed into a small terracotta room with one wooden chair.",
+  images: ["/art/elephant-in-the-room-art.webp", "/art/elephant-in-the-room-room-1.webp", "/art/elephant-in-the-room-room-2.webp"],
+});
+
+const coconutPrint = artPrint({
+  n: 32,
+  slug: "mermaid-coconut",
+  name: "Mermaid Coconut",
+  short: "Mermaid Coconut",
+  blurb: "A mermaid's tail sticking out of a cracked-open coconut, with a red hibiscus on the table.",
+  desc: "A still life painted with total seriousness: a coconut cracked open like a clam, a pink and silver mermaid's tail poking out of the white flesh, a red hibiscus and a few shards on an oxblood tabletop, against a chartreuse wall.",
+  colour: "Chartreuse, oxblood, coconut brown and pink",
+  seo: "A mermaid's tail in a cracked-open coconut, with a red hibiscus, on chartreuse and oxblood.",
+  images: ["/art/mermaid-coconut-art.webp", "/art/mermaid-coconut-room-1.webp", "/art/mermaid-coconut-room-2.webp"],
+});
+
+const fishPrint = artPrint({
+  n: 33,
+  slug: "fierce-fish",
+  name: "Fierce Fish",
+  short: "Fierce Fish",
+  blurb: "A block-print fish with a zigzag grin, a watchful eye and a big red sun behind it.",
+  desc: "A bold, block-print-style fish built from blue, red and black triangles and scales, with one wide eye, a zigzag of teeth and a big red sun behind its head, on warm cream paper.",
+  colour: "Red, cobalt blue, black and cream",
+  seo: "A block-print-style fish with a zigzag grin and a big red sun, in red, blue and black.",
+  images: ["/art/fierce-fish-art.webp", "/art/fierce-fish-room-1.webp", "/art/fierce-fish-room-2.webp", "/art/fierce-fish-room-3.webp"],
+});
+
+const tigerPrint = artPrint({
+  n: 34,
+  slug: "tongue-out-tiger",
+  name: "Tongue-Out Tiger",
+  short: "Tongue-Out Tiger",
+  blurb: "A swirling tiger in orange, pink and yellow, with its tongue out and every tooth showing.",
+  desc: "A tiger's face painted in loud swirls of orange, hot pink, yellow and black: wide eyes, spotted cheeks, long white whiskers and a big pink tongue hanging out of a mouth full of teeth.",
+  colour: "Orange, hot pink, yellow and black",
+  seo: "A swirling tiger in orange, pink and yellow, tongue out and every tooth showing.",
+  images: ["/art/tongue-out-tiger-art.webp", "/art/tongue-out-tiger-room-1.webp", "/art/tongue-out-tiger-room-2.webp"],
+});
+
+const bananaPrint = artPrint({
+  n: 35,
+  slug: "chilling-banana",
+  name: "Chilling Banana",
+  short: "Chilling Banana",
+  blurb: "A banana plant in sunglasses, sitting in a purple plastic chair against a lilac wall.",
+  desc: "A banana plant in black sunglasses, growing out of a lilac plastic garden chair, with a bunch of green bananas hanging off one leaf. Lilac wall, deep green corner, a long green shadow across a cream floor. Very relaxed.",
+  colour: "Lilac, deep green, leaf green and cream",
+  seo: "A banana plant in sunglasses sitting in a purple plastic chair against a lilac wall.",
+  images: ["/art/chilling-banana-art.webp", "/art/chilling-banana-room-1.webp", "/art/chilling-banana-room-2.webp"],
+});
+
 export const smallRuns: Product[] = [
   framedFabric,
   elephantDecals,
@@ -870,6 +1009,11 @@ export const smallRuns: Product[] = [
   catNapPrint,
   twoChilliesPrint,
   peppercornsPrint,
+  elephantPrint,
+  coconutPrint,
+  fishPrint,
+  tigerPrint,
+  bananaPrint,
   photoFrameMagnet,
   swanMagnet,
   insuranceMagnet,
