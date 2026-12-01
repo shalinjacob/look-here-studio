@@ -98,6 +98,8 @@ export interface Product {
   slug: string;
   name: string;
   shortName: string;
+  /** the artwork's own name, shown in small type under the title */
+  subName?: string;
   category: string; // "Wall Object", "Floor Object", "Table Object"...
   subcategory: string;
   /** filter keys this product answers to */

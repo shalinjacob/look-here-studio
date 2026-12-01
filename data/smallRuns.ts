@@ -881,6 +881,7 @@ interface ArtPrintSpec {
   slug: string;
   name: string;
   short: string;
+  subName?: string;
   blurb: string;
   desc: string;
   colour: string;
@@ -897,6 +898,7 @@ function artPrint(a: ArtPrintSpec): Product {
     slug: a.slug,
     name: a.name,
     shortName: a.short,
+    subName: a.subName,
     category: "Small Run",
     subcategory: "Art print",
     tags: ["wall", "frame", "art"],
@@ -950,6 +952,7 @@ const coconutPrint = artPrint({
   slug: "mermaid-coconut",
   name: "Mermaid Coconut",
   short: "Mermaid Coconut",
+  subName: "Thenga",
   blurb: "A mermaid's tail sticking out of a cracked-open coconut, with a red hibiscus on the table.",
   desc: "A still life painted with total seriousness: a coconut cracked open like a clam, a pink and silver mermaid's tail poking out of the white flesh, a red hibiscus and a few shards on an oxblood tabletop, against a chartreuse wall.",
   colour: "Chartreuse, oxblood, coconut brown and pink",
@@ -962,6 +965,7 @@ const fishPrint = artPrint({
   slug: "fierce-fish",
   name: "Fierce Fish",
   short: "Fierce Fish",
+  subName: "Meen Machine",
   blurb: "A block-print fish with a zigzag grin, a watchful eye and a big red sun behind it.",
   desc: "A bold, block-print-style fish built from blue, red and black triangles and scales, with one wide eye, a zigzag of teeth and a big red sun behind its head, on warm cream paper.",
   colour: "Red, cobalt blue, black and cream",
@@ -974,6 +978,7 @@ const tigerPrint = artPrint({
   slug: "tongue-out-tiger",
   name: "Tongue-Out Tiger",
   short: "Tongue-Out Tiger",
+  subName: "Puli",
   blurb: "A swirling tiger in orange, pink and yellow, with its tongue out and every tooth showing.",
   desc: "A tiger's face painted in loud swirls of orange, hot pink, yellow and black: wide eyes, spotted cheeks, long white whiskers and a big pink tongue hanging out of a mouth full of teeth.",
   colour: "Orange, hot pink, yellow and black",
@@ -986,6 +991,7 @@ const bananaPrint = artPrint({
   slug: "chilling-banana",
   name: "Chilling Banana",
   short: "Chilling Banana",
+  subName: "Vaazha",
   blurb: "A banana plant in sunglasses, sitting in a purple plastic chair against a lilac wall.",
   desc: "A banana plant in black sunglasses, growing out of a lilac plastic garden chair, with a bunch of green bananas hanging off one leaf. Lilac wall, deep green corner, a long green shadow across a cream floor. Very relaxed.",
   colour: "Lilac, deep green, leaf green and cream",
