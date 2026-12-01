@@ -44,6 +44,7 @@ export default function ProductTile({
         <div className="tile__meta">
           <span className="tile__num">{p.objectNumber}</span>
           <h3 className="tile__name">{p.name}</h3>
+          {p.subName && <span className="tile__sub">{p.subName}</span>}
           <span className="tile__cat">{p.category}</span>
           <div className="tile__foot">
             <span className="tile__price">

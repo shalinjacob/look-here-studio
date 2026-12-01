@@ -183,6 +183,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
         <aside className="pdp__info">
           <p className="pdp__num">OBJECT {p.objectNumber}</p>
           <h1 className="pdp__name">{p.name}</h1>
+          {p.subName && <p className="pdp__subname">{p.subName}</p>}
           {descriptor(p) && <p className="pdp__descriptor">{descriptor(p)}</p>}
           <p className="pdp__cat">
             {cats.some((c) => c.name === p.category) ? null : p.category}

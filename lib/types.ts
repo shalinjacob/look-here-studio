@@ -77,6 +77,8 @@ export interface OptionChoice {
   note?: string;
   /** added to the product price (e.g. oversized +300) */
   priceDelta?: number;
+  /** extra rupees that apply only alongside these other choices (choice id -> delta), e.g. a frame that costs more on a bigger print */
+  deltaWhen?: Record<string, number>;
   /** gallery image to jump to when chosen */
   image?: string;
 }
@@ -96,6 +98,8 @@ export interface Product {
   slug: string;
   name: string;
   shortName: string;
+  /** the artwork's own name, shown in small type under the title */
+  subName?: string;
   category: string; // "Wall Object", "Floor Object", "Table Object"...
   subcategory: string;
   /** filter keys this product answers to */

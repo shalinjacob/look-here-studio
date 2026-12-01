@@ -1,4 +1,5 @@
 import { getProduct } from "@/data/products";
+import { allOptionPrices } from "@/lib/pricing";
 
 export interface OrderLineInput {
   slug: string;
@@ -12,11 +13,7 @@ function allowedPrices(slug: string): Set<number> {
   const p = getProduct(slug);
   const out = new Set<number>();
   if (!p || p.price == null) return out;
-  let sums = [p.price];
-  for (const o of p.options ?? []) {
-    sums = sums.flatMap((s) => o.choices.map((c) => s + (c.priceDelta ?? 0)));
-  }
-  sums.forEach((s) => out.add(s));
+  allOptionPrices(p).forEach((s) => out.add(s));
   (p.variants ?? []).forEach((v) => out.add(v.price));
   return out;
 }
