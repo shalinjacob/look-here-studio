@@ -11,13 +11,14 @@ import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { BRAND_NAME, ogImage } from "@/lib/site";
 import type { QA } from "@/lib/types";
 
-export const metadata: Metadata = {
+import { fitMeta } from "@/lib/seo";
+export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/custom" },
   title: { absolute: `Custom Orders From One Piece: Mirrors, Tees, Fabric Art | ${BRAND_NAME}` },
   description:
     "Your idea, made small. Custom vinyl tees, fabric art, mugs and wall decals from a single piece, with quantity discounts from 5. Made by hand in Bengaluru.",
   openGraph: { url: "/custom", images: [ogImage("custom")] },
-};
+});
 
 // Standard starting prices come from the live product data, so this page can
 // never disagree with the shop. Garment printing has no product page: ₹599 is

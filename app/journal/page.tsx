@@ -4,11 +4,14 @@ import { publishedPosts, readingTime } from "@/data/journal";
 import { getProduct } from "@/data/products";
 import type { JournalPost } from "@/lib/types";
 
-export const metadata: Metadata = {
+import { fitMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { pageLd } from "@/lib/structuredData";
+export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/journal" },
   title: { absolute: "Journal: Design, Materials & Gifting Notes | Look Here Studio" },
   description: "Notes from a Bengaluru design studio on acrylic, metal, light, gifting and the occasional small rant.",
-};
+});
 
 // newest first; posts sharing a date fall back to their index number
 const journal = [...publishedPosts].sort((a, b) => b.date.localeCompare(a.date) || b.index.localeCompare(a.index));
@@ -28,6 +31,8 @@ function cover(post: JournalPost) {
 
 export default function JournalPage() {
   return (
+    <>
+      <JsonLd data={pageLd("CollectionPage", { name: "The Look Here Journal", path: "/journal", description: "Answers and guides on home decor, gifting and how our objects are made." })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pagehead" style={{ padding: 0 }}>
         <div className="pagehead__row"><span>JOURNAL</span><span>{journal.length} NOTES</span></div>
@@ -56,5 +61,6 @@ export default function JournalPage() {
         })}
       </div>
     </div>
+    </>
   );
 }

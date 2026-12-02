@@ -8,6 +8,9 @@ import { getProduct, formatPrice } from "@/data/products";
 import { BRAND_NAME } from "@/lib/site";
 import type { Product } from "@/lib/types";
 
+import { fitMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { pageLd } from "@/lib/structuredData";
 export function generateStaticParams() {
   return edits.map((e) => ({ slug: e.slug }));
 }
@@ -16,13 +19,13 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   const e = getEdit(params.slug);
   if (!e) return { title: "Edit not found" };
   const names = editProducts(e).map((p) => p.name).join(", ");
-  return {
+  return fitMeta({
     title: { absolute: `${e.title}: A Ready-Made Gift Edit | ${BRAND_NAME}` },
     description: editComingSoon(e)
       ? `${e.blurb} ${names}: coming soon.`
       : `${e.blurb} ${names}: ${formatPrice(editTotal(e))} together, shipping across India.`,
     alternates: { canonical: `/gift-guide/edits/${e.slug}` },
-  };
+  });
 }
 
 export default function EditPage({ params }: { params: { slug: string } }) {
@@ -32,6 +35,8 @@ export default function EditPage({ params }: { params: { slug: string } }) {
   const options = (e.choose?.from.map(getProduct).filter(Boolean) ?? []) as Product[];
 
   return (
+    <>
+      <JsonLd data={pageLd("CollectionPage", { name: e.title, path: `/gift-guide/edits/${e.slug}`, description: e.title })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pdp__top" style={{ marginBottom: 0 }}>
         <Link href="/gift-guide" className="pdp__back">← GIFT GUIDE</Link>
@@ -59,5 +64,6 @@ export default function EditPage({ params }: { params: { slug: string } }) {
         </p>
       )}
     </div>
+    </>
   );
 }

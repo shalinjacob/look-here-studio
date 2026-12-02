@@ -2,11 +2,14 @@ import type { Metadata } from "next";
 import VideoPlayer from "@/components/VideoPlayer";
 import CTA from "@/components/CTA";
 
-export const metadata: Metadata = {
+import { fitMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { pageLd } from "@/lib/structuredData";
+export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/why-look-here" },
   title: { absolute: "About Look Here Studio: Who We Are and How We Make" },
   description: "A Bengaluru studio that grew out of a signage workshop, now making playful objects for the home in small runs: cut, printed, finished and tested in our own studio.",
-};
+});
 
 const STEPS: [string, string, string][] = [
   ["01", "MATERIAL", "Acrylic, steel, mirror, MDF. We pick the material for what it does with light, not what's cheapest."],
@@ -20,6 +23,8 @@ const STEPS: [string, string, string][] = [
 
 export default function WhyPage() {
   return (
+    <>
+    <JsonLd data={pageLd("AboutPage", { name: "About Look Here Studio", path: "/why-look-here", description: "A Bengaluru studio that grew out of a signage workshop, now making playful objects for the home in small runs." })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pagehead" style={{ padding: 0 }}>
         <div className="pagehead__row"><span>WHY LOOK HERE</span><span>A SMALL STUDIO / FOR A BRIGHTER HOME</span></div>
@@ -114,5 +119,6 @@ export default function WhyPage() {
         </div>
       </section>
     </div>
+    </>
   );
 }

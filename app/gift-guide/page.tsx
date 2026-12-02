@@ -14,12 +14,15 @@ import {
 } from "@/data/products";
 import { edits, editTotal, editComingSoon } from "@/data/edits";
 
-export const metadata: Metadata = {
+import { fitMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { pageLd } from "@/lib/structuredData";
+export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/gift-guide" },
   title: { absolute: "Unique Home Decor Gift Ideas in India | Look Here Studio Gift Guide" },
   description:
     "Housewarming and wedding gifts that aren't another scented candle. Sorted by budget, person and occasion. Gift-wrapped.",
-};
+});
 
 // Budget tiers lead with what can be ordered today (Small Runs); every slug is checked
 // against the catalogue so a retired or unavailable piece drops out instead of going stale.
@@ -83,6 +86,8 @@ const occasions = [
 
 export default function GiftGuidePage() {
   return (
+    <>
+      <JsonLd data={pageLd("CollectionPage", { name: "Gift Guide: Unique Home Decor Gift Ideas", path: "/gift-guide", description: "Housewarming and wedding gifts sorted by budget, person and occasion." })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       {/* hero */}
       <div className="pagehead" style={{ padding: 0 }}>
@@ -213,5 +218,6 @@ export default function GiftGuidePage() {
         </div>
       </div>
     </div>
+    </>
   );
 }
