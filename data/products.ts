@@ -171,9 +171,9 @@ const objectsRaw: Product[] = [
     shortDescription: "For the photobooth strip you never knew where to put.",
     description:
       "A tall brushed-metal frame sized exactly for a photobooth strip. Four small moments, one long object. Finally somewhere to put the good ones.",
-    material: "Brushed stainless steel",
+    material: "Brushed aluminium",
     finish: "Brushed",
-    colour: "Steel",
+    colour: "Aluminium",
     dimensions: "120 × 420 × 15 mm",
     price: 6400,
     currency: "INR",
@@ -186,8 +186,8 @@ const objectsRaw: Product[] = [
     installation: "Keyhole mount, single screw.",
     featured: true,
     process: STD_PROCESS,
-    seoTitle: "Strip Frame: Photobooth Strip Frame in Steel",
-    seoDescription: "A tall brushed stainless-steel frame sized exactly for a photobooth strip. Finally somewhere for the good ones. Made to order, {price}.",
+    seoTitle: "Strip Frame: Photobooth Strip Frame in Aluminium",
+    seoDescription: "A tall brushed-aluminium frame sized exactly for a photobooth strip. Finally somewhere for the good ones. Made to order, {price}.",
   },
   {
     id: "p008",
@@ -424,8 +424,8 @@ const objectsRaw: Product[] = [
     occasions: ["just-because"],
     shortDescription: "A cat, mid-stretch, with a heart cut clean out of it.",
     description:
-      "A single sheet of steel cut into a cat mid-stretch, tail up, with a heart lifted straight out of its middle — so the wall behind becomes the heart. In a matte black that reads as a clean silhouette from across the room. Sentimental, but it refuses to be soppy about it.",
-    material: "Laser-cut steel",
+      "A single sheet of aluminium cut into a cat mid-stretch, tail up, with a heart lifted straight out of its middle — so the wall behind becomes the heart. In a matte black that reads as a clean silhouette from across the room. Sentimental, but it refuses to be soppy about it.",
+    material: "Laser-cut aluminium",
     finish: "Matte black powder-coat",
     colour: "Matte black",
     dimensions: "500 × 460 × 3 mm",
@@ -445,7 +445,7 @@ const objectsRaw: Product[] = [
     featured: false,
     process: STD_PROCESS,
     seoTitle: "Cat Got Your Heart: Black Metal Cat Wall Art",
-    seoDescription: "A laser-cut matte-black steel cat with a heart cut out, so your wall becomes the heart. 50 × 46 cm. Made to order, {price}.",
+    seoDescription: "A laser-cut matte-black aluminium cat with a heart cut out, so your wall becomes the heart. 50 × 46 cm. Made to order, {price}.",
   },
   {
     id: "p033",

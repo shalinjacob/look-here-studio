@@ -192,7 +192,7 @@ export const journal: JournalPost[] = [
     ],
     faq: [
       { q: "Where are Look Here objects made?", a: "In our own studio in Bengaluru: cut, finished, assembled and packed in-house." },
-      { q: "What materials do you laser-cut?", a: "Mostly acrylic (including the brass-look [X + O](/objects/x-plus-o)), steel and MDF, plus wood for frames." },
+      { q: "What materials do you laser-cut?", a: "Mostly acrylic (including the brass-look [X + O](/objects/x-plus-o)), aluminium and MDF, plus wood for frames." },
       { q: "How long does it take to make an object?", a: "Everything is made to order and dispatched within 10 working days of your order being confirmed." },
     ],
     products: ["cat-got-your-heart", "small-planet", "layer-clock"],
