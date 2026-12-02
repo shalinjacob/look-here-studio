@@ -4,6 +4,8 @@
 // loads and these calls are no-ops.
 // ---------------------------------------------------------------------------
 
+import { parseAttribution, type Attribution } from "./attribution";
+
 type Params = Record<string, unknown>;
 
 declare global {
@@ -37,39 +39,47 @@ const META: Partial<Record<AnalyticsEvent, string>> = {
   join_waitlist: "CompleteRegistration", // waitlist + Founding List
 };
 
-const SRC_KEY = "lhs_src";
+const SRC_KEY = "lhs_attr";
 
 /**
- * Detects a visit from ChatGPT (ChatGPT adds utm_source=chatgpt.com to the links it shows;
- * the referrer is the fallback) and remembers it for the rest of the visit, so every
- * later event (add to cart, WhatsApp click, purchase) carries `traffic_source: "chatgpt"`.
- * Returns the remembered source, or "" when there isn't one.
+ * Where this visit came from, remembered for the rest of the visit (sessionStorage) so every
+ * later event (add to cart, checkout, purchase) and the order itself carry it. Explicit utm_*
+ * tags on a page replace what was remembered; a bare referrer only fills an empty memory.
+ * ChatGPT adds utm_source=chatgpt.com to the links it shows, which normalises to "chatgpt".
+ * Returns null when there is none (direct visit).
  */
-export function trafficSource(): string {
-  if (typeof window === "undefined") return "";
+export function getAttribution(): Attribution | null {
+  if (typeof window === "undefined") return null;
   try {
-    const found = window.sessionStorage.getItem(SRC_KEY);
-    if (found) return found;
-    const utm = new URLSearchParams(window.location.search).get("utm_source")?.toLowerCase() ?? "";
-    let host = "";
-    try { host = new URL(document.referrer).hostname; } catch { /* no referrer */ }
-    const fromChatGpt = /(^|\.)chatgpt\.com$|(^|\.)chat\.openai\.com$/.test(host) || utm === "chatgpt.com" || utm === "chatgpt";
-    if (fromChatGpt) {
-      window.sessionStorage.setItem(SRC_KEY, "chatgpt");
-      return "chatgpt";
+    const found = parseAttribution(window.location.href, document.referrer, window.location.hostname);
+    const tagged = new URLSearchParams(window.location.search).has("utm_source") || new URLSearchParams(window.location.search).has("gclid");
+    const saved = window.sessionStorage.getItem(SRC_KEY);
+    if (found && (tagged || !saved)) {
+      window.sessionStorage.setItem(SRC_KEY, JSON.stringify(found));
+      return found;
     }
+    return saved ? (JSON.parse(saved) as Attribution) : null;
   } catch {
     /* storage blocked: no attribution, nothing breaks */
+    return null;
   }
-  return "";
+}
+
+/** just the source name ("chatgpt", "instagram"…), or "" when there is none */
+export function trafficSource(): string {
+  return getAttribution()?.source ?? "";
 }
 
 export function track(event: AnalyticsEvent, params: Params = {}) {
   if (typeof window === "undefined") return;
   try {
     // beacon transport so the hit survives the page handing off to WhatsApp
-    const src = trafficSource();
-    window.gtag?.("event", event, { ...params, ...(src ? { traffic_source: src } : {}), transport_type: "beacon" });
+    const attr = getAttribution();
+    window.gtag?.("event", event, {
+      ...params,
+      ...(attr ? { traffic_source: attr.source, ...(attr.medium ? { traffic_medium: attr.medium } : {}), ...(attr.campaign ? { traffic_campaign: attr.campaign } : {}) } : {}),
+      transport_type: "beacon",
+    });
     const { value, currency } = params;
     const metaEvent = META[event];
     if (metaEvent) window.fbq?.("track", metaEvent, value != null ? { value, currency } : {});

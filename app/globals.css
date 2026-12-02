@@ -1141,3 +1141,19 @@ input { font: inherit; }
 .petfeat__text .objects__intro { max-width: 46ch; }
 .petfeat__zoom { position: absolute; inset: 0; transform: scale(3.1); transform-origin: 50.2% 32.2%; }
 .petfeat__stacker { grid-template-columns: minmax(170px, 250px) 1fr; }
+
+/* /share-links (studio tool) */
+.share { max-width: 880px; display: grid; gap: 20px; }
+.share__title { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(28px,4vw,40px); margin: 0; }
+.share__intro { font-family: var(--mono); font-size: 14px; line-height: 1.7; color: var(--body); margin: 0; max-width: 62ch; }
+.share__controls { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.share__controls label { display: grid; gap: 6px; }
+.share__controls span { font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); }
+.share__controls select, .share__controls input { font-family: var(--mono); font-size: 14px; padding: 11px 12px; border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 0; width: 100%; }
+.share__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.share__row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.share__row > div { min-width: 0; display: grid; gap: 4px; }
+.share__row strong { font-family: var(--mono); font-size: 13px; font-weight: 600; }
+.share__row code { font-family: var(--mono); font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
+.share__row .cta { padding: 11px 18px; flex: none; }
+@media (max-width: 560px) { .share__controls { grid-template-columns: 1fr; } .share__row { flex-direction: column; align-items: stretch; } }
