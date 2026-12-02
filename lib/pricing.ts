@@ -1,4 +1,5 @@
 import type { OptionChoice, Product } from "@/lib/types";
+import { deliveryAllowance } from "@/config/deliveryFee";
 
 // Product price = base price + one delta per option. A choice can also carry
 // `deltaWhen`: extra rupees that apply only alongside certain other choices
@@ -7,20 +8,22 @@ import type { OptionChoice, Product } from "@/lib/types";
 export const choiceDelta = (c: OptionChoice, pickedIds: string[]): number =>
   (c.priceDelta ?? 0) + pickedIds.reduce((n, id) => n + (c.deltaWhen?.[id] ?? 0), 0);
 
-/** price for one pick per option, keyed option id -> choice id */
-export function priceForPicks(p: Pick<Product, "price" | "options">, picks: Record<string, string>): number {
+/** price for one pick per option, keyed option id -> choice id. When the delivery allowance is built
+ *  in (rawPrice is set), the shelf price is worked out first and the allowance goes on the total,
+ *  so a bigger pick can cross into the higher allowance. */
+export function priceForPicks(p: Pick<Product, "price" | "rawPrice" | "options">, picks: Record<string, string>): number {
   const ids = Object.values(picks);
-  return (
-    (p.price ?? 0) +
+  const shelf =
+    (p.rawPrice ?? p.price ?? 0) +
     (p.options ?? []).reduce((n, o) => {
       const c = o.choices.find((x) => x.id === picks[o.id]);
       return n + (c ? choiceDelta(c, ids) : 0);
-    }, 0)
-  );
+    }, 0);
+  return p.rawPrice !== undefined ? shelf + deliveryAllowance(shelf) : shelf;
 }
 
 /** every price the options can add up to (the server accepts only these) */
-export function allOptionPrices(p: Pick<Product, "price" | "options">): Set<number> {
+export function allOptionPrices(p: Pick<Product, "price" | "rawPrice" | "options">): Set<number> {
   const out = new Set<number>();
   if (p.price == null) return out;
   let combos: Record<string, string>[] = [{}];

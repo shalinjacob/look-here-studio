@@ -12,6 +12,10 @@ export interface Customer {
 
 export const EMPTY_CUSTOMER: Customer = { name: "", phone: "", email: "", address: "", city: "", pincode: "" };
 
+/** obvious placeholder numbers (all one digit, or the keyboard run 9876543210): Razorpay rejects them
+ *  and then asks the customer for their mobile again, and nobody can reach us on them anyway */
+export const isPlaceholderPhone = (digits: string) => /^(\d)\1{9}$/.test(digits) || digits === "9876543210" || digits === "9123456789";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** returns the cleaned customer, or { error } naming the first problem */
@@ -26,6 +30,7 @@ export function cleanCustomer(raw: Partial<Customer> | undefined): { ok: true; v
 
   if (name.length < 2) return { ok: false, error: "Add your name." };
   if (!/^[6-9]\d{9}$/.test(digits)) return { ok: false, error: "Add a 10-digit mobile number." };
+  if (isPlaceholderPhone(digits)) return { ok: false, error: "Add your real mobile number. We send delivery updates to it." };
   if (!EMAIL_RE.test(email)) return { ok: false, error: "Add a valid email so we can send your receipt." };
   if (address.length < 6) return { ok: false, error: "Add your full delivery address." };
   if (!/^\d{6}$/.test(pincode)) return { ok: false, error: "Add a 6-digit pincode." };

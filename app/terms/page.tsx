@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EMAIL, BRAND_NAME } from "@/lib/site";
-import { FLAT_SHIPPING_FEE } from "@/config/shipping";
+import { FLAT_SHIPPING_FEE, FREE_SHIPPING_MIN, SHIPPING_IN_PRICE } from "@/config/shipping";
 import { formatPrice } from "@/data/products";
 
 // DRAFT. OWNER + legal review required: legal entity, GST wording, governing law.
@@ -55,10 +55,9 @@ export default function TermsPage() {
 
           <h2>Shipping</h2>
           <p>
-            We ship within India only. Shipping is free on orders of ₹999 and over. Below that, a flat
-            {formatPrice(FLAT_SHIPPING_FEE)} delivery charge, the same all over India, is included
-            in your total at checkout. Large or heavy pieces carry an additional per-piece handling
-            charge, which still applies on orders that qualify for free shipping.
+            We ship within India only. {SHIPPING_IN_PRICE
+              ? "Shipping is free: delivery is built into the price of each object, so your total does not change at checkout."
+              : `Shipping is free on orders of ${formatPrice(FREE_SHIPPING_MIN)} and over. Below that, a flat ${formatPrice(FLAT_SHIPPING_FEE)} delivery charge, the same all over India, is included in your total at checkout.`}{SHIPPING_IN_PRICE ? "" : " Large or heavy pieces carry an additional per-piece handling charge, which still applies on orders that qualify for free shipping."}
           </p>
 
           <h2>Returns, damage and custom pieces</h2>

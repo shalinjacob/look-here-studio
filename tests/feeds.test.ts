@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { feedItems, feedXml } from "../lib/feedItems";
-import { FLAT_SHIPPING_FEE, FREE_SHIPPING_MIN } from "../config/shipping";
+import { CHECKOUT_FEE, FREE_SHIPPING_MIN } from "../config/shipping";
 import { canOrderNow, products } from "../data/products";
 
 const items = feedItems();
@@ -29,7 +29,7 @@ test("price-changing variants become one row each, linking to that variant", () 
 });
 test("shipping: flat fee below the free minimum, free above", () => {
   const cheap = items.find((i) => i.price < FREE_SHIPPING_MIN && i.path.includes("magnet"))!;
-  assert.equal(cheap.shipping, FLAT_SHIPPING_FEE);
+  assert.equal(cheap.shipping, CHECKOUT_FEE);
   const dear = items.find((i) => i.price >= FREE_SHIPPING_MIN && !i.path.includes("?"))!;
   assert.equal(dear.shipping, 0);
 });

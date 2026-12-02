@@ -8,7 +8,7 @@ import WaLink from "@/components/WaLink";
 import { ONLINE_PAYMENT } from "@/lib/site";
 import RazorpayButton from "./RazorpayButton";
 import { setDelivery, useDelivery } from "@/lib/deliveryStore";
-import { orderShipping, localOnlyBlocked, FLAT_SHIPPING_FEE } from "@/config/shipping";
+import { orderShipping, localOnlyBlocked, SHIPPING_SHORT, SHIPPING_IN_PRICE, orderTotal } from "@/config/shipping";
 
 // Slide-over cart. Handles qty change, remove, subtotal, and a WhatsApp request.
 
@@ -147,6 +147,15 @@ export default function CartDrawer() {
                     </p>
                   )}
                 </>
+              ) : SHIPPING_IN_PRICE ? (
+                // delivery is already in every price, so the total is known without a pincode
+                <>
+                  <div className="drawer__subtotal drawer__total">
+                    <span>TOTAL · FREE SHIPPING</span>
+                    <span>{formatPrice(orderTotal(delivery.pincode, lines, subtotal) ?? subtotal, currency)}</span>
+                  </div>
+                  <p className="drawer__note">Delivery is already included in the prices.</p>
+                </>
               ) : (
                 <>
                   <div className="drawer__subtotal">
@@ -197,7 +206,7 @@ export default function CartDrawer() {
                 </WaLink>
               </p>
               <div className="drawer__fine">
-                <p>Made to order · dispatched within 10 working days · Free shipping over ₹999, flat {formatPrice(FLAT_SHIPPING_FEE)} below that</p>
+                <p>Made to order · dispatched within 10 working days · {SHIPPING_SHORT}</p>
                 <p>
                   7-day returns on unused standard objects; personalised pieces are final sale.{" "}
                   <Link href="/shipping-returns" onClick={closeCart}>Shipping &amp; returns</Link>

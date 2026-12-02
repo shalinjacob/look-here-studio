@@ -1,7 +1,7 @@
 import type { Product } from "./types";
 import { isFinalSale, isPurchasable } from "@/data/products";
 import { SITE_URL, WISHLIST_MODE } from "./site";
-import { DEFAULT_ZONE, FREE_SHIPPING_MIN } from "@/config/shipping";
+import { DEFAULT_ZONE, FREE_SHIPPING_MIN, SHIPPING_IN_PRICE } from "@/config/shipping";
 
 // ---------------------------------------------------------------------------
 // Values for Google Search / AI-assistant structured data. Product pages carry Product
@@ -67,7 +67,6 @@ export const finalSaleReturnPolicyLd = (p: Product) =>
 
 /**
  * Shipping for every Offer: free over the minimum, otherwise the standard per-order fee.
- * (Large pieces carry a handling fee, shown in the cart.)
  * Handling time mirrors "dispatched within 10 working days".
  */
 export const shippingDetailsLd = () => {
@@ -76,6 +75,17 @@ export const shippingDetailsLd = () => {
     "@type": "ShippingDeliveryTime",
     handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 10, unitCode: "DAY" },
   };
+  // delivery is built into the price: one free-shipping offer, no order-value condition
+  if (SHIPPING_IN_PRICE) {
+    return [
+      {
+        "@type": "OfferShippingDetails",
+        shippingRate: { "@type": "MonetaryAmount", value: 0, currency: "INR" },
+        shippingDestination: destination,
+        deliveryTime,
+      },
+    ];
+  }
   return [
     {
       "@type": "OfferShippingDetails",

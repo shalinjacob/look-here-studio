@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { estimateDelivery } from "../lib/delivery";
+import { CHECKOUT_FEE, FREE_SHIPPING_MIN } from "../config/shipping";
+import { SHIPPING_IN_PRICE } from "../config/deliveryFee";
 
 const item = { slug: "x-unlisted", price: 499 };
 // Mon 2 Nov 2026, 10:00 IST
@@ -12,8 +14,8 @@ test("invalid pincode gives no estimate", () => {
 test("Bengaluru: fee, toFree and a dated window after dispatch", () => {
   const e = estimateDelivery("560001", item, at)!;
   assert.equal(e.zone, "Bengaluru");
-  assert.equal(e.fee, 99);
-  assert.equal(e.toFree, 500);
+  assert.equal(e.fee, CHECKOUT_FEE);
+  assert.equal(e.toFree, SHIPPING_IN_PRICE ? 0 : FREE_SHIPPING_MIN - item.price);
   assert.ok(e.dispatchBy > "2026-11-02");
   assert.ok(e.from > e.dispatchBy && e.to >= e.from);
 });
