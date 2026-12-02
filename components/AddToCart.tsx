@@ -53,6 +53,15 @@ export default function AddToCart({ product }: { product: Product }) {
       if (name || who) setValues((v) => ({ ...v, ...(name ? { name: name.slice(0, 12) } : {}), ...(who ? { who: who.slice(0, 10) } : {}) }));
     } catch {}
   }, [product.livePreview]);
+  // arriving from a shopping feed / shared link: ?variant=<id> pre-selects that variant
+  useEffect(() => {
+    try {
+      const want = new URLSearchParams(window.location.search).get("variant");
+      if (want && want !== variants[0]?.id && variants.some((x) => x.id === want && !x.custom)) pick(want);
+    } catch {}
+    // once, on arrival
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   const options = product.options ?? [];
   const [chosen, setChosen] = useState<Record<string, string>>(() =>
     Object.fromEntries(options.filter((o) => !o.required).map((o) => [o.id, o.choices[0].id]))
