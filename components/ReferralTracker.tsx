@@ -8,8 +8,7 @@ export default function ReferralTracker() {
   useEffect(() => {
     try {
       if (window.sessionStorage.getItem("lhs_src_sent")) return;
-      const src = trafficSource();
-      if (!src) return;
+      if (trafficSource() !== "chatgpt") return;
       window.sessionStorage.setItem("lhs_src_sent", "1");
       track("ai_referral", { landing_page: window.location.pathname });
     } catch {

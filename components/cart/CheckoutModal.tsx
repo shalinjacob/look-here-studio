@@ -7,7 +7,7 @@ import { setDelivery, useDelivery } from "@/lib/deliveryStore";
 import { orderShipping } from "@/config/shipping";
 import { formatPrice } from "@/data/products";
 import type { CartLine } from "./CartContext";
-import { track, trafficSource, gaItem, oaiMeasure } from "@/lib/analytics";
+import { track, getAttribution, gaItem, oaiMeasure } from "@/lib/analytics";
 
 declare global {
   interface Window {
@@ -110,7 +110,7 @@ export default function CheckoutModal({
           customer: who.value,
           gift,
           giftNote,
-          source: trafficSource() || undefined,
+          attribution: getAttribution() ?? undefined,
         }),
       });
       const order = await res.json();
