@@ -11,6 +11,7 @@ import Faq from "@/components/Faq";
 import ProductTile from "@/components/ProductTile";
 import type { Product } from "@/lib/types";
 
+import { fitMeta } from "@/lib/seo";
 export function generateStaticParams() {
   return journal.map((p) => ({ slug: p.slug }));
 }
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const post = getPost(params.slug);
   if (!post) return { title: "Note not found" };
-  return {
+  return fitMeta({
     title: post.metaTitle ?? post.title,
     description: post.description ?? post.excerpt,
     alternates: { canonical: `/journal/${post.slug}` },
@@ -31,7 +32,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       ...(post.updated ? { modifiedTime: post.updated } : {}),
       images: [ogImage("home")],
     },
-  };
+  });
 }
 
 function fmt(d: string) {

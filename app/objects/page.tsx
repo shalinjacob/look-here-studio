@@ -4,15 +4,20 @@ import { homeObjects as products } from "@/data/products";
 import { categories } from "@/data/categories";
 import Link from "next/link";
 
-export const metadata: Metadata = {
+import { fitMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { pageLd } from "@/lib/structuredData";
+export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/objects" },
   title: { absolute: "Shop Home Decor Objects: Mirrors, Clocks, Wall Art | Look Here Studio" },
   description:
     "Every Look Here object: wall clocks, wavy mirrors, LED wall art, frames and table pieces. Made to order in Bengaluru, shipping across India.",
-};
+});
 
 export default function ObjectsPage() {
   return (
+    <>
+      <JsonLd data={pageLd("CollectionPage", { name: "Shop Home Decor Objects", path: "/objects", description: "Mirrors, clocks, wall art and small runs, made to order in Bengaluru." })} />
     <section className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pagehead" style={{ padding: 0 }}>
         <div className="pagehead__row">
@@ -31,5 +36,6 @@ export default function ObjectsPage() {
       </nav>
       <CatalogueGrid products={products} />
     </section>
+    </>
   );
 }

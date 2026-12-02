@@ -2,18 +2,23 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { EMAIL, BRAND_NAME } from "@/lib/site";
 
+import { fitMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { pageLd } from "@/lib/structuredData";
 // DRAFT. OWNER + legal review required (e.g. against India's Digital Personal
 // Data Protection Act, 2023). OWNER: legal entity name + registered address.
 const UPDATED = "6 October 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/privacy" },
   title: { absolute: `Privacy Policy | ${BRAND_NAME}` },
   description: "How Look Here Studio collects, uses and protects your personal data when you browse, sign up or order.",
-};
+});
 
 export default function PrivacyPage() {
   return (
+    <>
+      <JsonLd data={pageLd("WebPage", { name: "Privacy Policy", path: "/privacy", description: "How Look Here Studio handles your data." })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pagehead" style={{ padding: 0 }}>
         <div className="pagehead__row"><span>PRIVACY</span><span>DRAFT</span></div>
@@ -83,5 +88,6 @@ export default function PrivacyPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

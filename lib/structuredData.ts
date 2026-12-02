@@ -48,8 +48,8 @@ const teeExchangeLd = {
   },
 };
 
-/** custom/personalised pieces are final sale and tees are exchange-only, so
- *  their Offer overrides the store policy rather than inheriting one it doesn't allow */
+/** the return policy for one product's Offer: final sale for custom/personalised pieces, size
+ *  exchange for tees, the 7-day store policy for everything else */
 export const finalSaleReturnPolicyLd = (p: Product) =>
   isFinalSale(p)
     ? {
@@ -63,7 +63,9 @@ export const finalSaleReturnPolicyLd = (p: Product) =>
       }
     : p.sizeChart
     ? teeExchangeLd
-    : {};
+    : // standard objects: the 7-day return policy goes on the Offer itself (a reference to the
+      // #store node on another page isn't something Google follows for return policies)
+      { hasMerchantReturnPolicy: standardReturnPolicyLd };
 
 /**
  * Shipping for every Offer: free over the minimum, otherwise the standard per-order fee.
@@ -109,3 +111,20 @@ export const shippingDetailsLd = () => {
     },
   ];
 };
+
+/** schema.org page markup (AboutPage, ContactPage, CollectionPage, WebPage) tied to the store and the site */
+export const pageLd = (
+  type: "AboutPage" | "ContactPage" | "CollectionPage" | "WebPage",
+  page: { name: string; path: string; description: string },
+  extra: Record<string, unknown> = {}
+) => ({
+  "@context": "https://schema.org",
+  "@type": type,
+  name: page.name,
+  url: `${SITE_URL}${page.path}`,
+  description: page.description,
+  isPartOf: { "@id": `${SITE_URL}/#website` },
+  about: { "@id": `${SITE_URL}/#store` },
+  inLanguage: "en-IN",
+  ...extra,
+});

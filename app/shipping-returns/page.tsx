@@ -6,20 +6,25 @@ import { FLAT_SHIPPING_FEE, FREE_SHIPPING_MIN, SHIPPING_IN_PRICE } from "@/confi
 import { formatPrice } from "@/data/products";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
+import { fitMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { pageLd } from "@/lib/structuredData";
 // Keep in step with the return-policy structured data in lib/structuredData.ts.
 
-export const metadata: Metadata = {
+export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/shipping-returns" },
   title: { absolute: "Shipping & Returns: India-Wide Delivery | Look Here Studio" },
   description:
     "Free shipping across India. Made to order and dispatched within 10 working days. 7-day returns on unused standard objects; damage replaced or refunded.",
-};
+});
 
 const WA = buildWhatsAppLink({ text: "Hi Look Here Studio! I need help with an order: " });
 const WA_DISPLAY = "+91 93806 70901";
 
 export default function ShippingReturnsPage() {
   return (
+    <>
+      <JsonLd data={pageLd("WebPage", { name: "Shipping and Returns", path: "/shipping-returns", description: "Free shipping across India, dispatch within 10 working days, 7-day returns on unused standard objects." })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pagehead" style={{ padding: 0 }}>
         <div className="pagehead__row"><span>SHIPPING &amp; RETURNS</span><span>INDIA-WIDE</span></div>
@@ -102,5 +107,6 @@ export default function ShippingReturnsPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

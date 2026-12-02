@@ -5,6 +5,7 @@ import { getProduct } from "@/data/products";
 import { ogImage } from "@/lib/site";
 import CategoryView from "@/components/CategoryView";
 
+import { fitMeta } from "@/lib/seo";
 // Small Runs sub-pages (/small-runs/wall-decals, …). Only sub-categories whose
 // parent is "small-runs" exist.
 export const dynamicParams = false;
@@ -21,12 +22,12 @@ export function generateMetadata({ params }: { params: { sub: string } }): Metad
   const c = find(params.sub);
   if (!c) return {};
   const first = getProduct(c.products[0]);
-  return {
+  return fitMeta({
     title: { absolute: c.metaTitle },
     description: c.metaDescription,
     alternates: { canonical: categoryPath(c) },
     openGraph: { title: c.metaTitle, description: c.metaDescription, url: categoryPath(c), images: [ogImage(first?.slug ?? "home")] },
-  };
+  });
 }
 
 export default function SmallRunsSubPage({ params }: { params: { sub: string } }) {

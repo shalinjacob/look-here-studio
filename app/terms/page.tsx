@@ -4,17 +4,22 @@ import { EMAIL, BRAND_NAME } from "@/lib/site";
 import { FLAT_SHIPPING_FEE, FREE_SHIPPING_MIN, SHIPPING_IN_PRICE } from "@/config/shipping";
 import { formatPrice } from "@/data/products";
 
+import { fitMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { pageLd } from "@/lib/structuredData";
 // DRAFT. OWNER + legal review required: legal entity, GST wording, governing law.
 const UPDATED = "23 November 2026";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/terms" },
   title: { absolute: `Terms of Sale | ${BRAND_NAME}` },
   description: "The terms for ordering made-to-order objects from Look Here Studio: pricing, personalisation, shipping in India and returns.",
-};
+});
 
 export default function TermsPage() {
   return (
+    <>
+      <JsonLd data={pageLd("WebPage", { name: "Terms", path: "/terms", description: "Terms of sale for Look Here Studio orders." })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pagehead" style={{ padding: 0 }}>
         <div className="pagehead__row"><span>TERMS</span><span>DRAFT</span></div>
@@ -105,5 +110,6 @@ export default function TermsPage() {
         </div>
       </div>
     </div>
+    </>
   );
 }

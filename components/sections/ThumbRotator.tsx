@@ -80,7 +80,7 @@ export default function ThumbRotator({ pool }: { pool: Thumb[] }) {
           className={`rot__tile${fading === i ? " is-fading" : ""}`}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={p.img} alt="" width={104} height={104} loading={i < COLS ? "eager" : "lazy"} decoding="async" style={{ objectFit: p.fit }} />
+          <img src={p.img} alt={p.name} width={104} height={104} loading={i < COLS ? "eager" : "lazy"} decoding="async" style={{ objectFit: p.fit }} />
         </Link>
       ))}
     </div>

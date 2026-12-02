@@ -8,6 +8,9 @@ import { getProduct, formatPrice, isComingSoon } from "@/data/products";
 import { ogImage } from "@/lib/site";
 import { altFor } from "@/data/images";
 
+import { fitMeta } from "@/lib/seo";
+import JsonLd from "@/components/JsonLd";
+import { pageLd } from "@/lib/structuredData";
 export function generateStaticParams() {
   return collections.map((c) => ({ slug: c.slug }));
 }
@@ -17,12 +20,12 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   if (!c) return { title: "Collection not found" };
   const first = getProduct(c.productSlugs[0]);
   const description = c.seoDescription.replace("{price}", first && isComingSoon(first) ? "Coming soon" : formatPrice(first?.price ?? null));
-  return {
+  return fitMeta({
     title: { absolute: c.seoTitle },
     description,
     alternates: { canonical: `/collections/${c.slug}` },
     openGraph: { title: c.seoTitle, description, url: `/collections/${c.slug}`, images: [ogImage(c.slug)] },
-  };
+  });
 }
 
 export default function CollectionPage({ params }: { params: { slug: string } }) {
@@ -33,6 +36,8 @@ export default function CollectionPage({ params }: { params: { slug: string } })
   >[];
 
   return (
+    <>
+      <JsonLd data={pageLd("CollectionPage", { name: c.name, path: `/collections/${c.slug}`, description: c.seoDescription ?? c.name })} />
     <article>
       {/* hero */}
       <section className="drop" aria-label={c.name}>
@@ -77,5 +82,6 @@ export default function CollectionPage({ params }: { params: { slug: string } })
         </div>
       </section>
     </article>
+    </>
   );
 }

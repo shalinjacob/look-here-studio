@@ -24,6 +24,7 @@ import { SITE_URL, BRAND_NAME, ogImage } from "@/lib/site";
 import { altFor } from "@/data/images";
 import { gaItem } from "@/lib/analytics";
 import { SKU, schemaAvailability, finalSaleReturnPolicyLd, shippingDetailsLd } from "@/lib/structuredData";
+import { fitMeta } from "@/lib/seo";
 import {
   products,
   getProduct,
@@ -52,7 +53,7 @@ export function generateStaticParams() {
 export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
   const p = getProduct(params.slug);
   if (!p) return { title: "Object not found" };
-  return {
+  return fitMeta({
     title: { absolute: `${p.seoTitle} | ${BRAND_NAME}` },
     description: metaDescription(p),
     alternates: { canonical: `/objects/${p.slug}` },
@@ -63,7 +64,7 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
       images: [ogImage(p.slug)],
     },
     twitter: { card: "summary_large_image", images: [`/og/${p.slug}.jpg`] },
-  };
+  });
 }
 
 export default function ProductPage({ params }: { params: { slug: string } }) {

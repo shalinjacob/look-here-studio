@@ -7,12 +7,13 @@ import { BRAND_NAME } from "@/lib/site";
 import JsonLd from "@/components/JsonLd";
 import Faq from "@/components/Faq";
 
-export const metadata: Metadata = {
+import { fitMeta } from "@/lib/seo";
+export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/faq" },
   title: { absolute: `FAQ: Ordering, Delivery, Returns & Gifting | ${BRAND_NAME}` },
   description:
-    "How ordering on WhatsApp works, delivery times across India, returns, personalisation and gifting at Look Here Studio, Bengaluru. Quick, straight answers.",
-};
+    "How ordering and online payment work, delivery times across India, returns, personalisation and gifting at Look Here Studio, Bengaluru. Quick, straight answers.",
+});
 
 export default function FaqPage() {
   return (
