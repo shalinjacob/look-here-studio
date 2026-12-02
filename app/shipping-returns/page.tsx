@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import CTA from "@/components/CTA";
 import { EMAIL, WHATSAPP_NUMBER } from "@/lib/site";
-import { FLAT_SHIPPING_FEE, FREE_SHIPPING_MIN } from "@/config/shipping";
+import { FLAT_SHIPPING_FEE, FREE_SHIPPING_MIN, SHIPPING_IN_PRICE } from "@/config/shipping";
 import { formatPrice } from "@/data/products";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/shipping-returns" },
   title: { absolute: "Shipping & Returns: India-Wide Delivery | Look Here Studio" },
   description:
-    "Free shipping across India over ₹999. Made to order and dispatched within 10 working days. 7-day returns on unused standard objects; damage replaced or refunded.",
+    "Free shipping across India. Made to order and dispatched within 10 working days. 7-day returns on unused standard objects; damage replaced or refunded.",
 };
 
 const WA = buildWhatsAppLink({ text: "Hi Look Here Studio! I need help with an order: " });
@@ -25,7 +25,7 @@ export default function ShippingReturnsPage() {
         <div className="pagehead__row"><span>SHIPPING &amp; RETURNS</span><span>INDIA-WIDE</span></div>
         <h1 className="pagehead__title">Getting it to you. And back, if it has to.</h1>
         <p className="pagehead__sub">
-          The short version: shipping is free on orders of ₹999 and over, and below that your delivery is included in the total you see at checkout. Everything is
+          The short version: shipping is free across India, and delivery is already built into the price you see. Everything is
           dispatched within 10 working days, unused standard objects can come back within 7 days, and anything that
           arrives damaged gets replaced or refunded.
         </p>
@@ -35,8 +35,14 @@ export default function ShippingReturnsPage() {
         <div className="article__body policy">
           <h2>Shipping</h2>
           <ul>
-            <li><strong>Free shipping on orders of {formatPrice(FREE_SHIPPING_MIN)} and over</strong> across India. Below that, delivery is one flat {formatPrice(FLAT_SHIPPING_FEE)} per order, the same everywhere in India and already included in the total you see in the cart, so there&apos;s no surprise at the end.</li>
-            <li>Large or heavy pieces (mirrors, larger frames and wall art) carry an additional handling fee per piece, added automatically in your cart. This applies even when the order qualifies for free shipping.</li>
+            {SHIPPING_IN_PRICE ? (
+              <li><strong>Free shipping across India.</strong> Delivery is built into the price of each object, so the total you see in the cart is the total you pay. There&apos;s no surprise at the end.</li>
+            ) : (
+              <li><strong>Free shipping on orders of {formatPrice(FREE_SHIPPING_MIN)} and over</strong> across India. Below that, delivery is one flat {formatPrice(FLAT_SHIPPING_FEE)} per order, the same everywhere in India and already included in the total you see in the cart, so there&apos;s no surprise at the end.</li>
+            )}
+            {!SHIPPING_IN_PRICE && (
+              <li>Large or heavy pieces (mirrors, larger frames and wall art) carry an additional handling fee per piece, added automatically in your cart. This applies even when the order qualifies for free shipping.</li>
+            )}
             <li>Every object is <strong>made to order, and dispatched within 10 working days</strong> of your order being confirmed.</li>
             <li>Once your order ships, we send you the courier and tracking details on WhatsApp or email.</li>
             <li>Everything is packed corners-first, with acrylic and mirrors in protective film. Peel it off when it reaches you.</li>

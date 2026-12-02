@@ -11,7 +11,7 @@ Both refresh on every deploy and list only what can be ordered right now. Price-
 
 ## 0. Before you submit anything (15 minutes)
 
-- [ ] **Confirm the shipping fee.** The ₹99 flat fee (`FLAT_SHIPPING_FEE` in `config/shipping.ts`) is a placeholder. Get Shiprocket or Delhivery quotes from your Bengaluru pickup pincode for the coaster set, a tee, the mug and the decals, to Delhi, Guwahati and one remote pincode. If you change the fee, the feeds, the product pages and the checkout all follow it. Then set `SHIPPING_FEES_CONFIRMED = true`.
+- [ ] **Confirm the shipping fee.** There is **no shipping cost**. A delivery allowance is built into every live price (`SHIPPING_IN_PRICE = true` in `config/deliveryFee.ts`): **₹50 on shelf prices under ₹999, ₹100 on ₹999 and over**, charged per item. Both amounts are placeholders until courier quotes are in. Checkout adds nothing. Get Shiprocket or Delhivery quotes from your Bengaluru pickup pincode for the coaster set, a tee, the mug and the decals, to Delhi, Guwahati and one remote pincode. If you change the allowance, prices, feeds, product pages and checkout all follow it. Setting `SHIPPING_IN_PRICE = false` goes back to bare prices with a flat ₹99 added at checkout (free over ₹999). Then set `SHIPPING_FEES_CONFIRMED = true`.
 - [ ] **Confirm the courier transit days** (`TRANSIT_WORKING_DAYS` in `config/shipping.ts`). These only affect the delivery dates shown on product pages, but you will also enter delivery times in Merchant Center, so use the same numbers.
 - [ ] **Razorpay is in live mode** and `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` and `NEXT_PUBLIC_RAZORPAY_KEY_ID` are set in Vercel. Do one real small order end to end (Buy Now, pay, check the studio email arrives). Both Google and Meta check that people can actually buy.
 - [ ] **Open both feed URLs in a browser.** Each should show 47 `<item>` entries. Open one variant link, for example `/objects/patterned-coasters?variant=six`, and check Set of 6 is selected.
@@ -26,8 +26,7 @@ Both refresh on every deploy and list only what can be ordered right now. Price-
 ### Shipping
 Settings → Shipping and returns → add a shipping service for **India**:
 - [ ] Delivery: handling time **0–10 business days** (made to order, dispatched within 10 working days), plus transit time from step 0.
-- [ ] Rate: **flat ₹99 per order**.
-- [ ] Free shipping: add a condition so orders of **₹999 and over ship free**.
+- [ ] Rate: **free shipping** for all of India (the delivery cost is already inside each price, and every feed row says shipping 0.00 INR).
 - [ ] Large pieces (mirrors, frames, Small Planet) carry an extra handling fee. None is on sale yet, so there is nothing to add now. The feed already sets the right per-item shipping on each row.
 
 ### Returns

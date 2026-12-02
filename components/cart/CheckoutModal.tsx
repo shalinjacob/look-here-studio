@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cleanCustomer, type Customer } from "@/lib/orderDetails";
 import { setDelivery, useDelivery } from "@/lib/deliveryStore";
-import { orderShipping } from "@/config/shipping";
+import { orderShipping, orderTotal } from "@/config/shipping";
 import { formatPrice } from "@/data/products";
 import type { CartLine } from "./CartContext";
 import { track, getAttribution, gaItem, oaiMeasure } from "@/lib/analytics";
@@ -52,7 +52,7 @@ export default function CheckoutModal({
   const c = useDelivery();
   const subtotal = lines.reduce((n, l) => n + l.qty * l.price, 0);
   const ship = orderShipping(c.pincode, lines, subtotal);
-  const total = ship ? subtotal + ship.fee : null;
+  const total = orderTotal(c.pincode, lines, subtotal);
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
   const [paidRef, setPaidRef] = useState<string | null>(null);
@@ -261,7 +261,7 @@ export default function CheckoutModal({
             <span>Items</span>
             <span>{formatPrice(subtotal)}</span>
             <span>Delivery{ship ? ` · ${ship.zone}` : ""}</span>
-            <span>{ship ? (ship.fee === 0 ? "Free" : "Included in total") : "Enter pincode"}</span>
+            <span>{ship ? (ship.fee === 0 ? "Free" : "Included in total") : total !== null ? "Free" : "Enter pincode"}</span>
             <strong>Total</strong>
             <strong>{total ? formatPrice(total) : "—"}</strong>
           </div>

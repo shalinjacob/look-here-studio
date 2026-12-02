@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     template: "%s | Look Here Studio",
   },
   description:
-    "Mirrors, clocks, lamps, backlit wall art and wall pieces, made to order in Bengaluru and dispatched within 10 working days. Free shipping across India on orders of ₹999 and over.",
+    "Mirrors, clocks, lamps, backlit wall art and wall pieces, made to order in Bengaluru and dispatched within 10 working days. Free shipping across India.",
   keywords: [
     "design studio",
     "home objects",

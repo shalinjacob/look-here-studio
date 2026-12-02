@@ -1,6 +1,7 @@
 import { WISHLIST_MODE } from "@/lib/site";
 import type { Product, ProductStatus, FilterTag, Occasion } from "@/lib/types";
-import { smallRuns } from "./smallRuns";
+import { smallRuns as smallRunsRaw } from "./smallRuns";
+import { SHIPPING_IN_PRICE, deliveryAllowance } from "@/config/deliveryFee";
 
 // ---------------------------------------------------------------------------
 // The catalogue.
@@ -376,7 +377,7 @@ const objectsRaw: Product[] = [
     installation: "None. Put a drink on it.",
     featured: false,
     process: STD_PROCESS,
-    seoTitle: "Patterned Coasters: Mix & Match Wavy Coasters from ₹449",
+    seoTitle: "Patterned Coasters: Mix & Match Wavy Coasters from ₹499",
     seoDescription: "Wavy-edged coasters in seven patterns. Mix and match a set of 2, 4, 6 or 7. Made to order in Bengaluru, from {price}.",
   },
   {
@@ -954,13 +955,27 @@ const objectsRaw: Product[] = [
 /** Nov 2026: only Small Runs are on sale. Every home object is "Coming soon":
  *  no cart, no WhatsApp ask, no price shown. To open one up, remove it from this map. */
 const ON_SALE_OBJECTS = ["patterned-coasters"];
-const objects: Product[] = objectsRaw.map((o) =>
-  ON_SALE_OBJECTS.includes(o.slug) ? o : { ...o, status: "coming-soon" as const }
-);
+/** There is no shipping cost (see SHIPPING_IN_PRICE): a delivery allowance is added to the price of
+ *  everything that is live, here, once. The data files keep the bare shelf prices. Base price and
+ *  each variant get the allowance for their own price band; option picks are handled in
+ *  priceForPicks, which works from rawPrice. */
+const bake = (p: Product): Product =>
+  !SHIPPING_IN_PRICE || p.price == null || p.status === "coming-soon"
+    ? p
+    : {
+        ...p,
+        rawPrice: p.price,
+        price: p.price + deliveryAllowance(p.price),
+        ...(p.variants ? { variants: p.variants.map((v) => ({ ...v, price: v.price + deliveryAllowance(v.price) })) } : {}),
+      };
+
+const objects: Product[] = objectsRaw
+  .map((o) => (ON_SALE_OBJECTS.includes(o.slug) ? o : { ...o, status: "coming-soon" as const }))
+  .map(bake);
+export const smallRuns: Product[] = smallRunsRaw.map(bake);
 
 /** everything we sell: home objects + small runs */
 export const products: Product[] = [...objects, ...smallRuns];
-export { smallRuns };
 /** the range a product lives in, for prev/next + related */
 const rangeOf = (slug: string): Product[] =>
   [smallRuns].find((r) => r.some((x) => x.slug === slug)) ?? objects;

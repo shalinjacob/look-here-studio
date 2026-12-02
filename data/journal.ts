@@ -56,7 +56,7 @@ export const journal: JournalPost[] = [
     faq: [
       { q: "Are Look Here Studio clocks silent?", a: "Yes. Both the Layer Clock and the Layered Wall Clock use silent sweep movements, so there's no ticking." },
       { q: "How do you hang the Layer Clock?", a: "On a single wall screw. It runs on one AA battery." },
-      { q: "How long does a clock take to arrive?", a: "Each clock is made to order and dispatched within 10 working days of your order being confirmed, with free shipping on orders over ₹999." },
+      { q: "How long does a clock take to arrive?", a: "Each clock is made to order and dispatched within 10 working days of your order being confirmed, with free shipping across India." },
     ],
     products: ["layer-clock", "layered-wall-clock"],
   },
@@ -208,10 +208,10 @@ export const journal: JournalPost[] = [
     excerpt:
       "We make it after you order. The unglamorous economics, and the real point, of not filling a warehouse.",
     description:
-      "Made to order means your piece is made after you order. At Look Here Studio that's dispatch within 10 working days and free shipping on orders over ₹999. Here's why we work this way.",
+      "Made to order means your piece is made after you order. At Look Here Studio that's dispatch within 10 working days and free shipping across India. Here's why we work this way.",
     readingTime: "",
     answer:
-      "Made to order means your piece is made after you order it, not pulled off a warehouse shelf. At Look Here Studio, everything is made to order in Bengaluru and dispatched within 10 working days of your order being confirmed, with free shipping on orders over ₹999.",
+      "Made to order means your piece is made after you order it, not pulled off a warehouse shelf. At Look Here Studio, everything is made to order in Bengaluru and dispatched within 10 working days of your order being confirmed, with free shipping across India.",
     body: [],
     sections: [
       {
@@ -242,7 +242,7 @@ export const journal: JournalPost[] = [
     ],
     faq: [
       { q: "How long does Look Here Studio take to dispatch?", a: "Everything is made to order and dispatched within 10 working days of your order being confirmed." },
-      { q: "How much is shipping?", a: "One small flat fee per order, the same everywhere in India, free on orders over ₹999. You see it in your cart before you pay. We ship within India only." },
+      { q: "How much is shipping?", a: "Free across India: delivery is already built into the price you see, so your total never changes at checkout. We ship within India only." },
       { q: "Can I return a made-to-order piece?", a: "Unused standard objects can be returned within 7 days of delivery, with free pickup. Personalised pieces are final sale unless they arrive damaged. Full details on our [shipping and returns page](/shipping-returns)." },
     ],
     products: ["custom-lightbox", "four-letter-words"],
@@ -322,7 +322,7 @@ export const journal: JournalPost[] = [
       {
         heading: "What are Look Here coasters like?",
         paras: [
-          "Our [Patterned Coasters](/objects/patterned-coasters) come in seven wavy-edged patterns (stripes, checks, ripples, dots, daisies and a sunburst), each about 10 × 10 cm. Mix and match a set of 2 ({price:patterned-coasters}), 4 (₹799), 6 (₹1,299) or all 7 (₹1,699).",
+          "Our [Patterned Coasters](/objects/patterned-coasters) come in seven wavy-edged patterns (stripes, checks, ripples, dots, daisies and a sunburst), each about 10 × 10 cm. Mix and match a set of 2 ({price:patterned-coasters}), 4 (₹849), 6 (₹1,399) or all 7 (₹1,799).",
           "Small object, bigger day. That's the whole coaster manifesto, and we're standing by it.",
         ],
       },
@@ -345,7 +345,7 @@ export const journal: JournalPost[] = [
     excerpt:
       "It isn't about price, and it definitely isn't a scented candle. A short theory, ahead of the season.",
     description:
-      "A good gift proves you were paying attention. Home decor gift ideas sorted by person and budget, from under ₹5,000 to statement pieces, with free shipping on orders over ₹999.",
+      "A good gift proves you were paying attention. Home decor gift ideas sorted by person and budget, from under ₹5,000 to statement pieces, with free shipping across India.",
     readingTime: "",
     answer:
       "A good gift is proof you were paying attention. The price matters far less than how specific it is to the person. Start from who they are (the host, the one who has everything, the design obsessive), not from a budget.",
@@ -416,13 +416,13 @@ export const journal: JournalPost[] = [
       {
         heading: "How do I order, and where do you ship?",
         paras: [
-          "Add objects to your cart and tap “Send product request”. That opens WhatsApp with your order filled in. We confirm the details, then send you payment details. Everything is dispatched within 10 working days of confirmation, with free shipping on orders over ₹999.",
+          "Add objects to your cart and tap “Send product request”. That opens WhatsApp with your order filled in. We confirm the details, then send you payment details. Everything is dispatched within 10 working days of confirmation, with free shipping across India.",
         ],
       },
     ],
     faq: [
       { q: "Where is Look Here Studio based?", a: "In Bengaluru, Karnataka, India." },
-      { q: "Do you ship outside Bengaluru?", a: "Yes, anywhere in India; shipping is one small flat fee per order, free over ₹999. We don't currently ship outside India." },
+      { q: "Do you ship outside Bengaluru?", a: "Yes, anywhere in India; shipping is free across India. We don't currently ship outside India." },
       { q: "How do I contact Look Here Studio?", a: "WhatsApp +91 93806 70901 or email hello@lookherestudio.in." },
       { q: "Do you take custom or commission work?", a: "Yes: custom words, commissions, and corporate and wedding gifting. [Get in touch](/contact)." },
     ],
@@ -482,15 +482,15 @@ export const journal: JournalPost[] = [
       {
         heading: "How long does an order take?",
         paras: [
-          "Every piece is made to order and dispatched within 10 working days of your order being confirmed. Shipping is free on orders over ₹999; below that, delivery is included in the total you see in your cart.",
+          "Every piece is made to order and dispatched within 10 working days of your order being confirmed. Shipping is free across India: delivery is already built into the price you see.",
           "Tick “This is a gift” in your cart and add a short note, and we'll handwrite it on a card.",
         ],
       },
     ],
     faq: [
       { q: "What is a good gift for the home?", a: "Something they'll see every day but wouldn't buy themselves: a statement clock, a lightbox with their own words, a word panel for a bare wall, or a table game for card night. See our [gift guide](/gift-guide) for more, sorted by budget." },
-      { q: "Is there a gift under ₹5,000?", a: "Yes: [X + O](/objects/x-plus-o) ({price:x-plus-o}) or the [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹799)." },
-      { q: "How long does an order take?", a: "Every piece is made to order and dispatched within 10 working days. Free shipping on orders over ₹999." },
+      { q: "Is there a gift under ₹5,000?", a: "Yes: [X + O](/objects/x-plus-o) ({price:x-plus-o}) or the [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹849)." },
+      { q: "How long does an order take?", a: "Every piece is made to order and dispatched within 10 working days. Free shipping across India." },
       { q: "Can you add a gift note?", a: "Yes. Tick “This is a gift” in your cart and add a note; we handwrite it on a card." },
       { q: "Can I personalise a gift?", a: "Yes, with the [Custom Lightbox](/objects/custom-lightbox), [Four-Letter Words](/objects/four-letter-words) or the [Pickleball Shadow Box](/objects/pickleball-shadow-box). We confirm the details on WhatsApp before we make it." },
     ],
@@ -550,7 +550,7 @@ export const journal: JournalPost[] = [
         heading: "Is it a good gift?",
         paras: [
           "It began as one, so yes. For a child's room, for new parents, for a friend who also owns three copies of the same book. Tick “This is a gift” in your cart and add a note, and we'll handwrite it on a card.",
-          "Every piece is made to order and dispatched within 10 working days of your order being confirmed. Shipping across India is free on orders over ₹999; below that, delivery is included in the total you see in your cart.",
+          "Every piece is made to order and dispatched within 10 working days of your order being confirmed. Shipping across India is free: delivery is already built into the price you see.",
         ],
       },
       {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
-import { orderShipping } from "@/config/shipping";
+import { orderTotal } from "@/config/shipping";
 import { formatPrice } from "@/data/products";
 import { useDelivery } from "@/lib/deliveryStore";
 import { useCart } from "./CartContext";
@@ -11,7 +11,6 @@ import CheckoutModal, { RAZORPAY_KEY_ID } from "./CheckoutModal";
 export default function RazorpayButton({ blocked = false }: { blocked?: boolean }) {
   const { lines, subtotal, clear, gift, giftNote } = useCart();
   const c = useDelivery();
-  const ship = orderShipping(c.pincode, lines, subtotal);
   const [open, setOpen] = useState(false);
   const paid = useRef(false);
   // The cart is emptied when the thank-you is dismissed, not at payment time: an empty cart
@@ -26,7 +25,7 @@ export default function RazorpayButton({ blocked = false }: { blocked?: boolean 
 
   if (!RAZORPAY_KEY_ID) return null;
 
-  const total = ship ? subtotal + ship.fee : null;
+  const total = orderTotal(c.pincode, lines, subtotal);
 
   return (
     <>

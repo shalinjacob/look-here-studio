@@ -1,4 +1,5 @@
 import { getProduct } from "@/data/products";
+import { FLAT_SHIPPING_FEE, SHIPPING_IN_PRICE } from "./deliveryFee";
 
 // Shipping: ONE flat fee per order, the same all over India, free from FREE_SHIPPING_MIN.
 // Zones (first digits of the pincode, India Post regions) no longer set the price; they
@@ -7,7 +8,9 @@ import { getProduct } from "@/data/products";
 // on your real courier quotes, then set SHIPPING_FEES_CONFIRMED to true.
 
 export const SHIPPING_FEES_CONFIRMED = false;
-export const FLAT_SHIPPING_FEE = 99;
+export { FLAT_SHIPPING_FEE, SHIPPING_IN_PRICE };
+/** what is actually added at checkout: nothing while the fee is built into prices */
+export const CHECKOUT_FEE = SHIPPING_IN_PRICE ? 0 : FLAT_SHIPPING_FEE;
 
 export interface ShippingZone {
   id: string;
@@ -18,24 +21,24 @@ export interface ShippingZone {
 }
 
 export const SHIPPING_ZONES: ShippingZone[] = [
-  { id: "bengaluru", name: "Bengaluru", fee: FLAT_SHIPPING_FEE, prefixes: ["560", "561", "562"] },
+  { id: "bengaluru", name: "Bengaluru", fee: CHECKOUT_FEE, prefixes: ["560", "561", "562"] },
   {
     id: "south",
     name: "South India",
-    fee: FLAT_SHIPPING_FEE,
+    fee: CHECKOUT_FEE,
     // Karnataka 56-59, Andhra/Telangana 50-53, Tamil Nadu/Puducherry 60-64, Kerala 67-69
     prefixes: ["50", "51", "52", "53", "56", "57", "58", "59", "60", "61", "62", "63", "64", "67", "68", "69"],
   },
   {
     id: "remote",
     name: "North-East, J&K & Islands",
-    fee: FLAT_SHIPPING_FEE,
+    fee: CHECKOUT_FEE,
     // J&K/Ladakh 18-19, Assam 78, rest of North-East 79, Andaman 744
     prefixes: ["18", "19", "78", "79", "744"],
   },
 ];
 
-export const DEFAULT_ZONE: Omit<ShippingZone, "prefixes"> = { id: "india", name: "Rest of India", fee: FLAT_SHIPPING_FEE };
+export const DEFAULT_ZONE: Omit<ShippingZone, "prefixes"> = { id: "india", name: "Rest of India", fee: CHECKOUT_FEE };
 
 /**
  * Extra shipping per unit for bulky/heavy pieces, added on top of the zone fee.
@@ -94,7 +97,7 @@ export function shippingForCart(
 ): { fee: number; zone: string; base: number; extra: number } | null {
   const z = shippingFor(pincode);
   if (!z) return null;
-  const extra = lines.reduce((n, l) => n + (BULKY_EXTRA[l.slug] ?? 0) * l.qty, 0);
+  const extra = bulkyExtra(lines);
   return { fee: z.fee + extra, zone: z.zone, base: z.fee, extra };
 }
 
@@ -104,6 +107,9 @@ export function shippingForCart(
  * ⚠ OWNER: change this number to move the minimum.
  */
 export const FREE_SHIPPING_MIN = 999;
+
+/** the one-line shipping promise for short spots (product page, cart, meta description) */
+export const SHIPPING_SHORT = SHIPPING_IN_PRICE ? "Free shipping across India" : `Free shipping over ₹${FREE_SHIPPING_MIN}`;
 
 /** the free-shipping minimum for a valid pincode, or null while it isn't valid */
 export function freeShippingMin(pincode: string): number | null {
@@ -123,7 +129,7 @@ export function orderShipping(
   const s = shippingForCart(pincode, lines);
   const min = freeShippingMin(pincode);
   if (!s || min === null) return null;
-  const free = subtotal >= min;
+  const free = SHIPPING_IN_PRICE || subtotal >= min;
   return { fee: (free ? 0 : s.base) + s.extra, zone: s.zone, free, toFree: free ? 0 : min - subtotal };
 }
 
@@ -139,3 +145,17 @@ export const TRANSIT_WORKING_DAYS: Record<string, [number, number]> = {
   india: [4, 7],
   remote: [6, 10],
 };
+
+/** large-piece handling fees for a cart: depends on the pieces, never on the pincode */
+export const bulkyExtra = (lines: { slug: string; qty: number }[]): number =>
+  SHIPPING_IN_PRICE ? 0 : lines.reduce((n, l) => n + (BULKY_EXTRA[l.slug] ?? 0) * l.qty, 0);
+
+/**
+ * What the customer pays in total, or null while it can't be known yet. With delivery built into
+ * the prices it is known without a pincode; otherwise it needs the pincode for the zone fee.
+ */
+export function orderTotal(pincode: string, lines: { slug: string; qty: number }[], subtotal: number): number | null {
+  const ship = orderShipping(pincode, lines, subtotal);
+  if (ship) return subtotal + ship.fee;
+  return SHIPPING_IN_PRICE ? subtotal + bulkyExtra(lines) : null;
+}

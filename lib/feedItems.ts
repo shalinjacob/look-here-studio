@@ -1,5 +1,5 @@
 import { products, canOrderNow, fullName, plainSummary } from "@/data/products";
-import { BULKY_EXTRA, FLAT_SHIPPING_FEE, FREE_SHIPPING_MIN } from "@/config/shipping";
+import { bulkyExtra, CHECKOUT_FEE, FREE_SHIPPING_MIN } from "@/config/shipping";
 import { SITE_URL, BRAND_NAME } from "@/lib/site";
 import type { Product } from "@/lib/types";
 
@@ -18,7 +18,7 @@ export interface FeedItem {
   images: string[];
   price: number;
   currency: string;
-  /** shipping for this item on its own: flat fee (0 once it clears the free minimum) + large-item extra */
+  /** shipping for this item on its own: fee charged at checkout (0 while delivery is built into the price, or once it clears the free minimum) + large-item extra */
   shipping: number;
   productType: string;
   googleCategory: string;
@@ -39,7 +39,7 @@ const googleCategory = (p: Product) =>
   p.sizeChart === "tee" ? "Apparel & Accessories > Clothing > Shirts & Tops" : "Home & Garden > Decor";
 
 const shippingFor = (slug: string, price: number) =>
-  (price >= FREE_SHIPPING_MIN ? 0 : FLAT_SHIPPING_FEE) + (BULKY_EXTRA[slug] ?? 0);
+  (price >= FREE_SHIPPING_MIN ? 0 : CHECKOUT_FEE) + bulkyExtra([{ slug, qty: 1 }]);
 
 /** the products we list: on sale right now, and shippable all over India */
 export const feedProducts = (): Product[] => products.filter((p) => canOrderNow(p) && !p.localOnly && p.price != null);
