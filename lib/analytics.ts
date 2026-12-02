@@ -19,6 +19,8 @@ declare global {
 export type AnalyticsEvent =
   | "view_item"
   | "add_to_cart"
+  | "begin_checkout"
+  | "pincode_check"
   | "generate_lead"
   | "whatsapp_click"
   | "join_waitlist"
@@ -29,6 +31,7 @@ const META: Partial<Record<AnalyticsEvent, string>> = {
   purchase: "Purchase",
   view_item: "ViewContent",
   add_to_cart: "AddToCart",
+  begin_checkout: "InitiateCheckout",
   generate_lead: "Lead", // the cart's WhatsApp "Send product request"
   whatsapp_click: "Contact", // every other WhatsApp link
   join_waitlist: "CompleteRegistration", // waitlist + Founding List

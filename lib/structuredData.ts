@@ -67,7 +67,7 @@ export const finalSaleReturnPolicyLd = (p: Product) =>
 
 /**
  * Shipping for every Offer: free over the minimum, otherwise the standard per-order fee.
- * (Bengaluru is cheaper and large pieces carry a handling fee: both are shown in the cart.)
+ * (Large pieces carry a handling fee, shown in the cart.)
  * Handling time mirrors "dispatched within 10 working days".
  */
 export const shippingDetailsLd = () => {
