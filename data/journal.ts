@@ -322,7 +322,7 @@ export const journal: JournalPost[] = [
       {
         heading: "What are Look Here coasters like?",
         paras: [
-          "Our [Patterned Coasters](/objects/patterned-coasters) come in seven wavy-edged patterns (stripes, checks, ripples, dots, daisies and a sunburst), each about 10 × 10 cm. Mix and match a set of 2 ({price:patterned-coasters}), 4 (₹849), 6 (₹1,399) or all 7 (₹1,799).",
+          "Our [Patterned Coasters](/objects/patterned-coasters) come in seven wavy-edged patterns (stripes, checks, ripples, dots, daisies and a sunburst), each about 10 × 10 cm. Mix and match a set of 2 ({price:patterned-coasters}), 4 (₹899), 6 (₹1,399) or all 7 (₹1,799).",
           "Small object, bigger day. That's the whole coaster manifesto, and we're standing by it.",
         ],
       },
@@ -489,7 +489,7 @@ export const journal: JournalPost[] = [
     ],
     faq: [
       { q: "What is a good gift for the home?", a: "Something they'll see every day but wouldn't buy themselves: a statement clock, a lightbox with their own words, a word panel for a bare wall, or a table game for card night. See our [gift guide](/gift-guide) for more, sorted by budget." },
-      { q: "Is there a gift under ₹5,000?", a: "Yes: [X + O](/objects/x-plus-o) ({price:x-plus-o}) or the [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹849)." },
+      { q: "Is there a gift under ₹5,000?", a: "Yes: [X + O](/objects/x-plus-o) ({price:x-plus-o}) or the [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹899)." },
       { q: "How long does an order take?", a: "Every piece is made to order and dispatched within 10 working days. Free shipping across India." },
       { q: "Can you add a gift note?", a: "Yes. Tick “This is a gift” in your cart and add a note; we handwrite it on a card." },
       { q: "Can I personalise a gift?", a: "Yes, with the [Custom Lightbox](/objects/custom-lightbox), [Four-Letter Words](/objects/four-letter-words) or the [Pickleball Shadow Box](/objects/pickleball-shadow-box). We confirm the details on WhatsApp before we make it." },

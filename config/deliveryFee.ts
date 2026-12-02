@@ -10,10 +10,10 @@
  */
 export const SHIPPING_IN_PRICE = true;
 
-/** the delivery allowance added to a shelf price: ₹50 under ₹999, ₹100 from ₹999 up (PLACEHOLDERS
- *  until courier quotes are in) */
+/** the delivery allowance added to a shelf price: ₹100 under ₹999 and ₹100 from ₹999 up, i.e. ₹100
+ *  per item for now (PLACEHOLDER until courier quotes are in; the two bands can differ again) */
 export const ALLOWANCE_THRESHOLD = 999;
-export const ALLOWANCE_BELOW = 50;
+export const ALLOWANCE_BELOW = 100;
 export const ALLOWANCE_FROM = 100;
 export const deliveryAllowance = (shelfPrice: number): number =>
   shelfPrice < ALLOWANCE_THRESHOLD ? ALLOWANCE_BELOW : ALLOWANCE_FROM;
