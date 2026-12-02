@@ -17,7 +17,7 @@ export function cleanTag(v: unknown): string {
 
 const ALIASES: Record<string, string> = {
   ig: "instagram", "instagram.com": "instagram", insta: "instagram",
-  fb: "facebook", "facebook.com": "facebook", meta: "facebook",
+  fb: "facebook", "facebook.com": "facebook",
   wa: "whatsapp", "whatsapp.com": "whatsapp",
   pin: "pinterest", "pinterest.com": "pinterest",
   "chatgpt.com": "chatgpt", openai: "chatgpt",
