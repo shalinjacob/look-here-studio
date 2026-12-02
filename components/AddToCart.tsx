@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { useCart } from "./cart/CartContext";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useCart, makeLine, type CartLine, type ChosenVariant } from "./cart/CartContext";
+import CheckoutModal, { RAZORPAY_KEY_ID } from "./cart/CheckoutModal";
 import { STATUS_CTA, WISHLIST_CTA, canOrderNow, formatPrice, hasPriceRange, isComingSoon } from "@/data/products";
 import type { Product } from "@/lib/types";
 import { GALLERY_SHOW } from "./ProductGallery";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, ONLINE_PAYMENT } from "@/lib/site";
 import { buildWhatsAppLink, WA_SELECTION_EVENT } from "@/lib/whatsapp";
 import PetTeePreview from "./PetTeePreview";
 import { petText } from "@/lib/petTee";
@@ -32,6 +33,8 @@ function wishlistMessage(p: Product, selection?: string) {
 export default function AddToCart({ product }: { product: Product }) {
   const { addItem, openCart } = useCart();
   const [added, setAdded] = useState(false);
+  const [buyLines, setBuyLines] = useState<CartLine[] | null>(null);
+  const closeBuy = useCallback(() => setBuyLines(null), []);
   const variants = product.variants ?? [];
   const [vid, setVid] = useState(variants[0]?.id);
   const [word, setWord] = useState("");
@@ -204,71 +207,77 @@ export default function AddToCart({ product }: { product: Product }) {
     setAdded(false);
   }
 
-  async function handleAdd() {
-    if (needsWord || saving) return;
+  /** what the buyer has chosen, as a cart variant; null while something is still missing */
+  async function selection(): Promise<{ variant?: ChosenVariant } | null> {
+    if (needsWord || saving) return null;
     if (needsPhoto) {
       setSaving(true);
       const preview = (await captureRef.current?.()) ?? undefined;
       setSaving(false);
       const picked = options.map((o) => o.choices.find((c) => c.id === chosen[o.id])!);
       const size = picked.find((_, i) => options[i].id === "size");
-      addItem(product, 1, {
-        label: [size?.label, `Text: ${petText(values.name ?? "", values.who ?? "")}`, "Photo: Given by customer"]
-          .filter(Boolean)
-          .join(". "),
-        price: optionPrice,
-        image: picked.find((c) => c.image)?.image,
-        personalised: true,
-        preview,
-      });
-      setAdded(true);
-      return;
+      return {
+        variant: {
+          label: [size?.label, `Text: ${petText(values.name ?? "", values.who ?? "")}`, "Photo: Given by customer"]
+            .filter(Boolean)
+            .join(". "),
+          price: optionPrice,
+          image: picked.find((c) => c.image)?.image,
+          personalised: true,
+          preview,
+        },
+      };
     }
     if (options.length > 0) {
       const picked = options.map((o) => o.choices.find((c) => c.id === chosen[o.id])!);
       const colour = picked.find((c) => c.image);
-      addItem(product, 1, {
-        label: [
-          ...picked.map((c) => c.label),
-          ...fields.map((f) => `${f.cartLabel}: ${values[f.id].trim()}`),
-        ].join(" · "),
-        price: optionPrice,
-        image: colour?.image,
-        ...(fields.length > 0 ? { personalised: true } : {}),
-      });
-      setAdded(true);
-      return;
+      return {
+        variant: {
+          label: [
+            ...picked.map((c) => c.label),
+            ...fields.map((f) => `${f.cartLabel}: ${values[f.id].trim()}`),
+          ].join(" · "),
+          price: optionPrice,
+          image: colour?.image,
+          ...(fields.length > 0 ? { personalised: true } : {}),
+        },
+      };
     }
     if (fields.length > 0) {
-      addItem(product, 1, {
-        label: fields.map((f) => `${f.cartLabel}: ${values[f.id].trim()}`).join(" · "),
-        price: product.price!,
-        personalised: true,
-      });
-      setAdded(true);
-      return;
+      return {
+        variant: {
+          label: fields.map((f) => `${f.cartLabel}: ${values[f.id].trim()}`).join(" · "),
+          price: product.price!,
+          personalised: true,
+        },
+      };
     }
     if (mm && v) {
       const first = mm.designs.find((d) => mix[d.id] > 0);
-      addItem(product, 1, {
-        label: `${v.label}: ${mixLabel}`,
-        price: v.price,
-        image: packSize === 1 ? first?.image : v.image,
-      });
-      setAdded(true);
-      return;
+      return { variant: { label: `${v.label}: ${mixLabel}`, price: v.price, image: packSize === 1 ? first?.image : v.image } };
     }
-    addItem(
-      product,
-      1,
-      v && {
+    return {
+      variant: v && {
         label: v.custom ? `${v.label}: ${word.trim().toUpperCase()}` : v.label,
         personalised: !!v.custom,
         price: v.price,
         image: v.image,
-      }
-    );
+      },
+    };
+  }
+
+  async function handleAdd() {
+    const sel = await selection();
+    if (!sel) return;
+    addItem(product, 1, sel.variant);
     setAdded(true);
+  }
+
+  // BUY NOW: this one item goes straight to delivery details + payment; the cart is left alone
+  async function handleBuyNow() {
+    const sel = await selection();
+    if (!sel) return;
+    setBuyLines([{ ...makeLine(product, sel.variant), qty: 1 }]);
   }
 
   return (
@@ -369,8 +378,18 @@ export default function AddToCart({ product }: { product: Product }) {
       )}
 
       <div className="addcart">
+        {ONLINE_PAYMENT && RAZORPAY_KEY_ID && (
+          <button
+            className="cta cta--stamp addcart__btn addcart__buynow"
+            onClick={handleBuyNow}
+            disabled={needsWord || saving}
+          >
+            <span className="cta__label">{product.status === "preorder" ? "PRE-ORDER NOW" : "BUY NOW"}</span>
+            <span className="cta__arrow">→</span>
+          </button>
+        )}
         <button
-          className="cta cta--stamp addcart__btn"
+          className={`cta addcart__btn${ONLINE_PAYMENT && RAZORPAY_KEY_ID ? " addcart__btn--alt" : " cta--stamp"}`}
           onClick={handleAdd}
           disabled={added || needsWord || saving}
         >
@@ -388,6 +407,7 @@ export default function AddToCart({ product }: { product: Product }) {
           </button>
         )}
       </div>
+      {buyLines && <CheckoutModal lines={buyLines} source="buy_now" onClose={closeBuy} />}
     </div>
   );
 }

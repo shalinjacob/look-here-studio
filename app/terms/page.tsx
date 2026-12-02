@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EMAIL, BRAND_NAME } from "@/lib/site";
+import { FLAT_SHIPPING_FEE } from "@/config/shipping";
+import { formatPrice } from "@/data/products";
 
 // DRAFT. OWNER + legal review required: legal entity, GST wording, governing law.
 const UPDATED = "23 November 2026";
@@ -53,8 +55,8 @@ export default function TermsPage() {
 
           <h2>Shipping</h2>
           <p>
-            We ship within India only. Shipping is free on orders of ₹999 and over, and on orders of ₹599
-            and over within Bengaluru. Below that, a flat delivery charge set by your pincode is included
+            We ship within India only. Shipping is free on orders of ₹999 and over. Below that, a flat
+            {formatPrice(FLAT_SHIPPING_FEE)} delivery charge, the same all over India, is included
             in your total at checkout. Large or heavy pieces carry an additional per-piece handling
             charge, which still applies on orders that qualify for free shipping.
           </p>

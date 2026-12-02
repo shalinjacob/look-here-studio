@@ -8,7 +8,7 @@ import WaLink from "@/components/WaLink";
 import { ONLINE_PAYMENT } from "@/lib/site";
 import RazorpayButton from "./RazorpayButton";
 import { setDelivery, useDelivery } from "@/lib/deliveryStore";
-import { orderShipping, localOnlyBlocked } from "@/config/shipping";
+import { orderShipping, localOnlyBlocked, FLAT_SHIPPING_FEE } from "@/config/shipping";
 
 // Slide-over cart. Handles qty change, remove, subtotal, and a WhatsApp request.
 
@@ -197,7 +197,7 @@ export default function CartDrawer() {
                 </WaLink>
               </p>
               <div className="drawer__fine">
-                <p>Made to order · dispatched within 10 working days · Free shipping over ₹599 in Bengaluru, ₹999 across India</p>
+                <p>Made to order · dispatched within 10 working days · Free shipping over ₹999, flat {formatPrice(FLAT_SHIPPING_FEE)} below that</p>
                 <p>
                   7-day returns on unused standard objects; personalised pieces are final sale.{" "}
                   <Link href="/shipping-returns" onClick={closeCart}>Shipping &amp; returns</Link>

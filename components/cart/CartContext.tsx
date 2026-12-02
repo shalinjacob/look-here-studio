@@ -132,6 +132,24 @@ export interface ChosenVariant {
   preview?: string;
 }
 
+/** one cart line for a product + chosen variant (also used by BUY NOW, which skips the cart) */
+export function makeLine(product: Product, variant?: ChosenVariant): Omit<CartLine, "qty"> {
+  return {
+    slug: product.slug,
+    name: product.name,
+    price: variant?.price ?? product.price ?? 0,
+    currency: product.currency,
+    image: variant?.image ?? product.images[0],
+    status: product.status,
+    variant: variant?.label,
+    ...(variant?.personalised ? { personalised: true } : {}),
+    ...(variant?.preview ? { preview: variant.preview } : {}),
+    ...(product.custom || product.personalise?.length || product.variants?.some((v) => v.custom)
+      ? { personalisable: true }
+      : {}),
+  };
+}
+
 const CartContext = createContext<CartContextValue | null>(null);
 
 export function CartProvider({ children }: { children: React.ReactNode }) {
@@ -177,24 +195,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
 
   const addItem = useCallback((product: Product, qty = 1, variant?: ChosenVariant) => {
     if (product.price == null) return;
-    dispatch({
-      type: "ADD",
-      qty,
-      line: {
-        slug: product.slug,
-        name: product.name,
-        price: variant?.price ?? product.price,
-        currency: product.currency,
-        image: variant?.image ?? product.images[0],
-        status: product.status,
-        variant: variant?.label,
-        ...(variant?.personalised ? { personalised: true } : {}),
-        ...(variant?.preview ? { preview: variant.preview } : {}),
-        ...(product.custom || product.personalise?.length || product.variants?.some((v) => v.custom)
-          ? { personalisable: true }
-          : {}),
-      },
-    });
+    dispatch({ type: "ADD", qty, line: makeLine(product, variant) });
     const price = variant?.price ?? product.price;
     track("add_to_cart", {
       currency: product.currency,

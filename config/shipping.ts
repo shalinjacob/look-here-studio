@@ -1,12 +1,13 @@
 import { getProduct } from "@/data/products";
 
-// Shipping fee by delivery pincode. One flat fee per ORDER, set by zone.
-// Zones come from the first digits of the pincode (India Post regions).
-// ⚠ OWNER: the fees below are PLACEHOLDERS: replace with your real courier costs,
-// then set SHIPPING_FEES_CONFIRMED to true. First matching zone wins; anything
-// that matches none gets DEFAULT_ZONE.
+// Shipping: ONE flat fee per order, the same all over India, free from FREE_SHIPPING_MIN.
+// Zones (first digits of the pincode, India Post regions) no longer set the price; they
+// only drive the delivery-time estimate (TRANSIT_WORKING_DAYS) and the zone name shown.
+// ⚠ OWNER: FLAT_SHIPPING_FEE is a PLACEHOLDER (₹99): replace it with a fee that breaks even
+// on your real courier quotes, then set SHIPPING_FEES_CONFIRMED to true.
 
 export const SHIPPING_FEES_CONFIRMED = false;
+export const FLAT_SHIPPING_FEE = 99;
 
 export interface ShippingZone {
   id: string;
@@ -17,29 +18,29 @@ export interface ShippingZone {
 }
 
 export const SHIPPING_ZONES: ShippingZone[] = [
-  { id: "bengaluru", name: "Bengaluru", fee: 150, prefixes: ["560", "561", "562"] },
+  { id: "bengaluru", name: "Bengaluru", fee: FLAT_SHIPPING_FEE, prefixes: ["560", "561", "562"] },
   {
     id: "south",
     name: "South India",
-    fee: 250,
+    fee: FLAT_SHIPPING_FEE,
     // Karnataka 56-59, Andhra/Telangana 50-53, Tamil Nadu/Puducherry 60-64, Kerala 67-69
     prefixes: ["50", "51", "52", "53", "56", "57", "58", "59", "60", "61", "62", "63", "64", "67", "68", "69"],
   },
   {
     id: "remote",
     name: "North-East, J&K & Islands",
-    fee: 550,
+    fee: FLAT_SHIPPING_FEE,
     // J&K/Ladakh 18-19, Assam 78, rest of North-East 79, Andaman 744
     prefixes: ["18", "19", "78", "79", "744"],
   },
 ];
 
-export const DEFAULT_ZONE: Omit<ShippingZone, "prefixes"> = { id: "india", name: "Rest of India", fee: 350 };
+export const DEFAULT_ZONE: Omit<ShippingZone, "prefixes"> = { id: "india", name: "Rest of India", fee: FLAT_SHIPPING_FEE };
 
 /**
  * Extra shipping per unit for bulky/heavy pieces, added on top of the zone fee.
  * ⚠ OWNER: placeholders derived from the cost teardown sheet (its pack+ship cost
- * for the item, minus the ₹350 standard fee, rounded to ₹50). Replace with real
+ * for the item, minus the old ₹350 standard fee, rounded to ₹50). Replace with real
  * courier quotes. Anything not listed ships at the zone fee alone.
  */
 export const BULKY_EXTRA: Record<string, number> = {
@@ -79,11 +80,11 @@ export function localOnlyBlocked(pincode: string, lines: { slug: string }[]): st
 }
 
 /** fee for a 6-digit pincode, or null while the pincode isn't valid yet */
-export function shippingFor(pincode: string): { fee: number; zone: string } | null {
+export function shippingFor(pincode: string): { fee: number; zone: string; zoneId: string } | null {
   const pin = pincode.trim();
   if (!/^[1-9]\d{5}$/.test(pin)) return null;
   const z = SHIPPING_ZONES.find((zone) => zone.prefixes.some((p) => pin.startsWith(p)));
-  return z ? { fee: z.fee, zone: z.name } : { fee: DEFAULT_ZONE.fee, zone: DEFAULT_ZONE.name };
+  return z ? { fee: z.fee, zone: z.name, zoneId: z.id } : { fee: DEFAULT_ZONE.fee, zone: DEFAULT_ZONE.name, zoneId: DEFAULT_ZONE.id };
 }
 
 /** whole-order shipping: the zone fee once, plus the large-item extra for every unit */
@@ -98,19 +99,15 @@ export function shippingForCart(
 }
 
 /**
- * Free shipping: orders at or above the minimum ship without the zone fee.
- * Bengaluru has a lower minimum because delivery there is cheap.
+ * Free shipping: orders at or above the minimum ship without the flat fee, all over India.
  * Extra charges for large items (BULKY_EXTRA) always still apply.
- * ⚠ OWNER: change these two numbers to move the minimum.
+ * ⚠ OWNER: change this number to move the minimum.
  */
-export const FREE_SHIPPING_MIN_BENGALURU = 599;
 export const FREE_SHIPPING_MIN = 999;
 
-/** the free-shipping minimum that applies to a valid pincode, or null while it isn't valid */
+/** the free-shipping minimum for a valid pincode, or null while it isn't valid */
 export function freeShippingMin(pincode: string): number | null {
-  const pin = pincode.trim();
-  if (!/^[1-9]\d{5}$/.test(pin)) return null;
-  return isBengaluruPin(pin) ? FREE_SHIPPING_MIN_BENGALURU : FREE_SHIPPING_MIN;
+  return /^[1-9]\d{5}$/.test(pincode.trim()) ? FREE_SHIPPING_MIN : null;
 }
 
 /**
@@ -129,3 +126,16 @@ export function orderShipping(
   const free = subtotal >= min;
   return { fee: (free ? 0 : s.base) + s.extra, zone: s.zone, free, toFree: free ? 0 : min - subtotal };
 }
+
+/**
+ * Courier transit time per zone, in working days after dispatch, as a [fastest, slowest] range.
+ * ⚠ OWNER: PLACEHOLDERS (typical India courier times): replace with your courier's real
+ * numbers, then set TRANSIT_CONFIRMED to true. Keys are the zone ids above.
+ */
+export const TRANSIT_CONFIRMED = false;
+export const TRANSIT_WORKING_DAYS: Record<string, [number, number]> = {
+  bengaluru: [1, 2],
+  south: [2, 4],
+  india: [4, 7],
+  remote: [6, 10],
+};
