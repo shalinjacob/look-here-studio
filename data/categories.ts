@@ -221,7 +221,7 @@ export const categories: Category[] = [
       },
     ],
     faq: [
-      { q: "Is there a good table gift under ₹5,000?", a: "Yes: [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹849) or [X + O](/objects/x-plus-o) ({price:x-plus-o})." },
+      { q: "Is there a good table gift under ₹5,000?", a: "Yes: [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹899) or [X + O](/objects/x-plus-o) ({price:x-plus-o})." },
       { q: "Does the Acrylic Lamp come with a bulb?", a: "Yes, a globe bulb is included. It plugs into a regular socket." },
       { q: "Can I choose which coaster patterns I get?", a: "Yes. Choose a set of 2, 4, 6 or 7, and pick exactly which of the seven patterns go in it. A set of 7 is one of each." },
     ],

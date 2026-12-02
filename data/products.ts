@@ -377,7 +377,7 @@ const objectsRaw: Product[] = [
     installation: "None. Put a drink on it.",
     featured: false,
     process: STD_PROCESS,
-    seoTitle: "Patterned Coasters: Mix & Match Wavy Coasters from ₹499",
+    seoTitle: "Patterned Coasters: Mix & Match Wavy Coasters from ₹549",
     seoDescription: "Wavy-edged coasters in seven patterns. Mix and match a set of 2, 4, 6 or 7. Made to order in Bengaluru, from {price}.",
   },
   {

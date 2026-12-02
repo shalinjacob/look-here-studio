@@ -218,7 +218,7 @@ const elephantDecals: Product = {
   occasions: ["housewarming"],
   shortDescription: "A little herd of gold elephants, scattered up a wall like wallpaper you stuck on yourself.",
   description:
-    "Gold elephant wall decals for nurseries, bathrooms, staircases and anyone who wants a feature wall without wallpaper. One sheet holds 25 small elephants, each 4.35 × 2.94 cm, cut from permanent gold vinyl and made to be scattered across a wall at any spacing you like: a loose herd across a bathroom, a trail up a staircase, a few on the nursery wall. No pattern repeat, no wallpaper paste, no commitment. Stick them on clean, dry, smooth painted walls; to remove, warm with a hairdryer and peel slowly. At ₹549 it's also an easy housewarming gift.",
+    "Gold elephant wall decals for nurseries, bathrooms, staircases and anyone who wants a feature wall without wallpaper. One sheet holds 25 small elephants, each 4.35 × 2.94 cm, cut from permanent gold vinyl and made to be scattered across a wall at any spacing you like: a loose herd across a bathroom, a trail up a staircase, a few on the nursery wall. No pattern repeat, no wallpaper paste, no commitment. Stick them on clean, dry, smooth painted walls; to remove, warm with a hairdryer and peel slowly. At ₹599 it's also an easy housewarming gift.",
   material: "Gold permanent vinyl, cut to shape",
   finish: "Gold",
   colour: "Gold",
