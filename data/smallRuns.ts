@@ -999,6 +999,78 @@ const bananaPrint = artPrint({
   images: ["/art/chilling-banana-art.webp", "/art/chilling-banana-room-1.webp", "/art/chilling-banana-room-2.webp"],
 });
 
+const bitchaariPrint = artPrint({
+  n: 36,
+  slug: "bitchaari",
+  name: "Bitchaari Cat",
+  short: "Bitchaari",
+  blurb: "A deeply unbothered black cat in a giant polka-dot bow, under the word BITCHAARI.",
+  desc: "A black cat with narrowed yellow eyes and a huge pink polka-dot bow, resting one paw on a floral cushion, against deep red. Above it: BITCHAARI, half in English and half in Devanagari.",
+  colour: "Deep red, black, pink and cream",
+  seo: "A smug black cat in a polka-dot bow under the word Bitchaari.",
+  images: ["/art/bitchaari-art.webp", "/art/bitchaari-room-1.webp", "/art/bitchaari-room-2.webp"],
+});
+
+const meenGirlsPrint = artPrint({
+  n: 37,
+  slug: "meen-girls",
+  name: "Meen Girls",
+  short: "Meen Girls",
+  blurb: "A fish market counter full of silver fish on ice, with MEEN GIRLS in big 70s lettering.",
+  desc: "A photograph of silver needle-nosed fish piled on crushed ice at a market counter, with MEEN GIRLS across the middle in cream 70s lettering with a deep red shadow.",
+  colour: "Silver, ice white, cream and deep red",
+  seo: "Silver fish on ice with MEEN GIRLS in 70s lettering.",
+  images: ["/art/meen-girls-art.webp", "/art/meen-girls-room-1.webp", "/art/meen-girls-room-2.webp"],
+});
+
+const monaPorottaPrint = artPrint({
+  n: 38,
+  slug: "mona-porotta",
+  name: "Mona Lisa, Porotta & Beef",
+  short: "Porotta Mona",
+  blurb: "Mona Lisa, mid-bite, with a plate of porotta and beef on a banana leaf.",
+  desc: "The Mona Lisa taking a bite of porotta and beef, with a full plate of both on a banana leaf in front of her, collaged over paint strokes, a checkerboard and a scribbled crown.",
+  colour: "Bottle green, mustard, pink and warm browns",
+  seo: "Mona Lisa eating porotta and beef off a banana leaf.",
+  images: ["/art/mona-porotta-art.webp", "/art/mona-porotta-room-1.webp", "/art/mona-porotta-room-2.webp"],
+});
+
+const niceKundiPrint = artPrint({
+  n: 39,
+  slug: "nice-kundi",
+  name: "Nice Kundi",
+  short: "Nice Kundi",
+  blurb: "A capybara in round blue glasses, giving an approving OK sign. NICE KUNDI...",
+  desc: "A crayon-style capybara in round blue glasses, eyes half closed, giving a very approving OK sign under hand-lettered NICE KUNDI... on cream.",
+  colour: "Orange, brown, blue, black and cream",
+  seo: "A crayon-style capybara in blue glasses under the words Nice Kundi.",
+  images: ["/art/nice-kundi-art.webp"],
+});
+
+const nonchalantPrint = artPrint({
+  n: 40,
+  slug: "nonchalant",
+  name: "Nonchalant",
+  short: "Nonchalant",
+  blurb: "A hound in cat-eye sunglasses, a headscarf and pearls, draped over a green velvet sofa.",
+  desc: "A long, elegant hound in cat-eye sunglasses, a purple floral headscarf and pearls, stretched across an olive velvet sofa with a drink on a book beside it. NONchalant is lettered above, half in English and half in Devanagari.",
+  colour: "Cream, olive green, plum and lilac",
+  seo: "A hound in sunglasses and pearls lounging on a green velvet sofa.",
+  images: ["/art/nonchalant-art.webp", "/art/nonchalant-room-1.webp", "/art/nonchalant-room-2.webp", "/art/nonchalant-room-3.webp"],
+});
+
+const notTakingQuestionsPrint = artPrint({
+  n: 41,
+  slug: "not-taking-questions",
+  name: "Not Taking Questions",
+  short: "Not Taking Questions",
+  blurb: "A classical-style portrait of a woman in a maroon sari giving a heavy side-eye.",
+  desc: "A classical oil-painting-style portrait of a woman in a maroon and cream sari, head resting on her hand, giving a long side-eye. In the corner, in small italics: not taking questions.",
+  colour: "Maroon, cream, gold and dark brown",
+  seo: "A classical-style portrait of a woman giving side-eye: not taking questions.",
+  images: ["/art/not-taking-questions-art.webp", "/art/not-taking-questions-room-1.webp", "/art/not-taking-questions-room-2.webp", "/art/not-taking-questions-room-3.webp"],
+});
+
 export const smallRuns: Product[] = [
   framedFabric,
   elephantDecals,
@@ -1020,6 +1092,12 @@ export const smallRuns: Product[] = [
   fishPrint,
   tigerPrint,
   bananaPrint,
+  bitchaariPrint,
+  meenGirlsPrint,
+  monaPorottaPrint,
+  niceKundiPrint,
+  nonchalantPrint,
+  notTakingQuestionsPrint,
   photoFrameMagnet,
   swanMagnet,
   insuranceMagnet,
