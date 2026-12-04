@@ -1157,3 +1157,10 @@ input { font: inherit; }
 .share__row code { font-family: var(--mono); font-size: 11.5px; color: var(--muted); overflow-wrap: anywhere; }
 .share__row .cta { padding: 11px 18px; flex: none; }
 @media (max-width: 560px) { .share__controls { grid-template-columns: 1fr; } .share__row { flex-direction: column; align-items: stretch; } }
+
+/* shipping + dispatch promises (homepage band, beside buy buttons) */
+.promises { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--body); }
+.promises li::before { content: "✓"; margin-right: 8px; color: var(--ink); }
+.promises--band { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 48px; margin: 0; padding-block: 16px; border-block: 1px solid var(--line); letter-spacing: .08em; text-align: center; }
+/* order journey: 4 or 5 steps both fill the row */
+.pdp__process.pdp__journey { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import ProductGallery from "@/components/ProductGallery";
 import ModelViewer from "@/components/ModelViewer";
 import SpecTable from "@/components/SpecTable";
+import ProductionJourney from "@/components/ProductionJourney";
 import AddToCart from "@/components/AddToCart";
 import PincodeEstimate from "@/components/PincodeEstimate";
 import { SHIPPING_SHORT } from "@/config/shipping";
@@ -236,11 +237,6 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 <span className="cta__arrow">→</span>
               </WaLink>
             )}
-            {buyable && (
-              <>
-                <p className="pdp__leadtime">{p.leadTime}</p>
-              </>
-            )}
           </div>
           <p className="pdp__doing">Made in small runs. Quite a lot of doing.</p>
         </aside>
@@ -284,6 +280,17 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
             <span className="pdp__section-rule" aria-hidden />
           </div>
           <SizeChart />
+        </section>
+      )}
+
+      {/* YOUR ORDER'S JOURNEY: everything orderable is made to order */}
+      {buyable && (
+        <section className="pdp__section" id="journey">
+          <div className="pdp__section-head">
+            <span className="pdp__section-tag">FROM ORDER TO DOOR</span>
+            <span className="pdp__section-rule" aria-hidden />
+          </div>
+          <ProductionJourney product={p} />
         </section>
       )}
 

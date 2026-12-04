@@ -9,6 +9,7 @@ import { GALLERY_SHOW } from "./ProductGallery";
 import { SITE_URL, ONLINE_PAYMENT } from "@/lib/site";
 import { buildWhatsAppLink, WA_SELECTION_EVENT } from "@/lib/whatsapp";
 import PetTeePreview from "./PetTeePreview";
+import Promises from "./Promises";
 import { petText } from "@/lib/petTee";
 import { priceForPicks } from "@/lib/pricing";
 
@@ -415,6 +416,7 @@ export default function AddToCart({ product }: { product: Product }) {
           </button>
         )}
       </div>
+      <Promises />
       {buyLines && <CheckoutModal lines={buyLines} source="buy_now" onClose={closeBuy} />}
     </div>
   );
