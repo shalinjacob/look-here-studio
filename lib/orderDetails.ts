@@ -1,3 +1,4 @@
+import { isValidPin } from "@/config/shipping";
 // Delivery details collected in the cart before paying online. Shared by the
 // form (client) and the create-order endpoint (server) so both validate alike.
 
@@ -34,5 +35,6 @@ export function cleanCustomer(raw: Partial<Customer> | undefined): { ok: true; v
   if (!EMAIL_RE.test(email)) return { ok: false, error: "Add a valid email so we can send your receipt." };
   if (address.length < 6) return { ok: false, error: "Add your full delivery address." };
   if (!/^\d{6}$/.test(pincode)) return { ok: false, error: "Add a 6-digit pincode." };
+  if (!isValidPin(pincode)) return { ok: false, error: "We can't find that pincode. Please check it." };
   return { ok: true, value: { name, phone: digits, email, address, city, pincode } };
 }

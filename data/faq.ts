@@ -36,7 +36,7 @@ function teeFaq(p: Product): QA[] {
     { q: `What is the ${p.name} made of?`, a: `${p.material}. Colours: ${p.colour}.` },
     {
       q: `Which size should I pick?`,
-      a: `Sizes run XS to XXL. Check the [size chart](#size-chart): measure your chest and compare it with "to fit chest". The fit is oversized, so stay true to size.`,
+      a: `Sizes run XS to XXL. Check the [size chart](#size-chart): measure your chest and compare it with "to fit chest". The fit is oversized: true to size, or size down one for a less oversized look.`,
     },
     {
       q: `How does the fit run?`,

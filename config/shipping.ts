@@ -40,24 +40,29 @@ export const SHIPPING_ZONES: ShippingZone[] = [
 
 export const DEFAULT_ZONE: Omit<ShippingZone, "prefixes"> = { id: "india", name: "Rest of India", fee: CHECKOUT_FEE };
 
+// The first two digits India Post actually uses (90-99 is the Army Postal Service). This catches
+// made-up numbers like 999999; it can't tell whether every 6-digit code in a real region exists.
+const PIN_REGIONS = /^(1[1-9]|2[0-8]|3[0-46-9]|4\d|5[0-36-9]|6[0-47-9]|7\d|8[0-5])\d{4}$/;
+export const isValidPin = (pincode: string): boolean => PIN_REGIONS.test(pincode.trim());
+
 /** Bengaluru pincodes (the "bengaluru" zone above) */
 export function isBengaluruPin(pincode: string): boolean {
   const pin = pincode.trim();
   const z = SHIPPING_ZONES.find((zone) => zone.id === "bengaluru");
-  return /^[1-9]\d{5}$/.test(pin) && !!z && z.prefixes.some((p) => pin.startsWith(p));
+  return isValidPin(pin) && !!z && z.prefixes.some((p) => pin.startsWith(p));
 }
 
 /** names of cart items that only ship within Bengaluru, when the pincode is a valid one outside it */
 export function localOnlyBlocked(pincode: string, lines: { slug: string }[]): string[] {
   const pin = pincode.trim();
-  if (!/^[1-9]\d{5}$/.test(pin) || isBengaluruPin(pin)) return [];
+  if (!isValidPin(pin) || isBengaluruPin(pin)) return [];
   return lines.map((l) => getProduct(l.slug)).filter((p) => p?.localOnly).map((p) => p!.name);
 }
 
 /** fee for a 6-digit pincode, or null while the pincode isn't valid yet */
 export function shippingFor(pincode: string): { fee: number; zone: string; zoneId: string } | null {
   const pin = pincode.trim();
-  if (!/^[1-9]\d{5}$/.test(pin)) return null;
+  if (!isValidPin(pin)) return null;
   const z = SHIPPING_ZONES.find((zone) => zone.prefixes.some((p) => pin.startsWith(p)));
   return z ? { fee: z.fee, zone: z.name, zoneId: z.id } : { fee: DEFAULT_ZONE.fee, zone: DEFAULT_ZONE.name, zoneId: DEFAULT_ZONE.id };
 }
@@ -85,7 +90,7 @@ export const SHIPPING_SHORT = SHIPPING_IN_PRICE ? "Free shipping across India" :
 
 /** the free-shipping minimum for a valid pincode, or null while it isn't valid */
 export function freeShippingMin(pincode: string): number | null {
-  return /^[1-9]\d{5}$/.test(pincode.trim()) ? FREE_SHIPPING_MIN : null;
+  return isValidPin(pincode) ? FREE_SHIPPING_MIN : null;
 }
 
 /**

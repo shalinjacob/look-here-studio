@@ -965,7 +965,16 @@ const bake = (p: Product): Product => {
     rawPrice: p.price,
     deliveryExtra: extra,
     price: live(p.price),
-    ...(p.variants ? { variants: p.variants.map((v) => ({ ...v, price: live(v.price) })) } : {}),
+    ...(p.variants
+      ? {
+          variants: p.variants.map((v) => ({
+            ...v,
+            price: live(v.price),
+            // "₹x each" is worked out from the price actually charged
+            ...(v.count && v.note?.endsWith(" each") ? { note: `₹${Math.round(live(v.price) / v.count)} each` } : {}),
+          })),
+        }
+      : {}),
   };
 };
 

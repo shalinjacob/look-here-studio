@@ -8,7 +8,7 @@ import WaLink from "@/components/WaLink";
 import { ONLINE_PAYMENT } from "@/lib/site";
 import RazorpayButton from "./RazorpayButton";
 import { setDelivery, useDelivery } from "@/lib/deliveryStore";
-import { orderShipping, localOnlyBlocked, SHIPPING_SHORT, SHIPPING_IN_PRICE, orderTotal } from "@/config/shipping";
+import { orderShipping, localOnlyBlocked, SHIPPING_SHORT, SHIPPING_IN_PRICE, orderTotal, isValidPin } from "@/config/shipping";
 
 // Slide-over cart. Handles qty change, remove, subtotal, and a WhatsApp request.
 
@@ -134,6 +134,9 @@ export default function CartDrawer() {
                 <p className="drawer__local" role="alert">
                   {localOnly.join(", ")} is only delivered within Bengaluru for now. Remove it to order to this pincode, or message us and we&apos;ll tell you when it travels.
                 </p>
+              )}
+              {delivery.pincode.length === 6 && !isValidPin(delivery.pincode) && (
+                <p className="pin__err" role="alert">We can&apos;t find that pincode. Please check it.</p>
               )}
               {ship ? (
                 <>

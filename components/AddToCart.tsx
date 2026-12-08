@@ -110,7 +110,9 @@ export default function AddToCart({ product }: { product: Product }) {
   // what is still missing, spelled out under the button
   const todo = [
     ...missing.map((o) => o.legend.replace(/^CHOOSE YOUR /, "").toLowerCase()),
-    ...fields.filter((f) => !(values[f.id] ?? "").trim()).map((f) => (f.id === "name" ? "pet's name" : "title")),
+    ...fields.filter((f) => !(values[f.id] ?? "").trim()).map((f) =>
+      f.id === "name" ? "pet's name" : f.id === "who" ? "title" : f.label.replace(/\s*\(.*\)/, "").toLowerCase()
+    ),
     ...(needsPhoto && !photoReady ? ["your pet's photo"] : []),
     ...(mm && mixLeft > 0 ? [`${mixLeft} more ${mixLeft === 1 ? mm.noun : mm.noun + "s"}`] : []),
   ];

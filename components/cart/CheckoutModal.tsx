@@ -261,7 +261,7 @@ export default function CheckoutModal({
             <span>Items</span>
             <span>{formatPrice(subtotal)}</span>
             <span>Delivery{ship ? ` · ${ship.zone}` : ""}</span>
-            <span>{ship ? (ship.fee === 0 ? "Free" : "Included in total") : total !== null ? "Free" : "Enter pincode"}</span>
+            <span>{ship ? (ship.fee === 0 ? "Free" : "Included in total") : c.pincode.length === 6 ? "Check pincode" : total !== null ? "Free" : "Enter pincode"}</span>
             <strong>Total</strong>
             <strong>{total ? formatPrice(total) : "—"}</strong>
           </div>

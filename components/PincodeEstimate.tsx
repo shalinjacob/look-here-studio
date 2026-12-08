@@ -41,7 +41,7 @@ export default function PincodeEstimate({ slug, price, localOnly }: { slug: stri
         onChange={(e) => setDelivery({ pincode: e.target.value.replace(/\D/g, "").slice(0, 6) })}
       />
       <div className="pin__result" aria-live="polite">
-        {pincode.length === 6 && !est && <p className="pin__err">That doesn&apos;t look like a valid pincode.</p>}
+        {pincode.length === 6 && !est && <p className="pin__err">We can&apos;t find that pincode. Please check it.</p>}
         {est?.blocked && (
           <p className="pin__err">This piece is only delivered within Bengaluru for now.</p>
         )}

@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import VideoPlayer from "@/components/VideoPlayer";
 import CTA from "@/components/CTA";
+import Link from "next/link";
+import BusinessDetails from "@/components/BusinessDetails";
 
 import { fitMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -62,6 +64,17 @@ export default function WhyPage() {
         </div>
 
       </div>
+
+      <section aria-labelledby="who" className="article" style={{ marginTop: "clamp(40px,6vw,72px)" }}>
+        <div className="article__body policy">
+          <h2 id="who">Who you&apos;re buying from</h2>
+          <BusinessDetails />
+          <p>
+            <Link href="/shipping-returns">Shipping &amp; returns</Link> · <Link href="/terms">Terms</Link> ·{" "}
+            <Link href="/privacy">Privacy</Link> · <Link href="/contact">Contact</Link>
+          </p>
+        </div>
+      </section>
 
       <section id="process" style={{ marginTop: "clamp(56px,8vw,112px)", scrollMarginTop: "160px" }}>
         <div className="pagehead" style={{ padding: 0 }}>

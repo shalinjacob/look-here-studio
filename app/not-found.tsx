@@ -1,4 +1,7 @@
+import type { Metadata } from "next";
 import CTA from "@/components/CTA";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

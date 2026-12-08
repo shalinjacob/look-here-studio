@@ -4,10 +4,9 @@ import { EMAIL, BRAND_NAME } from "@/lib/site";
 
 import { fitMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import BusinessDetails, { Grievances } from "@/components/BusinessDetails";
 import { pageLd } from "@/lib/structuredData";
-// DRAFT. OWNER + legal review required (e.g. against India's Digital Personal
-// Data Protection Act, 2023). OWNER: legal entity name + registered address.
-const UPDATED = "6 October 2026";
+const UPDATED = "8 December 2026";
 
 export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/privacy" },
@@ -21,18 +20,15 @@ export default function PrivacyPage() {
       <JsonLd data={pageLd("WebPage", { name: "Privacy Policy", path: "/privacy", description: "How Look Here Studio handles your data." })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pagehead" style={{ padding: 0 }}>
-        <div className="pagehead__row"><span>PRIVACY</span><span>DRAFT</span></div>
+        <div className="pagehead__row"><span>PRIVACY</span><span>LOOK HERE STUDIO</span></div>
         <h1 className="pagehead__title">Privacy Policy</h1>
-        <p className="pagehead__sub draftline">Draft, last updated {UPDATED}.</p>
+        <p className="pagehead__sub">Last updated {UPDATED}.</p>
       </div>
 
       <div className="article" style={{ marginTop: "clamp(32px,5vw,64px)" }}>
         <div className="article__body policy">
           <h2>Who we are</h2>
-          <p>
-            Look Here Studio is a design studio in Bengaluru, Karnataka, India. For anything about
-            your data, email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>.
-          </p>
+          <BusinessDetails />
 
           <h2>What we collect</h2>
           <ul>
@@ -40,8 +36,20 @@ export default function PrivacyPage() {
             <li><strong>WhatsApp messages</strong>: our order conversations with you.</li>
             <li><strong>Sign-ups</strong>: your email, and your WhatsApp number if you choose to give it, when you join the Founding List or ask to hear about an object.</li>
             <li><strong>Messages</strong>: what you send us through the contact form, email or WhatsApp.</li>
-            <li><strong>Analytics cookies</strong>, if enabled: how the site is used (pages viewed, objects added to cart), collected by tools such as Google Analytics and Meta Pixel.</li>
+            <li><strong>Usage data</strong>, only if you accept cookies: pages viewed, objects added to cart and where your visit came from.</li>
           </ul>
+
+          <h2 id="cookies">Cookies and browser storage</h2>
+          <p>
+            Your browser stores your cart, the delivery details you type during a visit, where your visit
+            came from (so we know which link led to an order) and your cookie choice. The shop needs these
+            or uses them only for your order.
+          </p>
+          <p>
+            Analytics and advertising cookies (Google Analytics, and Meta or OpenAI measurement pixels when
+            we run ads) load only if you choose Accept. You can change your choice at any time with
+            &ldquo;Cookie settings&rdquo; at the bottom of any page.
+          </p>
 
           <h2>Payments</h2>
           <p>
@@ -63,7 +71,9 @@ export default function PrivacyPage() {
           <ul>
             <li>Our courier, to deliver your order.</li>
             <li>WhatsApp (Meta), the channel we use for order conversations.</li>
-            <li>Email, analytics and advertising tools, if enabled, which process data on our behalf.</li>
+            <li>Razorpay, to take your payment.</li>
+            <li>Our website host and email service providers, to run the site and send your order and messages to us.</li>
+            <li>Analytics and advertising tools (Google, Meta, OpenAI), only if you accept cookies.</li>
           </ul>
           <p>We don&apos;t sell your data.</p>
 
@@ -79,6 +89,9 @@ export default function PrivacyPage() {
             given (for example, to WhatsApp updates). Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>{" "}
             and we&apos;ll respond promptly.
           </p>
+
+          <h2>Complaints and grievances</h2>
+          <Grievances />
 
           <h2>Related</h2>
           <p>

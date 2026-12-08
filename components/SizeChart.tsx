@@ -31,7 +31,7 @@ export default function SizeChart() {
         Measurements in {cm ? "cm" : "inches"}. &ldquo;To fit chest&rdquo; is your body; the rest are the tee laid flat, ±0.5&Prime;.
         Chest: measure around the fullest part with your arms slightly raised. Length: from the highest point of the shoulder
         to the hem. Shoulder: seam to seam. The fit is <strong>oversized</strong>: dropped shoulders, falls loose.
-        Between sizes? Stay true to size.
+        True to size. Size down one for a less oversized look.
       </p>
     </div>
   );

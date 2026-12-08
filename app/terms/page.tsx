@@ -6,9 +6,9 @@ import { formatPrice } from "@/data/products";
 
 import { fitMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
+import BusinessDetails, { Grievances } from "@/components/BusinessDetails";
 import { pageLd } from "@/lib/structuredData";
-// DRAFT. OWNER + legal review required: legal entity, GST wording, governing law.
-const UPDATED = "23 November 2026";
+const UPDATED = "8 December 2026";
 
 export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/terms" },
@@ -22,19 +22,23 @@ export default function TermsPage() {
       <JsonLd data={pageLd("WebPage", { name: "Terms", path: "/terms", description: "Terms of sale for Look Here Studio orders." })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pagehead" style={{ padding: 0 }}>
-        <div className="pagehead__row"><span>TERMS</span><span>DRAFT</span></div>
+        <div className="pagehead__row"><span>TERMS</span><span>LOOK HERE STUDIO</span></div>
         <h1 className="pagehead__title">Terms of Sale</h1>
-        <p className="pagehead__sub draftline">Draft, last updated {UPDATED}.</p>
+        <p className="pagehead__sub">Last updated {UPDATED}.</p>
       </div>
 
       <div className="article" style={{ marginTop: "clamp(32px,5vw,64px)" }}>
         <div className="article__body policy">
+          <h2>Who you&apos;re buying from</h2>
+          <BusinessDetails />
+
           <h2>How ordering works</h2>
           <p>
             Standard objects and small-run pieces are paid for online at checkout. Your order is
             confirmed once your payment goes through, and we then confirm your delivery details with
-            you. Custom and personalised pieces are arranged with us on WhatsApp, where we confirm the
-            price, details and dispatch date before you pay.
+            you. Personalised pieces listed with a price can be ordered the same way. Other custom work is
+            arranged with us on WhatsApp, where we confirm the price, details and dispatch date before
+            you pay.
           </p>
 
           <h2>Small runs</h2>
@@ -60,7 +64,8 @@ export default function TermsPage() {
 
           <h2>Shipping</h2>
           <p>
-            We ship within India only. {SHIPPING_IN_PRICE
+            We ship within India only, and a few pieces (marked on their product page) deliver within
+            Bengaluru only. {SHIPPING_IN_PRICE
               ? "Shipping is free: delivery is built into the price of each object, so your total does not change at checkout."
               : `Shipping is free on orders of ${formatPrice(FREE_SHIPPING_MIN)} and over. Below that, a flat ${formatPrice(FLAT_SHIPPING_FEE)} delivery charge, the same all over India, is included in your total at checkout.`}{SHIPPING_IN_PRICE ? "" : " Large or heavy pieces carry an additional per-piece handling charge, which still applies on orders that qualify for free shipping."}
           </p>
@@ -101,6 +106,9 @@ export default function TermsPage() {
 
           <h2>Governing law</h2>
           <p>These terms are governed by the laws of India.</p>
+
+          <h2>Complaints and grievances</h2>
+          <Grievances />
 
           <h2>Contact</h2>
           <p>

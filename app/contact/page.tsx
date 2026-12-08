@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
+import BusinessDetails, { Grievances } from "@/components/BusinessDetails";
 import Link from "next/link";
 import { INSTAGRAM_URL, PINTEREST_URL } from "@/lib/site";
 import { SETUP_FEE, SETUP_WAIVED_FROM } from "@/config/custom";
@@ -30,16 +31,11 @@ export default function ContactPage() {
 
       <div className="contact__grid">
         <aside className="contact__aside">
-          <p>
-            <strong>Email</strong>
-            <br />
-            <a href="mailto:hello@lookherestudio.in">hello@lookherestudio.in</a>
-          </p>
-          <p style={{ marginTop: 24 }}>
-            <strong>Studio</strong>
-            <br />
-            Bengaluru, India
-          </p>
+          <BusinessDetails />
+          <div style={{ marginTop: 24 }}>
+            <strong>Complaints</strong>
+            <Grievances />
+          </div>
           <p style={{ marginTop: 24 }}>
             <strong>Elsewhere</strong>
             <br />

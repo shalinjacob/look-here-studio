@@ -78,7 +78,7 @@ function smallTee(t: SmallTeeSpec): Product {
       { id: "colour", legend: "COLOUR", choices: [{ id: t.colour.id, label: t.colour.label, image: t.images[0] }] },
     ],
     care: TEE_CARE,
-    installation: "Print sits on the front of the tee. Fits oversized: size down for a closer fit.",
+    installation: "Print sits on the front of the tee. Oversized fit, true to size. Size down one for a less oversized look.",
     seoTitle: `${t.name} T-Shirt: Small-Run Vinyl Print Tee`,
     seoDescription: `${t.copy.split(". ")[0]}. Oversized cotton tee, heat-pressed vinyl print, XS–XXL. Small run, made to order in Bengaluru, {price}.`,
   };
@@ -123,7 +123,7 @@ const achaariGend = smallTee({
 // Full-colour photographic print (not vinyl), 18 cm wide, centred on the chest.
 const chicSheeps: Product = {
   ...smallTee({
-    n: 31,
+    n: 42,
     slug: "chic-sheeps",
     name: "Chic Sheeps",
     copy: "Two very well-dressed sheep in knitted cardigans and embroidered jackets, over a chunky 70s CHIC SHEEPS wordmark. For anyone whose wardrobe is mostly wool and attitude.",

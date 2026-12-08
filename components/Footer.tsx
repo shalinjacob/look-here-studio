@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { INSTAGRAM_URL, PINTEREST_URL } from "@/lib/site";
+import { INSTAGRAM_URL, PINTEREST_URL, EMAIL } from "@/lib/site";
+import { businessRows, GRIEVANCE_PHONE } from "@/config/business";
+import CookieSettingsButton from "./CookieSettingsButton";
 
 export default function Footer() {
   return (
@@ -12,6 +14,17 @@ export default function Footer() {
               <img src="/logo-stacked.webp" width={480} height={480} alt="LOOK HERE STUDIO" loading="lazy" decoding="async" />
             </Link>
             <p className="footer__sub">BENGALURU / INDIA</p>
+            <p className="footer__business">
+              {businessRows().map(([label, value]) => (
+                <span key={label}>
+                  {label}: {value}
+                  <br />
+                </span>
+              ))}
+              {EMAIL}
+              <br />
+              {GRIEVANCE_PHONE}
+            </p>
           </div>
 
           <div className="footer__cols">
@@ -34,6 +47,7 @@ export default function Footer() {
               <Link href="/shipping-returns">Shipping &amp; returns</Link>
               <Link href="/privacy">Privacy</Link>
               <Link href="/terms">Terms</Link>
+              <CookieSettingsButton />
             </div>
             <div className="footer__col">
               <h4>ELSEWHERE</h4>
