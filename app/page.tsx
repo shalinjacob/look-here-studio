@@ -58,17 +58,19 @@ export default function HomePage() {
   return (
     <>
       <JsonLd data={orgLd} />
-      <Hero />
-      <div className="wrap">
-        <Promises className="promises--band" />
+      <div className="home">
+        <Hero />
+        <div className="wrap">
+          <Promises className="promises--band" />
+        </div>
+        <FreshCoasters />
+        <ObjectsPreview />
+        <WhyLookHere />
+        <CurrentDrop />
+        <SmallRunsFeature />
+        <MadeHere />
+        <NewsletterSection />
       </div>
-      <FreshCoasters />
-      <ObjectsPreview />
-      <WhyLookHere />
-      <CurrentDrop />
-      <SmallRunsFeature />
-      <MadeHere />
-      <NewsletterSection />
     </>
   );
 }
