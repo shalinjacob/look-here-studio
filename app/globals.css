@@ -84,6 +84,8 @@ input { font: inherit; }
 .cta--link:hover .cta__arrow, .cta--stamp:hover .cta__arrow { transform: translateX(6px); }
 /* thin rule between the home page sections */
 .home > section { border-top: 1px solid var(--line); }
+/* the shipping band sits right above a divider: drop its own bottom line */
+.home .promises--band { border-bottom: 0; }
 .cta:disabled, .cta[disabled] { opacity: .65; cursor: default; }
 
 /* ==========================================================================
@@ -271,6 +273,10 @@ input { font: inherit; }
 .tile__cat { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: 3px; }
 .tile__foot { margin-top: 10px; }
 .tile__price { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+/* tiles with buttons: keep the buttons level across a row */
+.tile--buy { display: flex; flex-direction: column; }
+.tile__buy { margin-top: auto; padding-top: 14px; display: grid; gap: 8px; }
+.tile__buy .cta { min-width: 0; width: 100%; padding: 13px 8px; text-align: center; }
 
 /* home: fresh-off-the-floor spotlight */
 .fresh { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(24px, 5vw, 72px); align-items: center; }

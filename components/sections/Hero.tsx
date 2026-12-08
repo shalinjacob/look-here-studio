@@ -29,13 +29,6 @@ export default function Hero() {
             <CTA href="/objects" variant="stamp">SHOP OBJECTS</CTA>
             <CTA href="/custom" variant="link">ORDER A CUSTOM ONE</CTA>
           </div>
-          <div className="hero__aside">
-            COLOUR
-            <br />
-            SHAPES
-            <br />
-            GOOD SPACES.
-          </div>
         </div>
       </div>
     </section>

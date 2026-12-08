@@ -1,6 +1,7 @@
 import Link from "next/link";
 import SmartImage from "./SmartImage";
 import Reveal from "./Reveal";
+import TileBuy from "./TileBuy";
 import { badge, formatPrice, isPurchasable, hasPriceRange, isComingSoon, fullName } from "@/data/products";
 import { altFor } from "@/data/images";
 import type { Product } from "@/lib/types";
@@ -11,14 +12,17 @@ import type { Product } from "@/lib/types";
 export default function ProductTile({
   product: p,
   delay = 0,
+  buy = false,
 }: {
   product: Product;
   delay?: number;
+  /** show BUY NOW / ADD TO CART under the tile */
+  buy?: boolean;
 }) {
   // second image = lifestyle context revealed on hover (Mejuri "shop the look")
   const hoverSrc = p.lifestyleImages[0] ?? p.images[1];
   return (
-    <Reveal as="article" delay={delay} className="tile">
+    <Reveal as="article" delay={delay} className={buy ? "tile tile--buy" : "tile"}>
       <Link href={`/objects/${p.slug}`} className="tile__link">
         <div className={`tile__frame${p.imageFit === "cover" ? " tile__frame--cover" : ""}`}>
           <SmartImage
@@ -59,6 +63,7 @@ export default function ProductTile({
           </div>
         </div>
       </Link>
+      {buy && <TileBuy product={p} />}
     </Reveal>
   );
 }

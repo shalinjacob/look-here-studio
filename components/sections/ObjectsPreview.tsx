@@ -3,7 +3,7 @@ import ProductTile from "../ProductTile";
 import CTA from "../CTA";
 import { getFeatured } from "@/data/products";
 
-// 02 / OBJECTS — a preview of the catalogue. Each tile is fully clickable.
+// 02 / OBJECTS — a preview of the catalogue. Tiles link to the product and have buy buttons.
 export default function ObjectsPreview() {
   const featured = getFeatured();
   return (
@@ -14,14 +14,13 @@ export default function ObjectsPreview() {
         <div className="objects__head">
           <h2 className="objects__title">A few things we&apos;re making.</h2>
           <p className="objects__intro">
-            Objects for brighter spaces and a slower way of living. The whole
-            object is the link — tap anything to open it.
+            Objects for brighter spaces and a slower way of living.
           </p>
         </div>
 
         <div className="tilegrid">
           {featured.map((p, i) => (
-            <ProductTile key={p.slug} product={p} delay={(i % 4) * 60} />
+            <ProductTile key={p.slug} product={p} delay={(i % 4) * 60} buy />
           ))}
         </div>
 
