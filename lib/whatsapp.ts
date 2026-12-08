@@ -94,8 +94,8 @@ export function pageContext(pathname: string): PageContext {
   return { type: "other", url };
 }
 
-/** Nov 2026: nothing but Small Runs can be asked about on WhatsApp. True on coming-soon
- *  product pages and on listings made up only of coming-soon products. */
+/** True on coming-soon product pages and on category listings made up only of coming-soon
+ *  products: no WhatsApp ask there. */
 export function waHidden(pathname: string): boolean {
   const path = pathname.replace(/\/+$/, "") || "/";
   const parts = path.split("/").filter(Boolean);
@@ -103,9 +103,6 @@ export function waHidden(pathname: string): boolean {
     const p = getProduct(parts[1]);
     return !!p && isComingSoon(p);
   }
-  if (path === "/objects") return true;
-  if (parts[0] === "collections") return true;
-  if (parts[0] === "gift-guide") return true;
   if (parts.length === 1 || parts.length === 2) {
     const c = parts.length === 2 ? getSubCategory(parts[0], parts[1]) : getCategory(parts[0]);
     if (c) {

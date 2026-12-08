@@ -5,6 +5,7 @@ import { FLAT_SHIPPING_FEE, FREE_SHIPPING_MIN, SHIPPING_IN_PRICE } from "@/confi
 import { formatPrice } from "@/data/products";
 
 import { fitMeta } from "@/lib/seo";
+import { CANCELLATION } from "@/lib/orderPolicy";
 import JsonLd from "@/components/JsonLd";
 import BusinessDetails, { Grievances } from "@/components/BusinessDetails";
 import { pageLd } from "@/lib/structuredData";
@@ -61,8 +62,11 @@ export default function TermsPage() {
           <p>
             Prices are shown in Indian rupees (₹). You can pay online at checkout (UPI, cards,
             netbanking via Razorpay). For personalised and custom pieces, we&apos;ll send you the payment
-            details on WhatsApp once you approve the proof. The total you see at checkout includes delivery.
+            details on WhatsApp once you approve the proof. The total you see at checkout includes delivery. We don&apos;t offer cash on delivery.
           </p>
+
+          <h2>Cancellations</h2>
+          <p>{CANCELLATION}</p>
 
           <h2>Shipping</h2>
           <p>

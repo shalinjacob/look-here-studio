@@ -7,6 +7,7 @@ import { formatPrice } from "@/data/products";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 
 import { fitMeta } from "@/lib/seo";
+import { CANCELLATION } from "@/lib/orderPolicy";
 import JsonLd from "@/components/JsonLd";
 import { pageLd } from "@/lib/structuredData";
 // Keep in step with the return-policy structured data in lib/structuredData.ts.
@@ -60,6 +61,12 @@ export default function ShippingReturnsPage() {
             confirm availability, lead time and the total with you. Personalised pieces are proof first:
             you pay only after you approve the proof.
           </p>
+
+          <h2>Cancellations and payment</h2>
+          <ul>
+            <li>{CANCELLATION}</li>
+            <li>We don&apos;t offer cash on delivery.</li>
+          </ul>
 
           <h2>Returns</h2>
           <ul>

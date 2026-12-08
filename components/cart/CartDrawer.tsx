@@ -190,7 +190,7 @@ export default function CartDrawer() {
                   </label>
                 )}
               </div>
-              <p className="drawer__note">Pay securely online (UPI, cards, netbanking). We confirm your delivery details after payment.</p>
+              <p className="drawer__note">Pay securely online (UPI, cards, netbanking). We confirm your delivery details after payment. No cash on delivery. Cancel within 12 hours of ordering.</p>
 
               {ONLINE_PAYMENT ? (
                 <RazorpayButton blocked={localOnly.length > 0} />

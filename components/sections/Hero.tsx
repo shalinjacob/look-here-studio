@@ -1,7 +1,7 @@
 import CTA from "../CTA";
 
 // 01 / HERO — big editorial statement with product images embedded in the type.
-// Leads with Small Runs (the range that is available now).
+// The main button leads to Objects.
 // The single logo lives in the nav (animated, top-centre); the hero leads with
 // the headline, as in the reference.
 
@@ -26,7 +26,7 @@ export default function Hero() {
 
         <div className="hero__foot">
           <div className="hero__ctas">
-            <CTA href="/small-runs" variant="stamp">SHOP SMALL RUNS</CTA>
+            <CTA href="/objects" variant="stamp">SHOP OBJECTS</CTA>
             <CTA href="/custom" variant="link">ORDER A CUSTOM ONE</CTA>
           </div>
           <div className="hero__aside">

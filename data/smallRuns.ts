@@ -354,8 +354,8 @@ const roadTripMagnet: Product = {
   id: "s12",
   objectNumber: "S12",
   slug: "starry-road-trip-magnet",
-  name: "Starry Road to Manichithrathzhu Magnet",
-  shortName: "Starry Road to Manichithrathzhu",
+  name: "Starry Road to Manichithrathazhu Magnet",
+  shortName: "Starry Road to Manichithrathazhu",
   category: "Small Run",
   subcategory: "Magnet",
   tags: ["art"],
@@ -376,7 +376,7 @@ const roadTripMagnet: Product = {
   process: MAGNET_PROCESS,
   care: "Wipe with a dry cloth. Keep away from water.",
   installation: "Sticks to any steel or iron surface, like a fridge door.",
-  seoTitle: "Starry Road to Manichithrathzhu: Painterly Fridge Magnet",
+  seoTitle: "Starry Road to Manichithrathazhu: Painterly Fridge Magnet",
   seoDescription: "A slim rigid fridge magnet: three travellers in a red convertible under a swirling starry sky. Small run, made to order in Bengaluru, {price}.",
 };
 

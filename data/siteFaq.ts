@@ -1,3 +1,4 @@
+import { CANCELLATION } from "@/lib/orderPolicy";
 import type { QA } from "@/lib/types";
 import { WISHLIST_MODE } from "@/lib/site";
 import { FLAT_SHIPPING_FEE, FREE_SHIPPING_MIN, SHIPPING_IN_PRICE } from "@/config/shipping";
@@ -11,6 +12,8 @@ export const siteFaq: { group: string; items: QA[] }[] = [
       { q: "How do I order from Look Here Studio?", a: WISHLIST_MODE ? "Right now we're taking wishlist sign-ups: tap “Join the wishlist” on any product: it opens WhatsApp with a message ready to send, so just add your name and pincode. We'll message you as soon as it's ready to order, confirm the details there, then send you payment details." : "Add objects to your cart and pay online (UPI, cards or netbanking). We confirm your delivery details after payment. Personalised and custom pieces are proof first: send the details on WhatsApp and pay once you approve the proof." },
       { q: "Can I pay on the website?", a: "Yes. Pay online at checkout through Razorpay (UPI, cards, netbanking), or send your order on WhatsApp and pay after we confirm. We'll never ask for your card details, an OTP or a PIN in a chat." },
       { q: "When is my order confirmed?", a: "For standard pieces, once your online payment goes through, or when we confirm your WhatsApp order. For personalised pieces, once you approve the proof and pay." },
+      { q: "Is cash on delivery available?", a: "No. Pay online at checkout, or on WhatsApp once we confirm your order." },
+      { q: "Can I cancel my order?", a: CANCELLATION },
       { q: "Can I ask a question before ordering?", a: "Of course. WhatsApp +91 93806 70901 or email hello@lookherestudio.in, or use the “Ask on WhatsApp” button on any product page." },
     ],
   },
