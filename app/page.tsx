@@ -63,10 +63,10 @@ export default function HomePage() {
         <Promises className="promises--band" />
       </div>
       <FreshCoasters />
-      <SmallRunsFeature />
+      <ObjectsPreview />
       <WhyLookHere />
       <CurrentDrop />
-      <ObjectsPreview />
+      <SmallRunsFeature />
       <MadeHere />
       <NewsletterSection />
     </>

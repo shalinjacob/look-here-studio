@@ -2,7 +2,7 @@ import ProductTile from "../ProductTile";
 import CTA from "../CTA";
 import { getProduct } from "@/data/products";
 
-// 02 / SMALL RUNS — the range that is available now, front and centre on the home page.
+// 05 / SMALL RUNS — decals, magnets and tees.
 const SLUGS = [
   "elephant-in-the-room",
   "fierce-fish",
@@ -18,7 +18,7 @@ export default function SmallRunsFeature() {
     <section className="section" id="small-runs" aria-label="Small Runs">
       <div className="wrap">
         <div className="slabel">
-          <span>02 / SMALL RUNS</span>
+          <span>05 / SMALL RUNS</span>
           <span className="slabel__note">SHORT BATCHES.<br />MADE TO ORDER IN BENGALURU.</span>
         </div>
 
