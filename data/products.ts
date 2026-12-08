@@ -1,7 +1,7 @@
 import { WISHLIST_MODE } from "@/lib/site";
 import type { Product, ProductStatus, FilterTag, Occasion } from "@/lib/types";
 import { smallRuns as smallRunsRaw } from "./smallRuns";
-import { SHIPPING_IN_PRICE, deliveryAllowance } from "@/config/deliveryFee";
+import { SHIPPING_IN_PRICE, BULKY_EXTRA, deliveryAllowance } from "@/config/deliveryFee";
 
 // ---------------------------------------------------------------------------
 // The catalogue.
@@ -75,7 +75,7 @@ const objectsRaw: Product[] = [
     dimensions: "240 × 90 × 260 mm",
     price: 9200,
     currency: "INR",
-    status: "coming-soon",
+    status: "available",
     images: ["/objects/acrylic-lamp-1.webp", "/objects/acrylic-lamp-2.webp"],
     lifestyleImages: [],
     imageFit: "cover",
@@ -208,7 +208,7 @@ const objectsRaw: Product[] = [
     dimensions: "Each panel approx. 400 × 500 × 40 mm",
     price: 8300,
     currency: "INR",
-    status: "coming-soon",
+    status: "available",
     images: [
       "/objects/words-look-here.webp",
       "/objects/words-love-more.webp",
@@ -249,7 +249,7 @@ const objectsRaw: Product[] = [
     dimensions: "340 × 340 × 30 mm",
     price: 8200,
     currency: "INR",
-    status: "coming-soon",
+    status: "available",
     images: ["/objects/layered-wall-clock.webp"],
     lifestyleImages: ["/lifestyle/athome-layered-clock.webp"],
     leadTime: "Made to order · dispatched within 10 working days",
@@ -308,7 +308,7 @@ const objectsRaw: Product[] = [
     dimensions: "800 × 1600 × 60 mm",
     price: 24000,
     currency: "INR",
-    status: "coming-soon",
+    status: "available",
     images: ["/objects/ripple-mirror.webp"],
     lifestyleImages: [],
     imageFit: "cover",
@@ -399,7 +399,7 @@ const objectsRaw: Product[] = [
     dimensions: "220 × 220 mm board",
     price: 4900,
     currency: "INR",
-    status: "coming-soon",
+    status: "available",
     images: ["/objects/x-plus-o.webp"],
     lifestyleImages: [],
     imageFit: "cover",
@@ -857,7 +857,7 @@ const objectsRaw: Product[] = [
     dimensions: "900 × 620 × 45 mm",
     price: 18000,
     currency: "INR",
-    status: "coming-soon",
+    status: "available",
     images: ["/objects/love-more.webp", "/objects/love-more-2.webp"],
     lifestyleImages: [],
     imageFit: "cover",
@@ -952,26 +952,24 @@ const objectsRaw: Product[] = [
   },
 ];
 
-/** Nov 2026: only Small Runs are on sale. Every home object is "Coming soon":
- *  no cart, no WhatsApp ask, no price shown. To open one up, remove it from this map. */
-const ON_SALE_OBJECTS = ["patterned-coasters"];
-/** There is no shipping cost (see SHIPPING_IN_PRICE): a delivery allowance is added to the price of
- *  everything that is live, here, once. The data files keep the bare shelf prices. Base price and
+/** There is no shipping cost (see SHIPPING_IN_PRICE): a delivery allowance (plus any large-piece
+ *  amount from BULKY_EXTRA) is added to the price of everything that is live, here, once. The data files keep the bare shelf prices. Base price and
  *  each variant get the allowance for their own price band; option picks are handled in
  *  priceForPicks, which works from rawPrice. */
-const bake = (p: Product): Product =>
-  !SHIPPING_IN_PRICE || p.price == null || p.status === "coming-soon"
-    ? p
-    : {
-        ...p,
-        rawPrice: p.price,
-        price: p.price + deliveryAllowance(p.price),
-        ...(p.variants ? { variants: p.variants.map((v) => ({ ...v, price: v.price + deliveryAllowance(v.price) })) } : {}),
-      };
+const bake = (p: Product): Product => {
+  if (!SHIPPING_IN_PRICE || p.price == null || p.status === "coming-soon") return p;
+  const extra = BULKY_EXTRA[p.slug] ?? 0;
+  const live = (shelf: number) => shelf + deliveryAllowance(shelf) + extra;
+  return {
+    ...p,
+    rawPrice: p.price,
+    deliveryExtra: extra,
+    price: live(p.price),
+    ...(p.variants ? { variants: p.variants.map((v) => ({ ...v, price: live(v.price) })) } : {}),
+  };
+};
 
-const objects: Product[] = objectsRaw
-  .map((o) => (ON_SALE_OBJECTS.includes(o.slug) ? o : { ...o, status: "coming-soon" as const }))
-  .map(bake);
+const objects: Product[] = objectsRaw.map(bake);
 export const smallRuns: Product[] = smallRunsRaw.map(bake);
 
 /** everything we sell: home objects + small runs */

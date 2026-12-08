@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { deliveryAllowance, SHIPPING_IN_PRICE, ALLOWANCE_BELOW, ALLOWANCE_FROM } from "../config/deliveryFee";
+import { deliveryAllowance, BULKY_EXTRA, SHIPPING_IN_PRICE, ALLOWANCE_BELOW, ALLOWANCE_FROM } from "../config/deliveryFee";
 import { products, canOrderNow } from "../data/products";
 import { orderTotal } from "../config/shipping";
 
@@ -16,7 +16,7 @@ test("every live product carries its allowance, base and variants, and says what
   assert.ok(live.length > 0);
   for (const p of live) {
     assert.ok(p.rawPrice !== undefined, p.slug);
-    assert.equal(p.price, p.rawPrice! + deliveryAllowance(p.rawPrice!), p.slug);
+    assert.equal(p.price, p.rawPrice! + deliveryAllowance(p.rawPrice!) + (BULKY_EXTRA[p.slug] ?? 0), p.slug);
     for (const v of p.variants ?? []) assert.ok(v.price > 0, p.slug);
   }
   const magnet = products.find((p) => p.slug === "swan-revolt-magnet")!;
