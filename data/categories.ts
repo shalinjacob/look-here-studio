@@ -53,6 +53,34 @@ export const categories: Category[] = [
     posts: ["why-we-make-things-in-small-runs"],
   },
   {
+    slug: "art-prints",
+    name: "Art prints",
+    metaTitle: "Art Prints & LED-Framed Art, Made to Order",
+    metaDescription: "Backlit art prints in slim LED frames, plus small-run prints from A4, unframed or framed. Made to order in Bengaluru, shipping across India.",
+    answer:
+      "All of Look Here Studio's art in one place: seven backlit [Editions](/collections/editions) in slim LED frames (A2, {price:blood-moon} each), the [Slim LED Quote Frame](/objects/slim-led-quote-frame) (A1, {price:slim-led-quote-frame}), small-run art prints from {price:elephant-in-the-room}, and framed vinyl-on-fabric art ({price:trying-to-get-my-shit-together}).",
+    sections: [],
+    faq: [
+      { q: "Can I get my own artwork made?", a: "Yes. [Send us your design](/custom) and we'll confirm the price before you pay." },
+    ],
+    products: ["old-habits", "smoke-and-feathers", "pomegranate-study", "blood-moon", "sunglasses-at-court", "still-water", "road-trip-in-bloom", "slim-led-quote-frame", "elephant-in-the-room", "mermaid-coconut", "fierce-fish", "tongue-out-tiger", "chilling-banana", "bitchaari", "meen-girls", "mona-porotta", "nice-kundi", "nonchalant", "not-taking-questions", "outrageous-quote-poster", "chilli-jar-print", "cat-nap-print", "two-chillies-print", "spilled-peppercorns-print", "trying-to-get-my-shit-together"],
+    posts: ["how-to-hang-a4-prints-and-small-art"],
+  },
+  {
+    slug: "lamps",
+    name: "Lamps & lights",
+    metaTitle: "Designer Lamps & Lightboxes, Made to Order",
+    metaDescription: "A fluorescent acrylic table lamp, a custom lightbox with your own words and a backlit quote frame. Made to order in Bengaluru, shipping across India.",
+    answer:
+      "Look Here Studio makes three lights for the home in Bengaluru: the [Acrylic Lamp](/objects/acrylic-lamp) ({price:acrylic-lamp}), a slab of fluorescent orange acrylic with a globe bulb, the [Custom Lightbox](/objects/custom-lightbox) with your words in any language ({price:custom-lightbox}), and the backlit [Slim LED Quote Frame](/objects/slim-led-quote-frame) ({price:slim-led-quote-frame}).",
+    sections: [],
+    faq: [
+      { q: "Can I get my own words lit up?", a: "Yes, with the [Custom Lightbox](/objects/custom-lightbox): any text, any language, any light colour." },
+    ],
+    products: ["acrylic-lamp", "custom-lightbox", "slim-led-quote-frame"],
+    posts: [],
+  },
+  {
     slug: "wall-clocks",
     name: "Wall clocks",
     metaTitle: "Designer Wall Clocks, Made in Bengaluru | Look Here Studio",
@@ -133,12 +161,12 @@ export const categories: Category[] = [
   },
   {
     slug: "wall-art",
-    name: "Wall art",
+    name: "Wall objects",
     metaTitle: "Metal & Typographic Wall Art, Made in Bengaluru | Look Here Studio",
     metaDescription:
       "Laser-cut metal wall art, mirror-gold lettering, cut-through word panels and backlit quote frames. Made to order in Bengaluru, shipping across India.",
     answer:
-      "Look Here Studio's wall art is laser-cut and lettered in its Bengaluru studio: metal silhouettes like [Cat Got Your Heart](/objects/cat-got-your-heart) ({price:cat-got-your-heart}) and [Small Planet](/objects/small-planet) ({price:small-planet}), mirror-gold [Love More](/objects/love-more) lettering ({price:love-more}), [Four-Letter Words](/objects/four-letter-words) panels ({price:four-letter-words} for two) and the backlit [Slim LED Quote Frame](/objects/slim-led-quote-frame). All made to order, shipped across India.",
+      "Look Here Studio's wall objects are laser-cut and lettered in its Bengaluru studio: metal silhouettes like [Cat Got Your Heart](/objects/cat-got-your-heart) ({price:cat-got-your-heart}) and [Small Planet](/objects/small-planet) ({price:small-planet}), mirror-gold [Love More](/objects/love-more) lettering ({price:love-more}), [Four-Letter Words](/objects/four-letter-words) panels ({price:four-letter-words} for two) and the backlit [Slim LED Quote Frame](/objects/slim-led-quote-frame). All made to order, shipped across India.",
     sections: [
       {
         heading: "Metal or words?",

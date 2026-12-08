@@ -6,19 +6,33 @@ import { useEffect, useState } from "react";
 import { useCart } from "./cart/CartContext";
 import AnimatedLogo from "./AnimatedLogo";
 
-const SHOP = [
-  { href: "/small-runs", label: "SMALL RUNS" },
-  { href: "/objects", label: "OBJECTS" },
+// SHOP menu (desktop dropdown + mobile menu). Rows with `sub` open a dropdown of their own.
+const SHOP: { href: string; label: string; sub?: { href: string; label: string }[] }[] = [
+  {
+    href: "/objects",
+    label: "OBJECTS",
+    sub: [
+      { href: "/art-prints", label: "ART PRINTS" },
+      { href: "/lamps", label: "LAMPS & LIGHTS" },
+      { href: "/wall-clocks", label: "CLOCKS" },
+      { href: "/mirrors", label: "MIRRORS" },
+      { href: "/objects/patterned-coasters", label: "COASTERS" },
+      { href: "/wall-art", label: "WALL OBJECTS" },
+      { href: "/frames-and-shelves", label: "FRAMES & SHELVES" },
+      { href: "/table-decor", label: "TABLE DECOR" },
+    ],
+  },
+  {
+    href: "/small-runs",
+    label: "SMALL RUNS",
+    sub: [
+      { href: "/small-runs/wall-decals", label: "WALL DECALS" },
+      { href: "/small-runs/fridge-magnets", label: "FRIDGE MAGNETS" },
+      { href: "/small-runs/tees", label: "TEES" },
+    ],
+  },
   { href: "/custom", label: "CUSTOM" },
   { href: "/gift-guide", label: "GIFTS" },
-];
-
-// Shown under SMALL RUNS in the SHOP menu (desktop dropdown + mobile menu).
-const SMALL_RUNS_SUB = [
-  { href: "/small-runs/wall-decals", label: "WALL DECALS" },
-  { href: "/small-runs/art", label: "ART" },
-  { href: "/small-runs/fridge-magnets", label: "FRIDGE MAGNETS" },
-  { href: "/small-runs/tees", label: "TEES" },
 ];
 
 const AFTER_SHOP = [
@@ -32,11 +46,17 @@ export default function Nav() {
   const { count, ready, openCart } = useCart();
   const [menuOpen, setMenuOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
+  const [subOpen, setSubOpen] = useState<string | null>(null);
 
   useEffect(() => {
     setMenuOpen(false);
     setShopOpen(false);
+    setSubOpen(null);
   }, [pathname]);
+
+  useEffect(() => {
+    if (!shopOpen && !menuOpen) setSubOpen(null);
+  }, [shopOpen, menuOpen]);
 
   useEffect(() => {
     if (!shopOpen) return;
@@ -117,10 +137,28 @@ export default function Nav() {
               </button>
               <div className="nav__shopmenu" id="nav-shop-menu">
                 {SHOP.map((l) => (
-                  <span key={l.href} className="nav__shopitem">
+                  <div
+                    key={l.href}
+                    className={`nav__shopitem${subOpen === l.href ? " is-open" : ""}`}
+                    onMouseEnter={() => setSubOpen(l.sub ? l.href : null)}
+                  >
                     {link(l)}
-                    {l.href === "/small-runs" && SMALL_RUNS_SUB.map(subLink)}
-                  </span>
+                    {l.sub && (
+                      <>
+                        <button
+                          type="button"
+                          className="nav__subbtn"
+                          aria-label={`${l.label} menu`}
+                          aria-expanded={subOpen === l.href}
+                          // same as SHOP: hover opens for a mouse, keyboard (detail 0) toggles
+                          onClick={(e) => setSubOpen((o) => (e.detail === 0 && o === l.href ? null : l.href))}
+                        >
+                          <span aria-hidden>▸</span>
+                        </button>
+                        <div className="nav__submenu">{l.sub.map(subLink)}</div>
+                      </>
+                    )}
+                  </div>
                 ))}
               </div>
             </div>
@@ -144,13 +182,26 @@ export default function Nav() {
           <span className="mobilemenu__group">SHOP</span>
           {SHOP.map((l) => (
             <span key={l.href} style={{ display: "contents" }}>
-              <Link href={l.href} className="mobilemenu__link mobilemenu__link--sub">
-                {l.label}
-              </Link>
-              {l.href === "/small-runs" &&
-                SMALL_RUNS_SUB.map((s) => (
-                  <Link key={s.href} href={s.href} className="mobilemenu__link mobilemenu__link--sub2">
-                    {s.label}
+              <span className="mobilemenu__row">
+                <Link href={l.href} className="mobilemenu__link mobilemenu__link--sub">
+                  {l.label}
+                </Link>
+                {l.sub && (
+                  <button
+                    type="button"
+                    className="mobilemenu__toggle"
+                    aria-label={`${l.label} menu`}
+                    aria-expanded={subOpen === l.href}
+                    onClick={() => setSubOpen((o) => (o === l.href ? null : l.href))}
+                  >
+                    <span aria-hidden>{subOpen === l.href ? "−" : "+"}</span>
+                  </button>
+                )}
+              </span>
+              {subOpen === l.href &&
+                l.sub?.map((c) => (
+                  <Link key={c.href} href={c.href} className="mobilemenu__link mobilemenu__link--sub2">
+                    {c.label}
                   </Link>
                 ))}
             </span>

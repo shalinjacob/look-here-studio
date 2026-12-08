@@ -122,9 +122,11 @@ input { font: inherit; }
 .nav__shopmenu::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
 .nav__shop.is-open .nav__shopmenu { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 .nav__shopmenu .nav__link { white-space: nowrap; justify-self: start; }
-.nav__shopitem { display: grid; gap: 10px; }
-.nav__shopmenu .nav__link--sub { padding-left: 14px; font-size: .92em; opacity: .75; }
-.nav__shopmenu .nav__link--sub:hover, .nav__shopmenu .nav__link--sub[aria-current="page"] { opacity: 1; }
+.nav__shopitem { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 18px; }
+.nav__subbtn { background: none; border: 0; cursor: pointer; font-size: 10px; color: var(--navy); padding: 4px 0 4px 10px; }
+.nav__submenu { position: absolute; left: calc(100% + 20px); top: -15px; min-width: 200px; padding: 14px 20px; display: grid; gap: 12px; background: var(--paper); border: 1px solid var(--line); opacity: 0; visibility: hidden; transition: opacity .2s var(--ease), visibility .2s; }
+.nav__submenu::before { content: ""; position: absolute; top: 0; bottom: 0; left: -22px; width: 22px; }
+.nav__shopitem.is-open .nav__submenu { opacity: 1; visibility: visible; }
 .nav__mobile-cta { display: none; }
 
 /* mobile menu */
@@ -136,6 +138,9 @@ input { font: inherit; }
 .mobilemenu__links { display: flex; flex-direction: column; gap: 6px; margin-top: clamp(24px, 8vh, 64px); }
 .mobilemenu__link { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; font-size: clamp(30px, 9vw, 48px); color: var(--ink); padding-block: 8px; border-bottom: 1px solid var(--line-soft); }
 .mobilemenu__link--sub { padding-left: 20px; font-size: clamp(24px, 7vw, 38px); }
+.mobilemenu__row { display: flex; align-items: stretch; }
+.mobilemenu__row .mobilemenu__link { flex: 1; }
+.mobilemenu__toggle { min-width: 56px; font-family: var(--mono); font-size: 26px; color: var(--ink); border-bottom: 1px solid var(--line-soft); }
 .mobilemenu__foot { margin-top: auto; font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: .1em; }
 
 /* ==========================================================================
