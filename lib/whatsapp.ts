@@ -44,18 +44,15 @@ export function buildWhatsAppLink(o: WaOptions = {}): string {
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encode(whatsAppMessage(o))}`;
 }
 
-/** "ask for customisations": a message that already asks for the details we need before payment */
+/** "ask for customisations": asks what to change first; address and phone come later, at payment */
 export function customisationMessage(name: string, code: string, url: string): string {
   return [
     `${HELLO} I'd like to ask about customising the ${name} (${code}). ${url}`,
     "",
     "What I'd like changed:",
     "",
-    "Full name:",
-    "Address:",
-    "Email:",
-    "Mobile number:",
-    "Pincode:",
+    "Size I need (wall width, if it's for a wall):",
+    "City:",
   ].join("\n");
 }
 

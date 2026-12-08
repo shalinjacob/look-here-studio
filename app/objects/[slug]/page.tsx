@@ -15,6 +15,8 @@ import JsonLd from "@/components/JsonLd";
 import TrackView from "@/components/TrackView";
 import WaLink from "@/components/WaLink";
 import { customisationMessage } from "@/lib/whatsapp";
+import CustomSizeAsk from "@/components/CustomSizeAsk";
+import { CUSTOM_SIZE_SLUGS } from "@/lib/customSize";
 import SizeGuideButton from "@/components/SizeGuideButton";
 import Faq from "@/components/Faq";
 import SizeChart from "@/components/SizeChart";
@@ -217,6 +219,9 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               and we&apos;ll let you know when it travels.
             </p>
           )}
+          {!soon && (p.tags.includes("mirror") || p.collection === "editions") && (
+            <p className="pdp__colournote">Colours can look a little different on your screen than on your wall.</p>
+          )}
           <div className="pdp__sizelink"><SizeGuideButton slug={p.slug} /></div>
 
           <div className="pdp__actions">
@@ -228,7 +233,10 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 localOnly={p.localOnly}
               />
             )}
-            {!soon && (
+            {!soon && CUSTOM_SIZE_SLUGS.includes(p.slug) && (
+              <CustomSizeAsk message={customisationMessage(p.name, p.objectNumber, url)} />
+            )}
+            {!soon && !CUSTOM_SIZE_SLUGS.includes(p.slug) && (
               <WaLink
                 text={customisationMessage(p.name, p.objectNumber, url)}
                 className="cta cta--link pdp__customise"

@@ -36,9 +36,11 @@ export default function TermsPage() {
           <p>
             Standard objects and small-run pieces are paid for online at checkout. Your order is
             confirmed once your payment goes through, and we then confirm your delivery details with
-            you. Personalised pieces listed with a price can be ordered the same way. Other custom work is
-            arranged with us on WhatsApp, where we confirm the price, details and dispatch date before
-            you pay.
+            you.
+          </p>
+          <p>
+            Personalised pieces and custom work are proof first: you send us the details on WhatsApp, we
+            send you a proof with the price and dispatch date, and you pay only once you approve it.
           </p>
 
           <h2>Small runs</h2>
@@ -58,8 +60,8 @@ export default function TermsPage() {
           <h2>Prices and payment</h2>
           <p>
             Prices are shown in Indian rupees (₹). You can pay online at checkout (UPI, cards,
-            netbanking via Razorpay). For custom pieces, we&apos;ll send you the payment details on
-            WhatsApp once the price is agreed. The total you see at checkout includes delivery.
+            netbanking via Razorpay). For personalised and custom pieces, we&apos;ll send you the payment
+            details on WhatsApp once you approve the proof. The total you see at checkout includes delivery.
           </p>
 
           <h2>Shipping</h2>
@@ -86,8 +88,8 @@ export default function TermsPage() {
 
           <h2>Personalisation</h2>
           <p>
-            For personalised pieces (your own words, text, colour or object), we confirm the details
-            with you before we start making it. Please check spelling, language and colour
+            For personalised pieces (your own words, text, colour or object), you approve a proof
+            before you pay, and we start making it after that. Please check spelling, language and colour
             carefully: we make exactly what you approve.
           </p>
 

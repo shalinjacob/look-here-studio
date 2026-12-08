@@ -541,6 +541,11 @@ const objectsRaw: Product[] = [
       },
     ],
     imageFit: "cover",
+    personalise: [
+      { id: "names", label: "NAMES", cartLabel: "Names", placeholder: "e.g. Asha & Dev", maxLength: 40, optional: true },
+      { id: "score", label: "SCORE OR DATE", cartLabel: "Score or date", placeholder: "e.g. 11-9, June 2026", maxLength: 40, optional: true },
+      { id: "court", label: "COURT COLOUR (GREEN OR CLAY)", cartLabel: "Court", placeholder: "green", maxLength: 10, optional: true },
+    ],
     model3d: "/models/pickleball-shadow-box.glb",
     model3dSrgb: true,
     leadTime: "Made to order · dispatched within 10 working days",
@@ -1056,6 +1061,12 @@ export function badge(p: Product): string {
   return p.custom ? "Made to order · personalised" : "Made to order";
 }
 
+/** personalised orders are proof first: requested on WhatsApp and paid only after the buyer approves,
+ *  never through the cart. That's every `custom` piece, and the your-own-words variant of others. */
+export function needsProof(p: Product, variantId?: string): boolean {
+  return !!p.custom || !!p.variants?.find((v) => v.id === variantId)?.custom;
+}
+
 /** custom/personalised pieces are final sale (see /shipping-returns) */
 export function isFinalSale(p: Product): boolean {
   return !!p.custom;
@@ -1151,10 +1162,18 @@ export function fullName(p: Product): string {
   return p.seoTitle.includes(": ") ? p.seoTitle : p.name;
 }
 
-const OCCASION_GIFT: Record<string, string> = {
-  housewarming: "housewarming",
-  wedding: "wedding",
-  "just-because": "just-because",
+/** a one-off line about where each piece belongs (no template sentence on the rest) */
+const OWN_LINE: Record<string, string> = {
+  "pink-wavy-mirror": "Sized for an entryway: the last thing you check on the way out.",
+  "ripple-mirror": "Full length, so it suits a bedroom corner or the end of a hallway.",
+  "well-look-at-you": "Hang it where you get ready, and let it do the compliments.",
+  "old-habits": "For the person who likes their art with a punchline.",
+  "smoke-and-feathers": "For a wall that can take some colour and a little drama.",
+  "pomegranate-study": "The calm one, at home in a dining room.",
+  "blood-moon": "For a room you mostly use after dark.",
+  "sunglasses-at-court": "For cat people with a sense of occasion.",
+  "still-water": "For the spot where you want things to slow down.",
+  "road-trip-in-bloom": "For whoever is already planning the next drive.",
 };
 
 /**
@@ -1164,9 +1183,10 @@ const OCCASION_GIFT: Record<string, string> = {
 export function plainSummary(p: Product): string {
   const lc = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
   const what = descriptor(p) ? `${p.name} (${descriptor(p)})` : p.name;
+  if (p.sizeChart === "tee")
+    return `The ${p.name} is an oversized ${lc(p.colour)} cotton tee with a heat-pressed vinyl print, made to order in Bengaluru, India, in sizes XS to XXL.`;
   let s = `${what} is made to order in Bengaluru, India, from ${lc(p.material)}, in ${lc(p.colour)}. Size: ${p.dimensions}.`;
-  const gifts = (p.occasions ?? []).map((o) => OCCASION_GIFT[o]).filter(Boolean);
-  s += gifts.length ? ` A good ${gifts.join(" or ")} gift, or a treat for yourself.` : " A thoughtful gift, or a treat for yourself.";
+  if (OWN_LINE[p.slug]) s += ` ${OWN_LINE[p.slug]}`;
   return s;
 }
 

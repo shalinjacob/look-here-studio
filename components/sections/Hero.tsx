@@ -22,6 +22,8 @@ export default function Hero() {
           THAT COULD USE A LITTLE MORE YOU.
         </h1>
 
+        <p className="hero__what">Mirrors, clocks, LED wall art and small-run tees. Made to order in Bengaluru, shipped free across India.</p>
+
         <div className="hero__foot">
           <div className="hero__ctas">
             <CTA href="/small-runs" variant="stamp">SHOP SMALL RUNS</CTA>

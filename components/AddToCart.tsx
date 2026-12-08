@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useCart, makeLine, type CartLine, type ChosenVariant } from "./cart/CartContext";
 import CheckoutModal, { RAZORPAY_KEY_ID } from "./cart/CheckoutModal";
-import { STATUS_CTA, WISHLIST_CTA, canOrderNow, formatPrice, hasPriceRange, isComingSoon } from "@/data/products";
+import { STATUS_CTA, WISHLIST_CTA, canOrderNow, formatPrice, hasPriceRange, isComingSoon, needsProof } from "@/data/products";
 import type { Product } from "@/lib/types";
 import { GALLERY_SHOW } from "./ProductGallery";
 import { SITE_URL, ONLINE_PAYMENT } from "@/lib/site";
@@ -19,6 +19,20 @@ function wishlistMessage(p: Product, selection?: string) {
     `Hi Look Here Studio! I'd like to join the wishlist for the ${p.name} (${p.objectNumber}).`,
     ...(selection ? [`Choice: ${selection}`] : []),
     `${SITE_URL}/objects/${p.slug}`,
+    "",
+    "My name: ",
+    "My pincode: ",
+  ].join("\n");
+}
+
+/** pre-filled WhatsApp request for a personalised piece: what to make, and that payment follows the proof */
+function proofMessage(p: Product, lines: string[], price: number) {
+  return [
+    `Hi Look Here Studio! Please send me a proof for the ${p.name} (${p.objectNumber}).`,
+    ...lines,
+    `Price shown: ${formatPrice(price, p.currency)}`,
+    `${SITE_URL}/objects/${p.slug}`,
+    ...(p.livePreview === "pet-stack" ? ["", "I'm attaching my pet's photo here."] : []),
     "",
     "My name: ",
     "My pincode: ",
@@ -74,6 +88,7 @@ export default function AddToCart({ product }: { product: Product }) {
   const captureRef = useRef<(() => Promise<string | null>) | null>(null);
   const [saving, setSaving] = useState(false);
   const v = variants.find((x) => x.id === vid);
+  const proof = needsProof(product, vid);
   const mm = product.mixAndMatch;
   const packSize = mm ? v?.count ?? 1 : 0;
   const mixTotal = Object.values(mix).reduce((n, c) => n + c, 0);
@@ -103,17 +118,19 @@ export default function AddToCart({ product }: { product: Product }) {
   }, [product.slug, pickText]);
   const needsWord =
     (!!v?.custom && word.trim().length === 0) ||
-    fields.some((f) => !(values[f.id] ?? "").trim()) ||
-    (needsPhoto && !photoReady) ||
+    fields.some((f) => !f.optional && !(values[f.id] ?? "").trim()) ||
+    // proof-first orders send the photo in the chat, so the on-page preview is optional
+    (needsPhoto && !proof && !photoReady) ||
     (!!mm && mixLeft !== 0) ||
     missing.length > 0;
   // what is still missing, spelled out under the button
   const todo = [
+    ...(v?.custom && !word.trim() ? ["your words"] : []),
     ...missing.map((o) => o.legend.replace(/^CHOOSE YOUR /, "").toLowerCase()),
-    ...fields.filter((f) => !(values[f.id] ?? "").trim()).map((f) =>
+    ...fields.filter((f) => !f.optional && !(values[f.id] ?? "").trim()).map((f) =>
       f.id === "name" ? "pet's name" : f.id === "who" ? "title" : f.label.replace(/\s*\(.*\)/, "").toLowerCase()
     ),
-    ...(needsPhoto && !photoReady ? ["your pet's photo"] : []),
+    ...(needsPhoto && !proof && !photoReady ? ["your pet's photo"] : []),
     ...(mm && mixLeft > 0 ? [`${mixLeft} more ${mixLeft === 1 ? mm.noun : mm.noun + "s"}`] : []),
   ];
 
@@ -291,6 +308,15 @@ export default function AddToCart({ product }: { product: Product }) {
     setBuyLines([{ ...makeLine(product, sel.variant), qty: 1 }]);
   }
 
+  const proofLines = [
+    ...options.map((o) => {
+      const c = o.choices.find((x) => x.id === chosen[o.id]);
+      return c ? `${noun(o.legend)}: ${c.label}` : "";
+    }),
+    v?.custom ? `words: ${word.trim().toUpperCase()}` : "",
+    ...fields.map((f) => ((values[f.id] ?? "").trim() ? `${f.cartLabel}: ${values[f.id].trim()}` : "")),
+  ].filter(Boolean);
+
   return (
     <div className="addcart-wrap">
       {optionsUi}
@@ -327,7 +353,7 @@ export default function AddToCart({ product }: { product: Product }) {
                 placeholder="e.g. GOOD + LUCK"
                 maxLength={20}
               />
-              <small>We&apos;ll confirm the lettering with you on WhatsApp.</small>
+              <small>We send you a proof of the lettering before you pay.</small>
             </label>
           )}
         </fieldset>
@@ -384,40 +410,69 @@ export default function AddToCart({ product }: { product: Product }) {
               />
             </label>
           ))}
-          <small className="variants__note">{product.livePreview ? "Add your pet's photo above. When you order we email your preview to the studio, then ask for the original photo on WhatsApp and send a proof before we print." : "We'll confirm the lettering and colour with you on WhatsApp."}</small>
+          <small className="variants__note">
+            {product.livePreview
+              ? "Add a photo above to try the preview, then attach the same photo in the WhatsApp chat. You pay only after you approve the proof."
+              : "We send you a proof on WhatsApp. You pay only after you approve it."}
+            {product.slug === "pickleball-shadow-box" && " Have a club crest? Send it in the same chat."}
+          </small>
         </fieldset>
       )}
 
-      <div className="addcart">
-        {ONLINE_PAYMENT && RAZORPAY_KEY_ID && (
+      {proof ? (
+        <div className="addcart">
+          {needsWord ? (
+            <button className="cta cta--stamp addcart__btn" disabled>
+              <span className="cta__label">GET MY PROOF ON WHATSAPP</span>
+            </button>
+          ) : (
+            <a
+              className="cta cta--stamp addcart__btn"
+              href={buildWhatsAppLink({ text: proofMessage(product, proofLines, v?.price ?? optionPrice) })}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span className="cta__label">GET MY PROOF ON WHATSAPP</span>
+              <span className="cta__arrow">→</span>
+            </a>
+          )}
+          {todo.length > 0 && (
+            <small className="variants__note" aria-live="polite">Still to add: {todo.join(", ")}.</small>
+          )}
+          <small className="variants__note">Nothing to pay yet. We send a proof first, and you pay once you&apos;re happy with it.</small>
+        </div>
+      ) : (
+        <div className="addcart">
+          {ONLINE_PAYMENT && RAZORPAY_KEY_ID && (
+            <button
+              className="cta cta--stamp addcart__btn addcart__buynow"
+              onClick={handleBuyNow}
+              disabled={needsWord || saving}
+            >
+              <span className="cta__label">{product.status === "preorder" ? "PRE-ORDER NOW" : "BUY NOW"}</span>
+              <span className="cta__arrow">→</span>
+            </button>
+          )}
           <button
-            className="cta cta--stamp addcart__btn addcart__buynow"
-            onClick={handleBuyNow}
-            disabled={needsWord || saving}
+            className={`cta addcart__btn${ONLINE_PAYMENT && RAZORPAY_KEY_ID ? " addcart__btn--alt" : " cta--stamp"}`}
+            onClick={handleAdd}
+            disabled={added || needsWord || saving}
           >
-            <span className="cta__label">{product.status === "preorder" ? "PRE-ORDER NOW" : "BUY NOW"}</span>
-            <span className="cta__arrow">→</span>
+            <span className="cta__label">
+              {added ? "ADDED ✓" : saving ? "ADDING…" : STATUS_CTA[product.status]}
+            </span>
+            {!added && <span className="cta__arrow">→</span>}
           </button>
-        )}
-        <button
-          className={`cta addcart__btn${ONLINE_PAYMENT && RAZORPAY_KEY_ID ? " addcart__btn--alt" : " cta--stamp"}`}
-          onClick={handleAdd}
-          disabled={added || needsWord || saving}
-        >
-          <span className="cta__label">
-            {added ? "ADDED ✓" : saving ? "ADDING…" : STATUS_CTA[product.status]}
-          </span>
-          {!added && <span className="cta__arrow">→</span>}
-        </button>
-        {!added && todo.length > 0 && (
-          <small className="variants__note" aria-live="polite">Still to add: {todo.join(", ")}.</small>
-        )}
-        {added && (
-          <button className="addcart__view" onClick={openCart}>
-            VIEW CART →
-          </button>
-        )}
-      </div>
+          {!added && todo.length > 0 && (
+            <small className="variants__note" aria-live="polite">Still to add: {todo.join(", ")}.</small>
+          )}
+          {added && (
+            <button className="addcart__view" onClick={openCart}>
+              VIEW CART →
+            </button>
+          )}
+        </div>
+      )}
       <Promises />
       {buyLines && <CheckoutModal lines={buyLines} source="buy_now" onClose={closeBuy} />}
     </div>

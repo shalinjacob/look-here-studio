@@ -30,7 +30,7 @@ export default function PetParentFeature() {
             </p>
             <ul className="petfeat__points">
               <li>Send a photo on WhatsApp, we cut your pet out and get the art ready for print.</li>
-              <li>You approve a proof before anything is printed.</li>
+              <li>You approve a proof, then pay. Nothing is printed before that.</li>
               <li>Heat-pressed vinyl on an oversized black cotton tee, XS to XXL.</li>
             </ul>
             <p className="petfeat__price">{formatPrice(p.price, p.currency)} · personalised, so no returns</p>

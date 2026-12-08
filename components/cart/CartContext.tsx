@@ -65,12 +65,12 @@ const useIsoLayoutEffect = typeof window !== "undefined" ? useLayoutEffect : use
 function reducer(state: CartState, action: Action): CartState {
   switch (action.type) {
     case "HYDRATE":
-      // a saved cart may hold pieces that have since gone "coming soon": drop them
+      // a saved cart may hold pieces that have since gone "coming soon", or are now proof first: drop them
       return {
         ...action.state,
         lines: (action.state.lines ?? []).filter((l) => {
           const p = getProduct(l.slug);
-          return !p || !isComingSoon(p);
+          return !p || (!isComingSoon(p) && !p.custom && !(l.personalised && p.variants?.some((v) => v.custom)));
         }),
       };
     case "ADD": {

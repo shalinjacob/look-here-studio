@@ -4,9 +4,11 @@ import CTA from "@/components/CTA";
 import Faq from "@/components/Faq";
 import JsonLd from "@/components/JsonLd";
 import CustomQuote from "@/components/CustomQuote";
-import { getProduct, formatPrice } from "@/data/products";
+import { formatPrice } from "@/data/products";
+import { CUSTOM_ITEMS as ITEMS } from "@/lib/customItems";
+import CustomSizeAsk from "@/components/CustomSizeAsk";
 import { faqLd } from "@/data/faq";
-import { TIERS, SETUP_FEE, QUOTE_FROM, type CustomItem } from "@/config/custom";
+import { TIERS, SETUP_FEE, QUOTE_FROM } from "@/config/custom";
 import { buildWhatsAppLink } from "@/lib/whatsapp";
 import { BRAND_NAME, ogImage } from "@/lib/site";
 import type { QA } from "@/lib/types";
@@ -19,22 +21,6 @@ export const metadata: Metadata = fitMeta({
     "Your idea, made small. Custom vinyl tees, fabric art, mugs and wall decals from a single piece, with quantity discounts from 5. Made by hand in Bengaluru.",
   openGraph: { url: "/custom", images: [ogImage("custom")] },
 });
-
-// Standard starting prices come from the live product data, so this page can
-// never disagree with the shop. Garment printing has no product page: ₹599 is
-// the studio's proposed starting price for one motif (owner to confirm).
-const price = (slug: string) => getProduct(slug)?.price ?? 0;
-const GARMENT_FROM = 599;
-// The I Saw That mug product was withdrawn; custom mugs are still offered at its old price.
-const MUG_FROM = 549;
-
-const ITEMS: CustomItem[] = [
-  { id: "tee", label: "Oversized tee", from: price("tee-uninstall-astrology"), note: "Your art heat-pressed on an oversized cotton tee" },
-  { id: "garment", label: "Print on your own garment", from: GARMENT_FROM, note: "A motif on a tee, polo, tote or hoodie you send us" },
-  { id: "frame", label: "Framed fabric art (A4)", from: price("trying-to-get-my-shit-together"), note: "Your words or art over printed fabric, framed" },
-  { id: "mug", label: "Mug", from: MUG_FROM, note: "Vinyl on a ceramic mug: names, jokes, logos" },
-  { id: "decal", label: "Wall decals", from: price("gold-elephant-decals"), note: "Any shape cut from vinyl, in a set" },
-].filter((i) => i.from > 0);
 
 const STEPS = [
   { n: "01", t: "Send the idea", d: "On WhatsApp: a sketch, a logo file, a photo, or just words. Tell us how many and what it's going on." },
@@ -103,6 +89,14 @@ export default function CustomPage() {
             ))}
           </ul>
         </div>
+
+        <div className="article__body policy">
+          <h2>Mirrors and large pieces</h2>
+          <p>
+            Looking at a <Link href="/mirrors">mirror</Link> or <Link href="/wall-art">wall object</Link> but the size is wrong for your wall?
+          </p>
+        </div>
+        <CustomSizeAsk message={"Hi Look Here Studio! I'd like a different size.\n\nWhich piece:\nWall width:\nCity:"} />
 
         <div className="customsample">
           {/* eslint-disable-next-line @next/next/no-img-element */}

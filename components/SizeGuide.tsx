@@ -19,9 +19,10 @@ export function SizeScene({ entry }: { entry: SizeEntry }) {
   const sceneW = Math.max(320, entry.w + 314);
   const consoleX = sceneW - 20 - CONSOLE_W;
   const chairX = consoleX - 18 - CHAIR_W;
-  // piece position (cm from the picture's bottom-left)
-  const bottom = entry.onFloor ? FLOOR_H : FLOOR_H + EYE - entry.h / 2;
-  const left = pieceX;
+  // piece position (cm from the picture's bottom-left): on the floor, on the console, or hung at eye level
+  const onTable = entry.kind === "table";
+  const bottom = entry.onFloor ? FLOOR_H : onTable ? FLOOR_H + CONSOLE_H : FLOOR_H + EYE - entry.h / 2;
+  const left = onTable ? consoleX + (CONSOLE_W - entry.w) / 2 : pieceX;
   const sceneH = Math.max(FLOOR_H + 200, bottom + entry.h + 50);
   const X = (cm: number) => `${(cm / sceneW) * 100}%`;
   const Y = (cm: number) => `${(cm / sceneH) * 100}%`;
@@ -76,7 +77,7 @@ export function ProductSize({ slug }: { slug: string }) {
 
 /** /size-guide: one simple card per piece, all drawn at the same scale */
 export default function SizeCards() {
-  const wall = SIZES.filter((e) => e.kind === "wall");
+  const wall = SIZES; // wall and table pieces alike
   const BOX = 150; // px height of the drawing box
   const scale = BOX / Math.max(...wall.map((e) => e.h)); // px per cm, same for every card
 

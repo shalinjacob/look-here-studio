@@ -59,7 +59,7 @@ export default function AddEditToCart({
         </p>
       )}
       <p className="editbuy__total">
-        Total <strong>{formatPrice(total)}</strong> · shipping calculated by pincode
+        Total <strong>{formatPrice(total)}</strong> · free shipping across India
       </p>
       <button
         className="cta cta--stamp"

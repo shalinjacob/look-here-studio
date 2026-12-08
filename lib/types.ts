@@ -68,6 +68,8 @@ export interface PersonaliseField {
   maxLength: number;
   /** pre-filled value (the customer can change it) */
   defaultValue?: string;
+  /** can be left blank */
+  optional?: boolean;
 }
 
 /** one choice inside a product option (e.g. "Oversized", "L", "Black") */

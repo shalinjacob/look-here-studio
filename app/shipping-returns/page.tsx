@@ -57,7 +57,8 @@ export default function ShippingReturnsPage() {
           <h2>How orders work</h2>
           <p>
             You can pay online at checkout, or send your cart to us on WhatsApp. Either way we
-            confirm availability, lead time and the total with you.
+            confirm availability, lead time and the total with you. Personalised pieces are proof first:
+            you pay only after you approve the proof.
           </p>
 
           <h2>Returns</h2>

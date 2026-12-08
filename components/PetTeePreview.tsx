@@ -331,9 +331,8 @@ export default function PetTeePreview({
         <small className="petprev__note">We couldn&apos;t spot your pet automatically, so the whole photo is shown. We&apos;ll cut your pet out properly before printing.</small>
       )}
       <small className="petprev__note">
-        A rough preview: we pick out your pet's face and chest automatically, in black and white. When you
-        order, this preview is emailed to us. We finish the cut-out by hand and send you a proof on WhatsApp before
-        anything is printed.
+        A rough preview: we pick out your pet's face and chest automatically, in black and white. Attach your
+        photo in the WhatsApp chat: we finish the cut-out by hand and send you a proof. You pay only after you approve it.
       </small>
     </div>
   );

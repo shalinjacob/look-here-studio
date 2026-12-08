@@ -41,8 +41,8 @@ const googleCategory = (p: Product) =>
 const shippingFor = (slug: string, price: number) =>
   (price >= FREE_SHIPPING_MIN ? 0 : CHECKOUT_FEE) + bulkyExtra([{ slug, qty: 1 }]);
 
-/** the products we list: on sale right now, and shippable all over India */
-export const feedProducts = (): Product[] => products.filter((p) => canOrderNow(p) && !p.localOnly && p.price != null);
+/** the products we list: payable online right now (so not proof-first ones), and shippable all over India */
+export const feedProducts = (): Product[] => products.filter((p) => canOrderNow(p) && !p.custom && !p.localOnly && p.price != null);
 
 export function feedItems(): FeedItem[] {
   const out: FeedItem[] = [];

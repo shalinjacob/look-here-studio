@@ -3,15 +3,15 @@ import type { Product } from "@/lib/types";
 
 /** what happens to an order, from payment to the door. The making steps themselves are in HOW IT'S MADE. */
 export default function ProductionJourney({ product }: { product: Product }) {
-  const proof = product.livePreview === "pet-stack";
-  const confirmsText = !!product.personalise?.length || !!product.variants?.some((v) => v.custom);
+  const proof = !!product.custom;
+  const ownWords = !!product.variants?.some((v) => v.custom);
   const steps = [
-    { label: "YOU ORDER", note: "Nothing is made yet. Your piece starts with your order." },
     ...(proof
-      ? [{ label: "YOU APPROVE", note: "We send you a proof to approve before we print." }]
-      : confirmsText
-        ? [{ label: "WE CONFIRM", note: "We check your details with you on WhatsApp." }]
-        : []),
+      ? [
+          { label: "YOU ASK", note: "Send your details on WhatsApp. Nothing to pay yet." },
+          { label: "YOU APPROVE", note: "We send a proof. You pay once you're happy with it." },
+        ]
+      : [{ label: "YOU ORDER", note: `Nothing is made yet. Your piece starts with your order.${ownWords ? " Your own words get a proof before you pay." : ""}` }]),
     { label: "WE MAKE IT", note: "Made in our Bengaluru studio." },
     { label: "WE DISPATCH", note: `Within ${DISPATCH_WORKING_DAYS} working days. Courier and tracking details come on WhatsApp or email.` },
     { label: "IT ARRIVES", note: "Courier time depends on your pincode." },

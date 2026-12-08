@@ -1,3 +1,4 @@
+import CustomSizeAsk from "./CustomSizeAsk";
 import Link from "next/link";
 import { categories, categoryPath, getCategory, type Category } from "@/data/categories";
 import { getProduct } from "@/data/products";
@@ -67,6 +68,10 @@ export default function CategoryView({ c }: { c: Category }) {
           <ProductTile key={p.slug} product={p} delay={(i % 4) * 50} />
         ))}
       </div>
+
+      {c.slug === "mirrors" && (
+        <CustomSizeAsk message={"Hi Look Here Studio! I'd like a mirror in a different size.\n\nWhich mirror:\nWall width:\nCity:"} />
+      )}
 
       <div className="article" style={{ margin: "clamp(40px,6vw,72px) 0 0", maxWidth: 760 }}>
         <div className="article__body">

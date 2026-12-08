@@ -195,7 +195,7 @@ export const categories: Category[] = [
       {
         heading: "How does personalisation work?",
         paras: [
-          "For the Custom Lightbox, Four-Letter Words and Pickleball Shadow Box, you tell us your text or details when you order. Either way, we confirm everything with you on WhatsApp before we start making it.",
+          "For the Custom Lightbox, Four-Letter Words and Pickleball Shadow Box, you send us your text or details on WhatsApp. We reply with a proof, and you pay only once you approve it.",
           "For more gift ideas, see [What makes a good gift?](/journal/what-a-good-gift-actually-is) or the [gift guide](/gift-guide).",
         ],
       },

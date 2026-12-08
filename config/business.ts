@@ -2,7 +2,7 @@
 // ⚠ OWNER: fill these in with the exact registered details. Anything left empty is simply not shown.
 export const BUSINESS = {
   legalName: "", // as registered (proprietor's name, LLP or company)
-  address: "", // full postal address with pincode
+  address: "#423, PWD Road, Kalkere Main Road, Horamavu, Bengaluru 560016",
   gstin: "", // leave empty if not GST registered
   grievanceName: "", // the person who handles complaints
 };

@@ -1,5 +1,5 @@
 import type { Product, QA } from "@/lib/types";
-import { formatPrice, isFinalSale, isComingSoon } from "./products";
+import { formatPrice, isFinalSale, isComingSoon, needsProof } from "./products";
 import { plain } from "@/lib/richText";
 import { WISHLIST_MODE } from "@/lib/site";
 
@@ -27,6 +27,8 @@ const title = (label: string) => label.toLowerCase().replace(/(^|\s)\S/g, (c) =>
 
 const isLight = (p: Product) => p.tags.includes("light") || /LED|lightbox/i.test(p.material);
 
+const PROOF_HOW = "Fill in your details on the product page and tap “Get my proof on WhatsApp”. We send you a proof, and you pay only once you approve it.";
+
 function teeFaq(p: Product): QA[] {
   return [
     {
@@ -52,7 +54,7 @@ function teeFaq(p: Product): QA[] {
     },
     {
       q: `How do I order?`,
-      a: WISHLIST_MODE ? WISHLIST_HOW : `Pick your size and colour, add it to your cart, then pay online. We confirm your delivery details after payment.`,
+      a: WISHLIST_MODE ? WISHLIST_HOW : needsProof(p) ? PROOF_HOW : `Pick your size and colour, add it to your cart, then pay online. We confirm your delivery details after payment.`,
     },
   ];
 }
@@ -90,11 +92,9 @@ export function productFaq(p: Product): QA[] {
   if (p.custom || p.personalise?.length || p.variants?.some((v) => v.custom)) {
     faq.push({
       q: `Can I personalise ${nm(p)}?`,
-      a: p.personalise?.length
-        ? `Yes. Tell us your ${p.personalise.map((f) => f.cartLabel.toLowerCase()).join(" and ")} when you order, and we'll confirm the details with you on WhatsApp before we make it.`
-        : p.variants?.some((v) => v.custom)
-          ? `Yes. Choose "${p.variants.find((v) => v.custom)!.label}" and type your own words; we'll confirm the lettering with you on WhatsApp before we cut it.`
-          : `Yes, that's the point of it. Tell us the details on WhatsApp after you send your request, and we'll confirm everything before we start making it.`,
+      a: needsProof(p)
+        ? `Yes, that's the point of it. ${PROOF_HOW}`
+        : `Yes. Choose "${p.variants!.find((v) => v.custom)!.label}", type your own words and request a proof on WhatsApp. You pay only once you approve it.`,
     });
   } else if (p.options?.some((o) => o.legend.includes("COLOUR") && o.choices.length > 1)) {
     const colours = p.options.find((o) => o.legend.includes("COLOUR"))!.choices;
@@ -130,7 +130,7 @@ export function productFaq(p: Product): QA[] {
     },
     {
       q: `How do I order ${nm(p)}?`,
-      a: WISHLIST_MODE ? WISHLIST_HOW : `Add it to your cart, then pay online. We confirm your delivery details after payment.`,
+      a: WISHLIST_MODE ? WISHLIST_HOW : needsProof(p) ? PROOF_HOW : `Add it to your cart, then pay online. We confirm your delivery details after payment.${p.variants?.some((v) => v.custom) ? " Your-own-words versions are proof first: request one on WhatsApp and pay once you approve it." : ""}`,
     }
   );
   return faq;

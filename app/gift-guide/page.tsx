@@ -13,6 +13,8 @@ import {
   OCCASIONS,
 } from "@/data/products";
 import { edits, editTotal, editComingSoon } from "@/data/edits";
+import { CUSTOM_ITEMS } from "@/lib/customItems";
+import { quoteFor, QUOTE_FROM } from "@/config/custom";
 
 import { fitMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
@@ -97,10 +99,8 @@ export default function GiftGuidePage() {
         </div>
         <h1 className="pagehead__title">Gifts that get noticed.</h1>
         <p className="pagehead__sub">
-          Good gifting is just paying attention. Everything in the first three
-          budgets below can be ordered today, made to order in Bengaluru and
-          dispatched within 10 working days. The bigger design pieces are coming
-          soon and are marked that way.
+          Good gifting is just paying attention. Everything here is made to order in
+          Bengaluru and dispatched within 10 working days.
         </p>
       </div>
 
@@ -179,7 +179,7 @@ export default function GiftGuidePage() {
 
       {/* curated edits */}
       <section className="giftsec">
-        <div className="slabel"><span>04 / READY-MADE EDITS</span><span className="slabel__note">COMING SOON, WITH THE OBJECTS THEY&apos;RE MADE OF.</span></div>
+        <div className="slabel"><span>04 / READY-MADE EDITS</span><span className="slabel__note">PICKED TO GO TOGETHER.</span></div>
         <div className="giftedits">
           {edits.map((e, i) => (
             <Reveal as="article" key={e.slug} delay={(i % 3) * 70} className="edit">
@@ -204,6 +204,32 @@ export default function GiftGuidePage() {
               </div>
             </Reveal>
           ))}
+        </div>
+      </section>
+
+      {/* gifting in numbers: the same tiers and prices as /custom */}
+      <section className="giftsec" id="in-numbers">
+        <div className="slabel"><span>05 / GIFTING IN NUMBERS</span><span className="slabel__note">WEDDINGS, TEAMS, EVENTS.</span></div>
+        <div className="article__body policy">
+          <p>
+            Your design on any of these, with the price per piece falling as the numbers go up. Estimates for one
+            design; we confirm the exact price at the proof. From {QUOTE_FROM} pieces we quote by hand.
+          </p>
+          <table className="customtable">
+            <thead>
+              <tr><th>Piece</th><th>5 pieces, each</th><th>10 pieces, each</th></tr>
+            </thead>
+            <tbody>
+              {CUSTOM_ITEMS.map((i) => (
+                <tr key={i.id}>
+                  <td>{i.label}</td>
+                  <td>{formatPrice(quoteFor(i.from, 5).unit)}</td>
+                  <td>{formatPrice(quoteFor(i.from, 10).unit)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p><Link href="/custom">Check a price or start a custom order →</Link></p>
         </div>
       </section>
 

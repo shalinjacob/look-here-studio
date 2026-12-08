@@ -1,4 +1,4 @@
-import { getProduct } from "@/data/products";
+import { getProduct, needsProof } from "@/data/products";
 import { allOptionPrices } from "@/lib/pricing";
 
 export interface OrderLineInput {
@@ -26,6 +26,10 @@ export function priceCart(lines: unknown): { total: number; ok: true } | { ok: f
     const qty = Number(l?.qty);
     const price = Number(l?.price);
     if (!l?.slug || !Number.isInteger(qty) || qty < 1 || qty > 20) return { ok: false, error: "Invalid cart line" };
+    const p = getProduct(l.slug);
+    const ownWords = p?.variants?.find((v) => v.custom);
+    if (p && (needsProof(p) || (ownWords && String(l.variant ?? "").startsWith(`${ownWords.label}:`))))
+      return { ok: false, error: `${p.name} is personalised: we send a proof on WhatsApp before you pay.` };
     if (!allowedPrices(l.slug).has(price)) return { ok: false, error: `Price mismatch for ${l.slug}` };
     total += price * qty;
   }
