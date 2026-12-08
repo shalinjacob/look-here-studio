@@ -113,6 +113,8 @@ export interface Product {
   price: number | null; // null => "PRICE COMING SOON"
   /** the bare shelf price, set only when the delivery allowance has been added to `price` (see bake in data/products.ts) */
   rawPrice?: number;
+  /** large-piece delivery built into the price (see BULKY_EXTRA) */
+  deliveryExtra?: number;
   currency: "INR";
   status: ProductStatus;
   images: string[]; // /objects/*.webp — first is primary

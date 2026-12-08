@@ -11,7 +11,7 @@ export const choiceDelta = (c: OptionChoice, pickedIds: string[]): number =>
 /** price for one pick per option, keyed option id -> choice id. When the delivery allowance is built
  *  in (rawPrice is set), the shelf price is worked out first and the allowance goes on the total,
  *  so a bigger pick can cross into the higher allowance. */
-export function priceForPicks(p: Pick<Product, "price" | "rawPrice" | "options">, picks: Record<string, string>): number {
+export function priceForPicks(p: Pick<Product, "price" | "rawPrice" | "deliveryExtra" | "options">, picks: Record<string, string>): number {
   const ids = Object.values(picks);
   const shelf =
     (p.rawPrice ?? p.price ?? 0) +
@@ -19,11 +19,11 @@ export function priceForPicks(p: Pick<Product, "price" | "rawPrice" | "options">
       const c = o.choices.find((x) => x.id === picks[o.id]);
       return n + (c ? choiceDelta(c, ids) : 0);
     }, 0);
-  return p.rawPrice !== undefined ? shelf + deliveryAllowance(shelf) : shelf;
+  return p.rawPrice !== undefined ? shelf + deliveryAllowance(shelf) + (p.deliveryExtra ?? 0) : shelf;
 }
 
 /** every price the options can add up to (the server accepts only these) */
-export function allOptionPrices(p: Pick<Product, "price" | "rawPrice" | "options">): Set<number> {
+export function allOptionPrices(p: Pick<Product, "price" | "rawPrice" | "deliveryExtra" | "options">): Set<number> {
   const out = new Set<number>();
   if (p.price == null) return out;
   let combos: Record<string, string>[] = [{}];

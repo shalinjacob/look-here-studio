@@ -1,5 +1,5 @@
 import { getProduct } from "@/data/products";
-import { FLAT_SHIPPING_FEE, SHIPPING_IN_PRICE } from "./deliveryFee";
+import { BULKY_EXTRA, FLAT_SHIPPING_FEE, SHIPPING_IN_PRICE } from "./deliveryFee";
 
 // Shipping: ONE flat fee per order, the same all over India, free from FREE_SHIPPING_MIN.
 // Zones (first digits of the pincode, India Post regions) no longer set the price; they
@@ -8,7 +8,7 @@ import { FLAT_SHIPPING_FEE, SHIPPING_IN_PRICE } from "./deliveryFee";
 // on your real courier quotes, then set SHIPPING_FEES_CONFIRMED to true.
 
 export const SHIPPING_FEES_CONFIRMED = false;
-export { FLAT_SHIPPING_FEE, SHIPPING_IN_PRICE };
+export { BULKY_EXTRA, FLAT_SHIPPING_FEE, SHIPPING_IN_PRICE };
 /** what is actually added at checkout: nothing while the fee is built into prices */
 export const CHECKOUT_FEE = SHIPPING_IN_PRICE ? 0 : FLAT_SHIPPING_FEE;
 
@@ -39,34 +39,6 @@ export const SHIPPING_ZONES: ShippingZone[] = [
 ];
 
 export const DEFAULT_ZONE: Omit<ShippingZone, "prefixes"> = { id: "india", name: "Rest of India", fee: CHECKOUT_FEE };
-
-/**
- * Extra shipping per unit for bulky/heavy pieces, added on top of the zone fee.
- * ⚠ OWNER: placeholders derived from the cost teardown sheet (its pack+ship cost
- * for the item, minus the old ₹350 standard fee, rounded to ₹50). Replace with real
- * courier quotes. Anything not listed ships at the zone fee alone.
- */
-export const BULKY_EXTRA: Record<string, number> = {
-  "square-frame": 150,
-  "four-letter-words": 150,
-  "cat-got-your-heart": 150,
-  "pickleball-shadow-box": 150,
-  "custom-lightbox": 150,
-  "old-habits": 150,
-  "smoke-and-feathers": 150,
-  "pomegranate-study": 150,
-  "blood-moon": 150,
-  "sunglasses-at-court": 150,
-  "still-water": 150,
-  "road-trip-in-bloom": 150,
-  "hearts-and-crosses": 150,
-  "pink-wavy-mirror": 350,
-  "well-look-at-you": 350,
-  "love-more": 350,
-  "slim-led-quote-frame": 350,
-  "small-planet": 600,
-  "ripple-mirror": 3150,
-};
 
 /** Bengaluru pincodes (the "bengaluru" zone above) */
 export function isBengaluruPin(pincode: string): boolean {

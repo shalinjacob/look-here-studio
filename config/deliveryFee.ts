@@ -20,3 +20,32 @@ export const deliveryAllowance = (shelfPrice: number): number =>
 
 /** the flat per-order fee used ONLY when SHIPPING_IN_PRICE is false (PLACEHOLDER) */
 export const FLAT_SHIPPING_FEE = 99;
+
+/**
+ * Extra shipping per unit for bulky/heavy pieces. Built into the price while SHIPPING_IN_PRICE,
+ * otherwise added on top of the zone fee.
+ * ⚠ OWNER: placeholders derived from the cost teardown sheet (its pack+ship cost
+ * for the item, minus the old ₹350 standard fee, rounded to ₹50). Replace with real
+ * courier quotes. Anything not listed ships at the zone fee alone.
+ */
+export const BULKY_EXTRA: Record<string, number> = {
+  "square-frame": 150,
+  "four-letter-words": 150,
+  "cat-got-your-heart": 150,
+  "pickleball-shadow-box": 150,
+  "custom-lightbox": 150,
+  "old-habits": 150,
+  "smoke-and-feathers": 150,
+  "pomegranate-study": 150,
+  "blood-moon": 150,
+  "sunglasses-at-court": 150,
+  "still-water": 150,
+  "road-trip-in-bloom": 150,
+  "hearts-and-crosses": 150,
+  "pink-wavy-mirror": 350,
+  "well-look-at-you": 350,
+  "love-more": 350,
+  "slim-led-quote-frame": 350,
+  "small-planet": 600,
+  "ripple-mirror": 3150,
+};
