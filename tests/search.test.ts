@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { products } from "../data/products";
-import { searchProducts } from "../lib/search";
+import { publishedPosts } from "../data/journal";
+import { searchProducts, searchPosts } from "../lib/search";
 
 test("plural and singular find the same pieces", () => {
   const a = searchProducts(products, "magnets").map((p) => p.slug);
@@ -21,4 +22,10 @@ test("every word must match, and nonsense finds nothing", () => {
 
 test("tshirt finds the tees", () => {
   assert.ok(searchProducts(products, "tshirt").some((p) => p.slug.startsWith("tee-")));
+});
+
+test("journal search finds articles by title and by words in the body", () => {
+  assert.ok(searchPosts(publishedPosts, "secret santa").length >= 2);
+  assert.equal(searchPosts(publishedPosts, "zzzqqq").length, 0);
+  assert.ok(searchPosts(publishedPosts, "acrylic")[0]?.title.toLowerCase().includes("acrylic"));
 });

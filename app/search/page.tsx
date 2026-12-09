@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { products, isPurchasable, isComingSoon } from "@/data/products";
-import { searchProducts } from "@/lib/search";
+import { products, getProduct, isPurchasable, isComingSoon } from "@/data/products";
+import { publishedPosts, readingTime } from "@/data/journal";
+import type { JournalPost } from "@/lib/types";
+import { searchProducts, searchPosts } from "@/lib/search";
 import { BRAND_NAME } from "@/lib/site";
 import ProductTile from "@/components/ProductTile";
 import SearchBox from "@/components/SearchBox";
@@ -13,16 +15,28 @@ export const metadata: Metadata = {
   robots: { index: false, follow: true },
 };
 
+const fmt = (d: string) => new Date(d).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+/** a post's tile image: the first image of the first product it features (same as /journal) */
+function cover(post: JournalPost) {
+  for (const slug of post.products ?? []) {
+    const p = getProduct(slug);
+    if (p?.images?.[0]) return { src: p.images[0], alt: p.name, fit: p.imageFit ?? "contain" };
+  }
+  return null;
+}
+
 const SUGGESTIONS = ["magnet", "art print", "mirror", "clock", "coasters", "led frame", "tee", "gift"];
 
 export default function SearchPage({ searchParams }: { searchParams: { q?: string | string[] } }) {
   const q = (Array.isArray(searchParams.q) ? searchParams.q[0] : searchParams.q)?.slice(0, 80).trim() ?? "";
   const live = products.filter((p) => isPurchasable(p) || isComingSoon(p));
   const results = q ? searchProducts(live, q) : [];
+  const posts = q ? searchPosts(publishedPosts, q) : [];
+  const total = results.length + posts.length;
   return (
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       <div className="pagehead" style={{ padding: 0 }}>
-        <div className="pagehead__row"><span>SEARCH</span><span>{q ? `${results.length} RESULT${results.length === 1 ? "" : "S"}` : "FIND A PIECE"}</span></div>
+        <div className="pagehead__row"><span>SEARCH</span><span>{q ? `${total} RESULT${total === 1 ? "" : "S"}` : "FIND A PIECE"}</span></div>
         <h1 className="pagehead__title">{q ? `Results for “${q}”` : "Search the shop."}</h1>
       </div>
       <div style={{ margin: "clamp(20px,3vw,32px) 0" }}>
@@ -37,7 +51,35 @@ export default function SearchPage({ searchParams }: { searchParams: { q?: strin
         </div>
       )}
 
-      {q && results.length === 0 && (
+      {q && posts.length > 0 && (
+        <>
+          <h2 className="pagehead__title" style={{ fontSize: "clamp(22px,2.6vw,32px)", margin: "clamp(36px,5vw,64px) 0 clamp(16px,2vw,24px)" }}>
+            From the journal
+          </h2>
+          <div className="journal__grid">
+            {posts.map((post) => {
+              const img = cover(post);
+              return (
+                <Link className="jtile" href={`/journal/${post.slug}`} key={post.slug}>
+                  <div className={`jtile__frame${img?.fit === "cover" ? " jtile__frame--cover" : ""}`}>
+                    {img ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={img.src} alt={img.alt} loading="lazy" decoding="async" />
+                    ) : (
+                      <span className="jtile__ph">{post.index}</span>
+                    )}
+                  </div>
+                  <div className="jtile__meta"><span>{post.index}</span><span>{post.category} · {fmt(post.date)} · {readingTime(post)}</span></div>
+                  <h3 className="journal__title">{post.title}</h3>
+                  <p className="journal__excerpt">{post.excerpt}</p>
+                </Link>
+              );
+            })}
+          </div>
+        </>
+      )}
+
+      {q && total === 0 && (
         <p className="pagehead__sub">
           Nothing matched “{q}”. Try a simpler word, or look at <Link href="/objects">all objects</Link>, <Link href="/small-runs">small runs</Link> or <Link href="/custom">a custom piece</Link>.
         </p>
