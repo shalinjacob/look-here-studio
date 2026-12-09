@@ -18,7 +18,7 @@ export default function Hero() {
           <img className="hero__inline hero__inline--coaster" src="/coasters/hero-sunburst.webp" width={390} height={400} fetchPriority="high" alt="Sunburst coaster: orange and peach rays around a circle, with a scalloped edge" />{" "}
           SHELVES AND EVERYWHERE{" "}
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="hero__inline hero__inline--clock" src="/objects/hero-layer-clock.webp" width={390} height={440} fetchPriority="high" alt="Layer Clock: square wall clock of stacked wavy layers in terracotta to orange" />{" "}
+          <img className="hero__inline hero__inline--clock" src="/objects/hero-layer-clock-v2.webp" width={440} height={462} fetchPriority="high" alt="Layer Clock: square wall clock of stacked wavy layers in terracotta to orange" />{" "}
           THAT COULD USE A LITTLE MORE YOU.
         </h1>
 
