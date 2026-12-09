@@ -865,8 +865,10 @@ const ART_PROCESS: ProcessStep[] = [
   { step: "05", label: "PACK", note: "flat and protected" },
 ];
 
-/** A4 print-only price, then the extra for each size and the extra for each frame at that size */
-const ART_PRICE = 599;
+/** Prices are listed from the A4 print + black frame combo (the default pick, and what "from" means
+ *  for these). The table below is the old print-only ladder; the choices re-express it relative to
+ *  the black frame so every size/finish still adds up to exactly the same price. */
+const ART_PRINT_ONLY = 599;
 const ART_SIZES = [
   { id: "a4", label: "A4", note: "21 × 29.7 cm", delta: 0 },
   { id: "a3", label: "A3", note: "29.7 × 42 cm", delta: 400 },
@@ -875,6 +877,9 @@ const ART_SIZES = [
 ];
 const ART_BLACK = { a4: 300, a3: 500, a2: 900, a1: 1600 };
 const ART_WOOD = { a4: 400, a3: 700, a2: 1200, a1: 2100 };
+const ART_PRICE = ART_PRINT_ONLY + ART_BLACK.a4; // A4 + black frame
+const rel = (frame: Record<string, number>) =>
+  Object.fromEntries(ART_SIZES.map((z) => [z.id, frame[z.id] - ART_BLACK[z.id as keyof typeof ART_BLACK]]));
 
 interface ArtPrintSpec {
   n: number;
@@ -915,15 +920,15 @@ function artPrint(a: ArtPrintSpec): Product {
       {
         id: "size",
         legend: "CHOOSE YOUR SIZE",
-        choices: ART_SIZES.map((z) => ({ id: z.id, label: z.label, note: z.note, priceDelta: z.delta })),
+        choices: ART_SIZES.map((z) => ({ id: z.id, label: z.label, note: z.note, priceDelta: z.delta + ART_BLACK[z.id as keyof typeof ART_BLACK] - ART_BLACK.a4 })),
       },
       {
         id: "finish",
         legend: "CHOOSE YOUR FINISH",
         choices: [
-          { id: "print", label: "PRINT ONLY", note: "unframed" },
-          { id: "black", label: "BLACK FRAME", note: "ready to hang", deltaWhen: ART_BLACK },
-          { id: "wood", label: "WOODEN FRAME", note: "ready to hang", deltaWhen: ART_WOOD },
+          { id: "black", label: "PRINT + BLACK FRAME", note: "ready to hang" },
+          { id: "wood", label: "PRINT + WOODEN FRAME", note: "ready to hang", deltaWhen: rel(ART_WOOD) },
+          { id: "print", label: "PRINT ONLY", note: "unframed", deltaWhen: Object.fromEntries(ART_SIZES.map((z) => [z.id, -ART_BLACK[z.id as keyof typeof ART_BLACK]])) },
         ],
       },
     ],

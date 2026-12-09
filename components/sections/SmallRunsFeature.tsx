@@ -33,7 +33,7 @@ export default function SmallRunsFeature() {
 
         <div className="tilegrid tilegrid--five">
           {items.map((p, i) => (
-            <ProductTile key={p.slug} product={p} delay={(i % 4) * 60} />
+            <ProductTile key={p.slug} product={p} buy delay={(i % 4) * 60} />
           ))}
         </div>
 
