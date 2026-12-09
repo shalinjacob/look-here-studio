@@ -82,7 +82,7 @@ const objectsRaw: Product[] = [
     leadTime: "Made to order · dispatched within 10 working days",
     care: "Acrylic scratches — wipe with a soft damp cloth only.",
     installation: "Plugs in. Globe bulb included.",
-    featured: true,
+    featured: false,
     process: STD_PROCESS,
     seoTitle: "Acrylic Lamp: Fluorescent Orange Table Lamp",
     seoDescription: "One slab of 20 mm fluorescent acrylic and a mirror-tipped bulb. A table lamp that edge-glows. Made to order in Bengaluru, {price}.",
@@ -838,7 +838,7 @@ const objectsRaw: Product[] = [
     leadTime: "Made to order · dispatched within 10 working days",
     care: "Glass cleaner on the cloth, never on the frame.",
     installation: "Two D-rings, wire hung.",
-    featured: false,
+    featured: true,
     process: STD_PROCESS,
     seoTitle: "Well, Look At You: Oxblood Wavy Statement Mirror",
     seoDescription: "A glossy oxblood wavy mirror with “well, look at you” around the rim. 60 × 60 cm. Made to order in Bengaluru, {price}.",
@@ -1000,8 +1000,14 @@ export function getProduct(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
 }
 
+/** the home page objects, left to right */
+const HOME_ORDER = ["layer-clock", "well-look-at-you", "square-frame", "strip-frame"];
+
 export function getFeatured(): Product[] {
-  return products.filter((p) => p.featured).slice(0, 7);
+  return products
+    .filter((p) => p.featured)
+    .sort((a, b) => HOME_ORDER.indexOf(a.slug) - HOME_ORDER.indexOf(b.slug))
+    .slice(0, 7);
 }
 
 export function getByTag(tag: FilterTag | "all"): Product[] {
