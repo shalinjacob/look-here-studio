@@ -39,3 +39,9 @@ test("share links carry the channel tags and round-trip through the parser", () 
   assert.equal(url, `${SITE}/objects/gold-elephant-decals?utm_source=instagram&utm_medium=story&utm_campaign=diwali-push`);
   assert.deepEqual(parseAttribution(url, ""), { source: "instagram", medium: "story", campaign: "diwali-push" });
 });
+
+test("other AI assistants count as AI, and Gemini is not plain Google", () => {
+  assert.deepEqual(parseAttribution(`${SITE}/`, "https://gemini.google.com/app"), { source: "gemini", medium: "ai" });
+  assert.deepEqual(parseAttribution(`${SITE}/`, "https://www.perplexity.ai/"), { source: "perplexity", medium: "ai" });
+  assert.equal(parseAttribution(`${SITE}/?utm_source=perplexity.ai`, "")?.source, "perplexity");
+});

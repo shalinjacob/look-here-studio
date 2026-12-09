@@ -17,9 +17,10 @@ declare global {
 }
 
 /** our events → Meta standard events. `purchase` fires when Razorpay payment is verified;
- *  `ai_referral` marks the first page of a visit that arrived from ChatGPT (GA4 only). */
+ *  `ai_referral` marks the first page of a visit that arrived from an AI assistant (GA4 only). */
 export type AnalyticsEvent =
   | "view_item"
+  | "select_item"
   | "add_to_cart"
   | "begin_checkout"
   | "pincode_check"

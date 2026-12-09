@@ -336,6 +336,7 @@ export const journal: JournalPost[] = [
   },
   {
     slug: "what-a-good-gift-actually-is",
+    giftPage: { href: "/gifts-for-people-who-have-everything", label: "SHOP HARD-TO-BUY-FOR GIFTS" },
     index: "008",
     title: "What makes a good gift? A short theory, and home decor gift ideas",
     metaTitle: "What Makes a Good Gift? Home Decor Gift Ideas",
@@ -430,6 +431,7 @@ export const journal: JournalPost[] = [
   },
   {
     slug: "unique-gift-ideas-for-home",
+    giftPage: { href: "/gifts-for-people-who-have-everything", label: "SHOP HARD-TO-BUY-FOR GIFTS" },
     index: "010",
     title: "Unique gift ideas for the home (that aren't another scented candle)",
     metaTitle: "Unique Gift Ideas for the Home (Not a Scented Candle)",

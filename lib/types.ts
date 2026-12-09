@@ -203,6 +203,8 @@ export interface JournalPost {
   metaTitle?: string;
   /** meta description (falls back to excerpt) */
   description?: string;
+  /** the gifting page this note sends readers to */
+  giftPage?: { href: string; label: string };
   /** draft outline: planned H2s */
   outline?: string[];
 }

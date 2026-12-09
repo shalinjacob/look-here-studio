@@ -9,13 +9,15 @@ import { Rich, plain } from "@/lib/richText";
 import JsonLd from "@/components/JsonLd";
 import Faq from "@/components/Faq";
 import ProductTile from "@/components/ProductTile";
+import GiftGrid, { giftPicks } from "@/components/GiftGrid";
+import ChristmasDelivery from "@/components/ChristmasDelivery";
 import { dailyOrder } from "@/lib/dailyOrder";
 import type { Product, JournalPost } from "@/lib/types";
 
 export default function CategoryView({ c }: { c: Category }) {
   const listed = c.products.map(getProduct).filter(Boolean) as Product[];
   // the Small Runs pages shuffle their order every day (lib/dailyOrder.ts)
-  const items = c.slug === "small-runs" || c.parent === "small-runs" ? dailyOrder(listed) : listed;
+  const items = c.occasion ? giftPicks(c.products) : c.slug === "small-runs" || c.parent === "small-runs" ? dailyOrder(listed) : listed;
   const posts = c.posts.map(getPost).filter(Boolean) as JournalPost[];
   const path = categoryPath(c);
   const url = `${SITE_URL}${path}`;
@@ -37,7 +39,9 @@ export default function CategoryView({ c }: { c: Category }) {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Objects", item: `${SITE_URL}/objects` },
+      c.occasion
+        ? { "@type": "ListItem", position: 1, name: "Gift guide", item: `${SITE_URL}/gift-guide` }
+        : { "@type": "ListItem", position: 1, name: "Objects", item: `${SITE_URL}/objects` },
       ...(parent ? [{ "@type": "ListItem", position: 2, name: parent.name, item: `${SITE_URL}${categoryPath(parent)}` }] : []),
       { "@type": "ListItem", position: parent ? 3 : 2, name: c.name, item: url },
     ],
@@ -51,8 +55,8 @@ export default function CategoryView({ c }: { c: Category }) {
 
       <div className="pagehead" style={{ padding: 0 }}>
         <div className="pagehead__row">
-          <Link href={parent ? categoryPath(parent) : "/objects"} className="pdp__back">{parent ? `← ${parent.name.toUpperCase()}` : "← ALL OBJECTS"}</Link>
-          <span>{items.length} OBJECT{items.length === 1 ? "" : "S"}</span>
+          <Link href={parent ? categoryPath(parent) : c.occasion ? "/gift-guide" : "/objects"} className="pdp__back">{parent ? `← ${parent.name.toUpperCase()}` : c.occasion ? "← GIFT GUIDE" : "← ALL OBJECTS"}</Link>
+          <span>{items.length} {c.occasion ? "GIFT" : "OBJECT"}{items.length === 1 ? "" : "S"}</span>
         </div>
         <h1 className="pagehead__title">{c.name}</h1>
       </div>
@@ -63,11 +67,18 @@ export default function CategoryView({ c }: { c: Category }) {
         </p>
       </div>
 
-      <div className="tilegrid" style={{ marginTop: "clamp(32px,5vw,56px)" }}>
-        {items.map((p, i) => (
-          <ProductTile key={p.slug} product={p} delay={(i % 4) * 50} />
-        ))}
-      </div>
+      {c.occasion ? (
+        <>
+          <ChristmasDelivery />
+          <GiftGrid slugs={c.products} />
+        </>
+      ) : (
+        <div className="tilegrid" style={{ marginTop: "clamp(32px,5vw,56px)" }}>
+          {items.map((p, i) => (
+            <ProductTile key={p.slug} product={p} delay={(i % 4) * 50} />
+          ))}
+        </div>
+      )}
 
       {c.slug === "mirrors" && (
         <CustomSizeAsk message={"Hi Look Here Studio! I'd like a mirror in a different size.\n\nWhich mirror:\nWall width:\nCity:"} />

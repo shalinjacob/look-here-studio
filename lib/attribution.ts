@@ -21,6 +21,7 @@ const ALIASES: Record<string, string> = {
   wa: "whatsapp", "whatsapp.com": "whatsapp",
   pin: "pinterest", "pinterest.com": "pinterest",
   "chatgpt.com": "chatgpt", openai: "chatgpt",
+  "perplexity.ai": "perplexity", "claude.ai": "claude", "gemini.google.com": "gemini", "copilot.microsoft.com": "copilot",
   "google.com": "google", "youtube.com": "youtube", yt: "youtube",
   "t.co": "x", twitter: "x",
 };
@@ -30,6 +31,9 @@ export function normaliseSource(v: unknown): string {
   return ALIASES[s] ?? s;
 }
 
+/** AI assistants we count as referrals, however the visit was tagged */
+export const isAiSource = (source?: string) => ["chatgpt", "perplexity", "gemini", "copilot", "claude"].includes(source ?? "");
+
 /** referrer hostname → [source, medium] */
 const REFERRERS: [RegExp, string, string][] = [
   [/(^|\.)(l\.)?instagram\.com$/, "instagram", "social"],
@@ -37,6 +41,10 @@ const REFERRERS: [RegExp, string, string][] = [
   [/(^|\.)pinterest\.[a-z.]+$|(^|\.)pin\.it$/, "pinterest", "social"],
   [/(^|\.)(web\.)?whatsapp\.com$|(^|\.)wa\.me$/, "whatsapp", "social"],
   [/(^|\.)chatgpt\.com$|(^|\.)chat\.openai\.com$/, "chatgpt", "ai"],
+  [/(^|\.)perplexity\.ai$/, "perplexity", "ai"],
+  [/^gemini\.google\.com$/, "gemini", "ai"], // before the plain google rule
+  [/^copilot\.microsoft\.com$/, "copilot", "ai"],
+  [/(^|\.)claude\.ai$/, "claude", "ai"],
   [/(^|\.)google\.[a-z.]+$/, "google", "organic"],
   [/(^|\.)bing\.com$/, "bing", "organic"],
   [/(^|\.)duckduckgo\.com$/, "duckduckgo", "organic"],

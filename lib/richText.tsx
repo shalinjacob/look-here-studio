@@ -2,12 +2,13 @@ import Link from "next/link";
 import { getProduct, formatPrice, isComingSoon } from "@/data/products";
 
 // Tiny inline formatter for editorial copy: [label](/path) links and
-// {price:slug} tokens (filled from product data so prices never drift).
+// {price:slug} and {price:slug@option} tokens (filled from product data so prices never drift).
 
 export function fillTokens(text: string): string {
-  return text.replace(/\{price:([a-z0-9-]+)\}/g, (_, slug: string) => {
+  return text.replace(/\{price:([a-z0-9-]+)(?:@([a-z0-9-]+))?\}/g, (_, slug: string, option?: string) => {
     const p = getProduct(slug);
-    return p ? (isComingSoon(p) ? "coming soon" : formatPrice(p.price, p.currency)) : "";
+    const price = option ? p?.variants?.find((v) => v.id === option)?.price : p?.price;
+    return p ? (isComingSoon(p) ? "coming soon" : formatPrice(price ?? p.price, p.currency)) : "";
   });
 }
 

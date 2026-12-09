@@ -251,7 +251,7 @@ export const categories: Category[] = [
       },
     ],
     faq: [
-      { q: "Is there a good table gift under ₹5,000?", a: "Yes: [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹899) or [X + O](/objects/x-plus-o) ({price:x-plus-o})." },
+      { q: "Is there a good table gift under ₹5,000?", a: "Yes: [Patterned Coasters](/objects/patterned-coasters) (a set of four is {price:patterned-coasters@four}) or [X + O](/objects/x-plus-o) ({price:x-plus-o})." },
       { q: "Can I choose which coaster patterns I get?", a: "Yes. Choose a set of 2, 4, 6 or 7, and pick exactly which of the seven patterns go in it. A set of 7 is one of each." },
     ],
     products: ["patterned-coasters", "x-plus-o"],
@@ -347,7 +347,7 @@ export const categories: Category[] = [
       {
         heading: "What are good Secret Santa gifts under ₹1,000 for colleagues?",
         paras: [
-          "Things that work on a desk, a fridge or any wall. [Art prints](/art-prints) start at {price:fierce-fish}, a set of two [Patterned Coasters](/objects/patterned-coasters) is {price:patterned-coasters} and a set of four is ₹899, and [Gold Elephant Wall Decals](/objects/gold-elephant-decals) are {price:gold-elephant-decals}. The A4 quote and spice prints can come in a thin frame for ₹999, so there's nothing left for your colleague to sort out.",
+          "Things that work on a desk, a fridge or any wall. [Art prints](/art-prints) start at {price:fierce-fish}, a set of two [Patterned Coasters](/objects/patterned-coasters) is {price:patterned-coasters} and a set of four is {price:patterned-coasters@four}, and [Gold Elephant Wall Decals](/objects/gold-elephant-decals) are {price:gold-elephant-decals}. The A4 quote and spice prints can come in a thin frame for {price:outrageous-quote-poster@framed}, so there's nothing left for your colleague to sort out.",
         ],
       },
       {
@@ -368,7 +368,7 @@ export const categories: Category[] = [
       { q: "Can I order the same gift for a whole team?", a: "Yes. For larger or custom quantities, see [custom orders](/custom): from 5 pieces there's a quantity discount on custom work." },
       { q: "Is delivery extra?", a: "No. Shipping is free across India." },
     ],
-    products: ["cherry-bomb-magnet", "photo-frame-magnet", "starry-road-trip-magnet", "oval-photo-frame-magnet", "swan-revolt-magnet", "no-insurance-magnet", "carnation-wall-stickers", "apricot-daisy-wall-stickers", "rainbow-wall-stickers", "patterned-coasters", "gold-elephant-decals", "chilli-jar-print", "cat-nap-print", "outrageous-quote-poster", "fierce-fish", "tongue-out-tiger"],
+    products: ["cherry-bomb-magnet", "photo-frame-magnet", "starry-road-trip-magnet", "oval-photo-frame-magnet", "swan-revolt-magnet", "no-insurance-magnet", "carnation-wall-stickers", "apricot-daisy-wall-stickers", "rainbow-wall-stickers", "patterned-coasters", "gold-elephant-decals", "chilli-jar-print", "cat-nap-print", "outrageous-quote-poster", "fierce-fish", "tongue-out-tiger", "clear-ledge", "trying-to-get-my-shit-together", "lotus-wall-stickers", "tee-only-fans", "x-plus-o"],
     posts: ["secret-santa-gifts-under-1000", "secret-santa-gifts-under-500", "gift-for-a-colleague-you-dont-know"],
   },
   {
@@ -390,7 +390,7 @@ export const categories: Category[] = [
       {
         heading: "What can I gift a design-conscious person for under ₹2,000?",
         paras: [
-          "A framed A4 print (₹999), [Patterned Coasters](/objects/patterned-coasters) in patterns you pick, the [Clear Ledge](/objects/clear-ledge) ({price:clear-ledge}), which is a shelf you can barely see, or [Trying To Get My Shit Together](/objects/trying-to-get-my-shit-together) ({price:trying-to-get-my-shit-together}), framed vinyl on block-printed fabric, if they'll enjoy the language.",
+          "A framed A4 print ({price:chilli-jar-print@framed}), [Patterned Coasters](/objects/patterned-coasters) in patterns you pick, the [Clear Ledge](/objects/clear-ledge) ({price:clear-ledge}), which is a shelf you can barely see, or [Trying To Get My Shit Together](/objects/trying-to-get-my-shit-together) ({price:trying-to-get-my-shit-together}), framed vinyl on block-printed fabric, if they'll enjoy the language.",
         ],
       },
       {
@@ -419,6 +419,43 @@ export const categories: Category[] = [
     ],
     products: ["cherry-bomb-magnet", "photo-frame-magnet", "patterned-coasters", "chilling-banana", "mona-porotta", "meen-girls", "nonchalant", "outrageous-quote-poster", "gold-elephant-decals", "clear-ledge", "trying-to-get-my-shit-together", "tee-only-fans", "tee-custom-pet-parent", "layer-clock", "well-look-at-you", "love-more"],
     posts: ["christmas-gifts-not-candles-mugs-hampers", "christmas-gifts-for-specific-taste", "christmas-gifts-for-home-lovers"],
+  },
+  {
+    slug: "gifts-for-people-who-have-everything",
+    occasion: true,
+    name: "Gifts for people who have everything",
+    metaTitle: "Gifts for People Who Have Everything, India",
+    metaDescription:
+      "Hard to shop for? Gifts with their words, their pet or their joke, plus design objects they won't already own. Made to order in Bengaluru.",
+    answer:
+      "Give something that could only be for them: [their words on a lightbox](/objects/custom-lightbox) ({price:custom-lightbox}), [their pet on a tee](/objects/tee-custom-pet-parent) ({price:tee-custom-pet-parent}), or [their photo strip](/objects/photo-frame-magnet) on the fridge ({price:photo-frame-magnet}). Failing that, choose a design object they won't find on a high street. Everything is made to order in Bengaluru.",
+    sections: [
+      {
+        heading: "What do you gift someone who already has everything?",
+        paras: [
+          "Something that reflects their personality rather than something they need: an unusual [art print](/art-prints), a [frame for a shared memory](/objects/strip-frame) ({price:strip-frame}), or a design object built around what they love, like the [Pickleball Shadow Box](/objects/pickleball-shadow-box) ({price:pickleball-shadow-box}).",
+        ],
+      },
+      {
+        heading: "My friend is very particular about how things look. What is safe?",
+        paras: [
+          "One clear piece with one idea: the [Clear Ledge](/objects/clear-ledge) ({price:clear-ledge}), [Cat Got Your Heart](/objects/cat-got-your-heart) ({price:cat-got-your-heart}) or the [Layer Clock](/objects/layer-clock) ({price:layer-clock}). Check the size and colour on the product page first.",
+        ],
+      },
+      {
+        heading: "What about someone who hates clutter?",
+        paras: [
+          "Choose things that do a job or stay off the table: [coasters](/objects/patterned-coasters) (from {price:patterned-coasters}), a [mirror](/mirrors) or a [wall clock](/wall-clocks).",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How do personalised gifts work?", a: "You send the words, names or photo on WhatsApp, we send a proof, and you pay once you approve it." },
+      { q: "Can you add a gift note?", a: "Yes. Tick the gift option in your cart and add a short note; we handwrite it on a card." },
+      { q: "Is delivery extra?", a: "No. Shipping is free across India." },
+    ],
+    products: ["photo-frame-magnet", "patterned-coasters", "mona-porotta", "nonchalant", "clear-ledge", "tee-only-fans", "x-plus-o", "strip-frame", "layer-clock", "cat-got-your-heart", "small-planet", "love-more", "ripple-mirror", "custom-lightbox", "pickleball-shadow-box", "tee-custom-pet-parent"],
+    posts: ["what-to-buy-someone-who-has-everything", "gifts-for-people-who-want-nothing", "gift-guide-for-the-particular-friend", "gifts-for-people-who-hate-clutter", "gifts-for-malayalees", "gifts-for-dog-people"],
   },
 ];
 

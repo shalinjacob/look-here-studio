@@ -5,6 +5,7 @@ import Script from "next/script";
 import { useEffect, useState } from "react";
 import WhatsAppTracker from "./WhatsAppTracker";
 import ReferralTracker from "./ReferralTracker";
+import ProductClickTracker from "./ProductClickTracker";
 import { CONSENT_KEY, CONSENT_OPEN_EVENT } from "@/lib/consent";
 
 // Nothing here loads until the visitor accepts cookies. Meta Pixel and the OpenAI
@@ -82,6 +83,7 @@ export default function Analytics() {
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
           <WhatsAppTracker />
           <ReferralTracker />
+          <ProductClickTracker />
           {OAI_PIXEL_ID && (
             <Script id="openai-pixel" strategy="afterInteractive">
               {`(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f)})(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:${JSON.stringify(OAI_PIXEL_ID)}});`}

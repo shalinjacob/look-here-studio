@@ -19,7 +19,7 @@ const drafts: Draft[] = [
     sections: [
       { heading: "For the desk and the kitchen", paras: [
         "1. [Patterned Coasters](/objects/patterned-coasters), a set of two, {price:patterned-coasters}. Used daily, noticed daily.",
-        "2. [Patterned Coasters](/objects/patterned-coasters), a set of four, ₹899. For the colleague who hosts.",
+        "2. [Patterned Coasters](/objects/patterned-coasters), a set of four, {price:patterned-coasters@four}. For the colleague who hosts.",
         "3. [Cherry Bomb Magnet](/objects/cherry-bomb-magnet), {price:cherry-bomb-magnet}. A fruit-crate label with ambitions.",
         "4. [Long Live The Swan Revolt Magnet](/objects/swan-revolt-magnet), {price:swan-revolt-magnet}. For anyone who has been in a long meeting.",
         "5. [You Have A Life, But No Insurance](/objects/no-insurance-magnet), {price:no-insurance-magnet}. For the finance team, who will take it personally.",
@@ -30,7 +30,7 @@ const drafts: Draft[] = [
         "8. [Chilli Jar Print](/objects/chilli-jar-print), {price:chilli-jar-print}. For people who talk about food at 11 a.m.",
         "9. [Chilling Banana](/objects/chilling-banana), {price:chilling-banana}. A banana plant in sunglasses. No further argument.",
         "10. [Fierce Fish](/objects/fierce-fish), {price:fierce-fish}. Loud, graphic, good in a small flat.",
-        "11. [Darling, You Can Be Outrageous](/objects/outrageous-quote-poster), {price:outrageous-quote-poster}, or ₹999 framed.",
+        "11. [Darling, You Can Be Outrageous](/objects/outrageous-quote-poster), {price:outrageous-quote-poster}, or {price:outrageous-quote-poster@framed} framed.",
         "12. [Gold Elephant Wall Decals](/objects/gold-elephant-decals), {price:gold-elephant-decals}. A rental-friendly way to change a corner.",
       ] },
       { heading: "How to choose", paras: [TIMING] },
@@ -138,7 +138,7 @@ const drafts: Draft[] = [
   {
     slug: "what-to-buy-someone-who-has-everything",
     title: "What Do You Buy Someone Who Has Everything?",
-    metaTitle: "Gifts for People Who Have Everything, India",
+    metaTitle: "What to Buy Someone Who Has Everything",
     excerpt: "They don't need anything. Good. Need was never the point.",
     answer: "Buy something that only makes sense for them: their words, their pet, their photo or their particular joke. People who have everything rarely have that.",
     sections: [
@@ -222,8 +222,13 @@ const drafts: Draft[] = [
   },
 ];
 
+const SANTA = { href: "/secret-santa-gifts", label: "SHOP SECRET SANTA GIFTS" };
+const XMAS = { href: "/christmas-gifts", label: "SHOP CHRISTMAS GIFTS" };
+const EVERYTHING = { href: "/gifts-for-people-who-have-everything", label: "SHOP HARD-TO-BUY-FOR GIFTS" };
+
 export const giftPosts: JournalPost[] = drafts.map((d, i) => ({
   ...d,
+  giftPage: d.slug.startsWith("christmas-") ? XMAS : /secret-santa|colleague/.test(d.slug) ? SANTA : EVERYTHING,
   index: String(15 + i).padStart(3, "0"),
   date: DATE,
   category: "Gift guide",

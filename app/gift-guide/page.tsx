@@ -1,15 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import ProductTile from "@/components/ProductTile";
+import GiftGrid from "@/components/GiftGrid";
+import GiftLinks from "@/components/GiftLinks";
+import { SITE_URL } from "@/lib/site";
 import CTA from "@/components/CTA";
 import Reveal from "@/components/Reveal";
 import { altFor } from "@/data/images";
 import {
-  homeObjects as products,
   getProduct,
   formatPrice,
-  isPurchasable,
-  isComingSoon,
   OCCASIONS,
 } from "@/data/products";
 import { edits, editTotal, editComingSoon } from "@/data/edits";
@@ -23,34 +22,15 @@ export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/gift-guide" },
   title: { absolute: "Unique Home Decor Gift Ideas in India | Look Here Studio Gift Guide" },
   description:
-    "Housewarming and wedding gifts that aren't another scented candle. Sorted by budget, person and occasion. Gift-wrapped.",
+    "Housewarming and wedding gifts that aren't another scented candle. Sorted by budget, person and occasion, with a handwritten gift note if you like.",
 });
 
-// Budget tiers lead with what can be ordered today (Small Runs); every slug is checked
-// against the catalogue so a retired or unavailable piece drops out instead of going stale.
-const orderable = (slugs: string[]) =>
-  slugs.map((s) => getProduct(s)).filter((p): p is NonNullable<typeof p> => !!p && isPurchasable(p));
-
-const tiers = [
-  {
-    label: "UNDER ₹500",
-    note: "Order today. The safe-bet budget, none of it a safe bet.",
-    items: orderable(["gold-elephant-decals", "photo-frame-magnet", "swan-revolt-magnet", "rainbow-wall-stickers"]),
-  },
-  {
-    label: "UNDER ₹1,500",
-    note: "Order today. Prints with opinions, and a framed cat having a moment.",
-    items: orderable(["outrageous-quote-poster", "chilli-jar-print", "cat-nap-print", "trying-to-get-my-shit-together"]),
-  },
-  {
-    label: "₹1,500 AND UP",
-    note: "Order today. Made in small runs, so the good ones don't hang around.",
-    items: orderable(["tee-custom-pet-parent", "tee-chic-sheeps", "tee-only-fans", "lotus-wall-stickers"]),
-  },
+// the budget filter's shortlist; anything that can't be ordered drops out by itself
+const BUDGET_PICKS = [
+  "photo-frame-magnet", "cherry-bomb-magnet", "swan-revolt-magnet", "rainbow-wall-stickers", "patterned-coasters",
+  "gold-elephant-decals", "outrageous-quote-poster", "chilli-jar-print", "cat-nap-print", "clear-ledge",
+  "trying-to-get-my-shit-together", "lotus-wall-stickers", "tee-chic-sheeps", "tee-only-fans", "tee-custom-pet-parent",
 ];
-
-// the bigger design objects aren't open for orders yet: shown last, clearly marked
-const comingSoonPieces = products.filter((p) => p.price != null && isComingSoon(p)).slice(0, 4);
 
 // recipient archetypes (all orderable now)
 const recipients = [
@@ -89,6 +69,10 @@ const occasions = [
 export default function GiftGuidePage() {
   return (
     <>
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Gift guide", item: `${SITE_URL}/gift-guide` },
+      ] }} />
       <JsonLd data={pageLd("CollectionPage", { name: "Gift Guide: Unique Home Decor Gift Ideas", path: "/gift-guide", description: "Housewarming and wedding gifts sorted by budget, person and occasion." })} />
     <div className="section wrap" style={{ paddingTop: "clamp(24px,4vw,56px)" }}>
       {/* hero */}
@@ -103,36 +87,12 @@ export default function GiftGuidePage() {
           Bengaluru and dispatched within 10 working days.
         </p>
       </div>
+      <GiftLinks />
 
       {/* by budget */}
       <section className="giftsec">
         <div className="slabel"><span>01 / BY BUDGET</span></div>
-        {tiers.map((t) => (
-          <div className="gifttier" key={t.label}>
-            <div className="gifttier__head">
-              <h2 className="gifttier__label">{t.label}</h2>
-              <p className="gifttier__note">{t.note}</p>
-            </div>
-            <div className="tilegrid">
-              {t.items.map((p, i) => (
-                <ProductTile key={p.slug} product={p} delay={(i % 4) * 50} />
-              ))}
-            </div>
-          </div>
-        ))}
-        {comingSoonPieces.length > 0 && (
-          <div className="gifttier">
-            <div className="gifttier__head">
-              <h2 className="gifttier__label">COMING SOON</h2>
-              <p className="gifttier__note">Statement pieces we&apos;re still finishing. Join the wishlist on a product page to hear first.</p>
-            </div>
-            <div className="tilegrid">
-              {comingSoonPieces.map((p, i) => (
-                <ProductTile key={p.slug} product={p} delay={(i % 4) * 50} />
-              ))}
-            </div>
-          </div>
-        )}
+        <GiftGrid slugs={BUDGET_PICKS} />
       </section>
 
       {/* by recipient */}

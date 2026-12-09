@@ -63,6 +63,10 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
   return (
     <div className="section wrap">
       <JsonLd data={articleLd} />
+      <JsonLd data={{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Journal", item: `${SITE_URL}/journal` },
+        { "@type": "ListItem", position: 2, name: post.title, item: url },
+      ] }} />
       {post.faq?.length ? <JsonLd data={faqLd(post.faq)} /> : null}
       <div className="pdp__top" style={{ marginBottom: 0 }}>
         <Link href="/journal" className="pdp__back">← JOURNAL</Link>
@@ -115,8 +119,8 @@ export default function ArticlePage({ params }: { params: { slug: string } }) {
         )}
 
         <div style={{ marginTop: "clamp(40px,6vw,72px)", paddingTop: 24, borderTop: "1px solid var(--line)" }}>
-          <Link href="/objects" className="cta cta--link">
-            <span className="cta__label">SEE THE OBJECTS</span>
+          <Link href={post.giftPage?.href ?? "/objects"} className="cta cta--link">
+            <span className="cta__label">{post.giftPage?.label ?? "SEE THE OBJECTS"}</span>
             <span className="cta__arrow">→</span>
           </Link>
         </div>

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Hero from "@/components/sections/Hero";
 import Promises from "@/components/Promises";
+import GiftLinks from "@/components/GiftLinks";
 import FreshCoasters from "@/components/sections/FreshCoasters";
 import SmallRunsFeature from "@/components/sections/SmallRunsFeature";
 import WhyLookHere from "@/components/sections/WhyLookHere";
@@ -63,6 +64,11 @@ export default function HomePage() {
         <div className="wrap">
           <Promises className="promises--band" />
         </div>
+        <section aria-label="Gift pages">
+          <div className="wrap">
+            <GiftLinks className="giftlinks--home" />
+          </div>
+        </section>
         <FreshCoasters />
         <ObjectsPreview />
         <WhyLookHere />
