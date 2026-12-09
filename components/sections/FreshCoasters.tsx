@@ -22,7 +22,7 @@ export default function FreshCoasters() {
             </Link>
             <div className="fresh__copy">
               <span className="fresh__tag">FRESH OFF THE FACTORY FLOOR</span>
-              <h3 className="fresh__title">Patterned Coasters</h3>
+              <h2 className="fresh__title">Patterned Coasters</h2>
               <p>
                 Seven wavy, wonky, slightly loud coasters. Pick the patterns you like and
                 build a set of 2, 4, 6 or all 7, from {formatPrice(coasters.price, coasters.currency)}.

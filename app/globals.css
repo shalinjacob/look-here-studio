@@ -10,8 +10,8 @@
   --ink: #16161a;      /* display headlines */
   --navy: #26263a;     /* mono labels / nav */
   --body: #33333b;     /* body copy */
-  --muted: #6b6b73;
-  --faint: #9a9a9f;
+  --muted: #62626a;
+  --faint: #62626a; /* 4.9:1 on the cream (was 2.5:1) */
   --black: #141416;    /* stamp buttons */
   --line: rgba(20, 20, 26, 0.16);
   --line-soft: rgba(20, 20, 26, 0.08);
@@ -441,7 +441,7 @@ input { font: inherit; }
 .footer__logo img { width: 150px; height: auto; }
 .footer__sub { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--muted); margin-top: 14px; line-height: 1.7; }
 .footer__cols { display: flex; gap: clamp(24px, 5vw, 72px); flex-wrap: wrap; }
-.footer__col h4 { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--faint); margin-bottom: 12px; font-weight: 400; }
+.footer__col h3 { font-family: var(--mono); font-size: 11px; letter-spacing: .16em; color: var(--faint); margin-bottom: 12px; font-weight: 400; }
 .footer__col a { font-family: var(--mono); font-size: 13px; color: var(--body); display: block; padding: 4px 0; transition: color .2s var(--ease); }
 .footer__col a:hover { color: var(--ink); }
 .footer__end { text-align: right; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; color: var(--muted); line-height: 1.8; }

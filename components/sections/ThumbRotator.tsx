@@ -71,9 +71,8 @@ export default function ThumbRotator({ pool }: { pool: Thumb[] }) {
       onMouseLeave={() => (hover.current = false)}
     >
       {shown.map((p, i) => (
+        <div key={i} role="listitem">
         <Link
-          key={i}
-          role="listitem"
           href={`/objects/${p.slug}`}
           title={p.name}
           aria-label={p.name}
@@ -82,6 +81,7 @@ export default function ThumbRotator({ pool }: { pool: Thumb[] }) {
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={p.img} alt={p.name} width={104} height={104} loading={i < COLS ? "eager" : "lazy"} decoding="async" style={{ objectFit: p.fit }} />
         </Link>
+        </div>
       ))}
     </div>
   );

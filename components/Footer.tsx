@@ -29,7 +29,7 @@ export default function Footer() {
 
           <div className="footer__cols">
             <div className="footer__col">
-              <h4>SHOP</h4>
+              <h3>SHOP</h3>
               <Link href="/objects">Objects</Link>
               <Link href="/collections/editions">Editions</Link>
               <Link href="/small-runs">Small runs</Link>
@@ -38,7 +38,7 @@ export default function Footer() {
               <Link href="/why-look-here#process">Process</Link>
             </div>
             <div className="footer__col">
-              <h4>STUDIO</h4>
+              <h3>STUDIO</h3>
               <Link href="/why-look-here">Why Look Here</Link>
               <Link href="/journal">Journal</Link>
               <Link href="/contact">Contact</Link>
@@ -50,7 +50,7 @@ export default function Footer() {
               <CookieSettingsButton />
             </div>
             <div className="footer__col">
-              <h4>ELSEWHERE</h4>
+              <h3>ELSEWHERE</h3>
               <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer">Instagram →</a>
               {PINTEREST_URL && <a href={PINTEREST_URL} target="_blank" rel="noreferrer">Pinterest →</a>}
               <a href="mailto:hello@lookherestudio.in">Email →</a>

@@ -34,7 +34,7 @@ export default function CartDrawer() {
   }, [isOpen, closeCart]);
 
   return (
-    <div className={`drawer${isOpen ? " is-open" : ""}`} aria-hidden={!isOpen}>
+    <div className={`drawer${isOpen ? " is-open" : ""}`} {...(isOpen ? {} : ({ inert: "" } as object))}>
       <div className="drawer__scrim" onClick={closeCart} />
       <aside
         className="drawer__panel"

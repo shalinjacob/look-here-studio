@@ -177,7 +177,7 @@ export default function Nav() {
       </nav>
 
       {/* mobile menu */}
-      <div className={`mobilemenu${menuOpen ? " is-open" : ""}`} aria-hidden={!menuOpen}>
+      <div className={`mobilemenu${menuOpen ? " is-open" : ""}`} {...(menuOpen ? {} : ({ inert: "" } as object))}>
         <div className="mobilemenu__head">
           <span className="nav__corner" style={{ display: "block" }}>
             BENGALURU, INDIA · EST. 2026
