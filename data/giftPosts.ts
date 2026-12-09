@@ -98,7 +98,7 @@ const drafts: Draft[] = [
         "12. [Strip Frame](/objects/strip-frame), {price:strip-frame}.",
         "13. [Layer Clock](/objects/layer-clock), {price:layer-clock}.",
         "14. [Custom Lightbox](/objects/custom-lightbox), {price:custom-lightbox}, proof first.",
-        "15. [Pink Wavy Mirror](/objects/pink-wavy-mirror), {price:pink-wavy-mirror}.",
+        "15. [Wavy Mirror](/objects/pink-wavy-mirror), {price:pink-wavy-mirror}.",
         TIMING,
       ] },
     ],
@@ -127,7 +127,7 @@ const drafts: Draft[] = [
     excerpt: "They rearrange furniture for fun. Give them something worth rearranging around.",
     answer: "Pick by room: coasters for the living room, a print for the kitchen, a mirror for the entrance and a clock for wherever they check the time.",
     sections: [
-      { heading: "Entrance", paras: ["[Well, Look At You](/objects/well-look-at-you) ({price:well-look-at-you}) compliments them on the way out. [Pink Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}) does it in pink."] },
+      { heading: "Entrance", paras: ["[Well, Look At You](/objects/well-look-at-you) ({price:well-look-at-you}) compliments them on the way out. [Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}) does it with curves."] },
       { heading: "Kitchen and dining", paras: ["The spice prints, [Chilli Jar](/objects/chilli-jar-print) and [Two Chillies](/objects/two-chillies-print) ({price:two-chillies-print} each), look good as a pair. Add [coasters](/objects/patterned-coasters) from {price:patterned-coasters}."] },
       { heading: "Living room", paras: ["The [Layer Clock](/objects/layer-clock) ({price:layer-clock}) or, for the wall behind the sofa, [Love More](/objects/love-more) ({price:love-more})."] },
       { heading: "Rented home", paras: ["[Wall stickers](/small-runs/wall-decals) change a room without drilling it.", TIMING] },

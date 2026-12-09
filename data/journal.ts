@@ -367,7 +367,7 @@ export const journal: JournalPost[] = [
       {
         heading: "Gift ideas by budget",
         paras: [
-          "Under ₹5,000: [Patterned Coasters](/objects/patterned-coasters) (a set of two is {price:patterned-coasters}) or [X + O](/objects/x-plus-o) ({price:x-plus-o}). Under ₹10,000: the [Layer Clock](/objects/layer-clock) ({price:layer-clock}) or a [Custom Lightbox](/objects/custom-lightbox) ({price:custom-lightbox}). Statement gifts: the [Pink Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}) or [Love More](/objects/love-more) ({price:love-more}).",
+          "Under ₹5,000: [Patterned Coasters](/objects/patterned-coasters) (a set of two is {price:patterned-coasters}) or [X + O](/objects/x-plus-o) ({price:x-plus-o}). Under ₹10,000: the [Layer Clock](/objects/layer-clock) ({price:layer-clock}) or a [Custom Lightbox](/objects/custom-lightbox) ({price:custom-lightbox}). Statement gifts: the [Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}) or [Love More](/objects/love-more) ({price:love-more}).",
           "Want it done for you? Our [ready-made edits](/gift-guide) put a few objects together, at their usual prices.",
         ],
       },

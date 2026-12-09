@@ -134,7 +134,7 @@ export function feedXml(opts: FeedOptions): string {
       ["g:google_product_category", it.googleCategory],
       ["g:product_type", it.productType],
       ["g:material", it.material],
-      ["g:color", it.colour],
+      ...(it.colour ? ([["g:color", it.colour]] as [string, string][]) : []),
       ["g:max_handling_time", "10"],
       ...(it.apparel
         ? ([["g:gender", "unisex"], ["g:age_group", "adult"]] as [string, string][])

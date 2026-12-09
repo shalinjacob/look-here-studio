@@ -35,7 +35,7 @@ function teeFaq(p: Product): QA[] {
       q: `How much is the ${p.name}, and how long does it take?`,
       a: `${formatPrice(p.price, p.currency)}, in an oversized fit. It's printed to order in Bengaluru and dispatched within 10 working days, with free shipping across India.`,
     },
-    { q: `What is the ${p.name} made of?`, a: `${p.material}. Colours: ${p.colour}.` },
+    { q: `What is the ${p.name} made of?`, a: `${p.material}.${p.colour ? ` Colours: ${p.colour}.` : ""}` },
     {
       q: `Which size should I pick?`,
       a: `Sizes run XS to XXL. Check the [size chart](#size-chart): measure your chest and compare it with "to fit chest". The fit is oversized: true to size, or size down one for a less oversized look.`,
@@ -80,7 +80,7 @@ export function productFaq(p: Product): QA[] {
     },
     {
       q: `What ${is(p)} ${nm(p)} made of, and how big ${is(p)} ${it(p)}?`,
-      a: `${p.material}. Finish: ${p.finish}. Size: ${p.dimensions}. Colour: ${p.colour}.`,
+      a: `${p.material}. Finish: ${p.finish}. Size: ${p.dimensions}.${p.colour ? ` Colour: ${p.colour}.` : ""}`,
     },
     {
       q: isLight(p) ? `Does ${nm(p)} need power, and how is ${it(p)} installed?` : `How do I ${p.tags.includes("wall") ? "hang" : "set up"} ${nm(p)}?`,

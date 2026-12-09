@@ -104,7 +104,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     mpn: SKU(p),
     category: p.category,
     material: p.material,
-    color: p.colour,
+    ...(p.colour ? { color: p.colour } : {}),
     size: p.dimensions,
     brand: { "@type": "Brand", name: BRAND_NAME },
     url,
@@ -145,7 +145,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
     { label: "MATERIAL", value: p.material },
     { label: "FINISH", value: p.finish },
     { label: "SIZE", value: p.dimensions },
-    { label: "COLOUR", value: p.colour },
+    ...(p.colour ? [{ label: "COLOUR", value: p.colour }] : []),
     { label: "MADE IN", value: "Bengaluru, India" },
     { label: "LEAD TIME", value: p.leadTime },
   ];

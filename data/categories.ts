@@ -114,18 +114,18 @@ export const categories: Category[] = [
     metaDescription:
       "Wavy, full-length and lettered statement mirrors in pink, butter yellow and oxblood, made to order in Bengaluru. Free shipping across India.",
     answer:
-      "Look Here Studio makes three statement mirrors in Bengaluru: the [Pink Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}, 50 × 60 cm), the full-length [Ripple Mirror](/objects/ripple-mirror) in butter yellow ({price:ripple-mirror}, 80 × 160 cm) and [Well, Look At You](/objects/well-look-at-you), an oxblood wavy mirror with lettering around the rim ({price:well-look-at-you}, 60 × 60 cm). All are made to order and ship free across India.",
+      "Look Here Studio makes three statement mirrors in Bengaluru: the [Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}, 50 × 60 cm), the full-length [Ripple Mirror](/objects/ripple-mirror) in butter yellow ({price:ripple-mirror}, 80 × 160 cm) and [Well, Look At You](/objects/well-look-at-you), an oxblood wavy mirror with lettering around the rim ({price:well-look-at-you}, 60 × 60 cm). All are made to order and ship free across India.",
     sections: [
       {
         heading: "Which mirror goes where?",
         paras: [
-          "The Pink Wavy Mirror is small enough for an entryway and loud enough to notice on the way out. The Ripple Mirror is the full-length one: lean it against a wall or fix it with the included bracket. Well, Look At You is a mirror and a small daily compliment, made for the spot by the front door.",
+          "The Wavy Mirror is small enough for an entryway and loud enough to notice on the way out. The Ripple Mirror is the full-length one: lean it against a wall or fix it with the included bracket. Well, Look At You is a mirror and a small daily compliment, made for the spot by the front door.",
         ],
       },
     ],
     faq: [
       { q: "Do you make a full-length mirror?", a: "Yes, the [Ripple Mirror](/objects/ripple-mirror): 80 × 160 cm, in butter yellow. It leans against the wall or can be wall-fixed with the included bracket." },
-      { q: "How are the smaller mirrors hung?", a: "The Pink Wavy Mirror and Well, Look At You hang on two D-rings with a wire." },
+      { q: "How are the smaller mirrors hung?", a: "The Wavy Mirror and Well, Look At You hang on two D-rings with a wire." },
       { q: "How do I clean them?", a: "Spray glass cleaner on the cloth, never directly on the frame." },
     ],
     products: ["pink-wavy-mirror", "ripple-mirror", "well-look-at-you"],

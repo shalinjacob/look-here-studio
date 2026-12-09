@@ -264,7 +264,7 @@ const objectsRaw: Product[] = [
     id: "p011",
     objectNumber: "011",
     slug: "pink-wavy-mirror",
-    name: "Pink Wavy Mirror",
+    name: "Wavy Mirror",
     shortName: "Wavy Mirror",
     category: "Wall Object",
     subcategory: "Mirror",
@@ -272,23 +272,29 @@ const objectsRaw: Product[] = [
     occasions: ["housewarming"],
     shortDescription: "A mirror shaped like a good mood.",
     description:
-      "An organic, wavy-edged mirror in a hot-pink lacquer frame. Small enough for an entryway, loud enough to notice on the way out. Checks how you look, improves how the wall looks.",
+      "An organic, wavy-edged mirror in a lacquered frame. Small enough for an entryway, loud enough to notice on the way out. Checks how you look, improves how the wall looks.",
     material: "Lacquered frame, mirror glass",
     finish: "High gloss",
-    colour: "Hot pink",
+    colour: "", // not stated for this mirror (owner)
     dimensions: "500 × 600 × 25 mm",
     price: 12500,
     currency: "INR",
     status: "available",
-    images: ["/objects/wavy-mirror.webp"],
+    images: [
+      "/objects/wavy-mirror-entrance.webp",
+      "/objects/wavy-mirror-dog.webp",
+      "/objects/wavy-mirror-dog-nose.webp",
+      "/objects/wavy-mirror-cats.webp",
+    ],
+    imageFit: "cover",
     lifestyleImages: [],
     leadTime: "Made to order · dispatched within 10 working days",
     care: "Glass cleaner on the cloth, never on the frame.",
     installation: "Two D-rings, wire hung.",
     featured: false,
     process: STD_PROCESS,
-    seoTitle: "Pink Wavy Mirror: Organic Wall Mirror",
-    seoDescription: "An organic wavy-edged mirror in a hot-pink lacquer frame, 50 × 60 cm. A mirror shaped like a good mood. Made to order, {price}.",
+    seoTitle: "Wavy Mirror: Organic Wall Mirror",
+    seoDescription: "An organic wavy-edged mirror in a lacquered frame, 50 × 60 cm. A mirror shaped like a good mood. Made to order, {price}.",
   },
   {
     id: "p012",
@@ -1193,7 +1199,7 @@ export function plainSummary(p: Product): string {
   const what = descriptor(p) ? `${p.name} (${descriptor(p)})` : p.name;
   if (p.sizeChart === "tee")
     return `The ${p.name} is an oversized ${lc(p.colour)} cotton tee with a heat-pressed vinyl print, made to order in Bengaluru, India, in sizes XS to XXL.`;
-  let s = `${what} is made to order in Bengaluru, India, from ${lc(p.material)}, in ${lc(p.colour)}. Size: ${p.dimensions}.`;
+  let s = `${what} is made to order in Bengaluru, India, from ${lc(p.material)}${p.colour ? `, in ${lc(p.colour)}` : ""}. Size: ${p.dimensions}.`;
   if (OWN_LINE[p.slug]) s += ` ${OWN_LINE[p.slug]}`;
   return s;
 }
