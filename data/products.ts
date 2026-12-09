@@ -250,7 +250,7 @@ const objectsRaw: Product[] = [
     dimensions: "340 × 340 × 30 mm",
     price: 8200,
     currency: "INR",
-    status: "available",
+    status: "coming-soon",
     images: ["/objects/layered-wall-clock.webp"],
     lifestyleImages: ["/lifestyle/athome-layered-clock.webp"],
     leadTime: "Made to order · dispatched within 10 working days",
