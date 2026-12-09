@@ -1,4 +1,6 @@
+import Link from "next/link";
 import CTA from "../CTA";
+import SearchBox from "../SearchBox";
 
 // 01 / HERO — big editorial statement with product images embedded in the type.
 // The main button leads to Objects.
@@ -23,6 +25,20 @@ export default function Hero() {
         </h1>
 
         <p className="hero__what">Mirrors, clocks, LED wall art and small-run tees. Made to order in Bengaluru, shipped free across India.</p>
+
+        <div className="hero__search">
+          <SearchBox large />
+          <p className="hero__quick">
+            {[["Magnets", "magnet"], ["Art prints", "art print"], ["Gifts", "gift"], ["Mirrors", "mirror"], ["Clocks", "clock"]].map(([l, q], i) => (
+              <span key={q}>
+                {i > 0 && " · "}
+                <Link href={`/search?q=${encodeURIComponent(q)}`}>{l}</Link>
+              </span>
+            ))}
+            {" · "}
+            <Link href="/ships-fast">Ships fast</Link>
+          </p>
+        </div>
 
         <div className="hero__foot">
           <div className="hero__ctas">

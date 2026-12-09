@@ -1226,3 +1226,26 @@ input { font: inherit; }
 .giftlinks__label { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; color: var(--muted); margin-right: 6px; }
 .giftlinks--home { justify-content: center; margin: 0; padding-block: 24px; }
 @media (max-width: 560px) { .giftlinks__label { flex-basis: 100%; } .giftlinks--home .giftlinks__label { text-align: center; } }
+
+/* site search */
+.searchbox { display: inline-flex; align-items: center; border-bottom: 1px solid var(--line); }
+.searchbox input { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; color: var(--navy); background: transparent; border: 0; outline: 0; width: 120px; padding: 4px 0; text-transform: uppercase; transition: width .25s var(--ease); }
+.searchbox input::placeholder { color: var(--muted); }
+.searchbox input:focus { width: 180px; }
+.searchbox:focus-within { border-bottom-color: var(--ink); }
+.searchbox button { font-family: var(--mono); color: var(--navy); background: none; border: 0; cursor: pointer; padding: 4px 0 4px 8px; }
+.searchbox--large { display: flex; max-width: 560px; border-bottom: 1px solid var(--ink); }
+.searchbox--large input { width: 100%; font-size: 16px; padding: 12px 0; }
+.searchbox--large input:focus { width: 100%; }
+.mobilemenu__links .searchbox { display: flex; margin-bottom: 18px; }
+.mobilemenu__links .searchbox input { width: 100%; font-size: 14px; padding: 10px 0; }
+.nav__mobsearch { display: none; }
+.hero__search { margin: clamp(20px, 3vw, 32px) 0 0; max-width: 520px; }
+.hero__quick { font-family: var(--mono); font-size: 12px; letter-spacing: .08em; color: var(--muted); margin: 12px 0 0; }
+.hero__quick a { color: var(--navy); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 820px) {
+  .nav__mobsearch { display: block; padding-bottom: 10px; }
+  .nav__mobsearch .searchbox { display: flex; }
+  .nav__mobsearch .searchbox input, .nav__mobsearch .searchbox input:focus { width: 100%; }
+  .hero__search .searchbox { display: none; } /* the header strip is already showing */
+}

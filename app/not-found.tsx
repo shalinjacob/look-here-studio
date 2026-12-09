@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import CTA from "@/components/CTA";
+import SearchBox from "@/components/SearchBox";
 
 export const metadata: Metadata = { title: "Page not found" };
 
@@ -12,6 +13,7 @@ export default function NotFound() {
         <p className="notfound__sub">
           Either we haven&apos;t made it yet, or the link took a wrong turn.
         </p>
+        <div style={{ margin: "24px auto", maxWidth: 420 }}><SearchBox large /></div>
         <CTA href="/" variant="stamp">BACK TO THE STUDIO</CTA>
       </div>
     </section>

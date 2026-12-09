@@ -1,0 +1,24 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { products } from "../data/products";
+import { searchProducts } from "../lib/search";
+
+test("plural and singular find the same pieces", () => {
+  const a = searchProducts(products, "magnets").map((p) => p.slug);
+  assert.ok(a.length > 3);
+  assert.deepEqual(a, searchProducts(products, "magnet").map((p) => p.slug));
+});
+
+test("a product name finds that product first", () => {
+  assert.equal(searchProducts(products, "layer clock")[0]?.slug, "layer-clock");
+});
+
+test("every word must match, and nonsense finds nothing", () => {
+  assert.equal(searchProducts(products, "zzzqqq").length, 0);
+  assert.equal(searchProducts(products, "").length, 0);
+  assert.equal(searchProducts(products, "magnet zzzqqq").length, 0);
+});
+
+test("tshirt finds the tees", () => {
+  assert.ok(searchProducts(products, "tshirt").some((p) => p.slug.startsWith("tee-")));
+});

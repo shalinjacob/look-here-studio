@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useCart } from "./cart/CartContext";
 import AnimatedLogo from "./AnimatedLogo";
+import SearchBox from "./SearchBox";
 
 // SHOP menu (desktop dropdown + mobile menu). Rows with `sub` open a dropdown of their own.
 const SHOP: { href: string; label: string; sub?: { href: string; label: string }[] }[] = [
@@ -126,6 +127,8 @@ export default function Nav() {
             </span>
           </div>
 
+          <div className="nav__mobsearch"><SearchBox /></div>
+
           <div className="nav__links">
             {link({ href: "/", label: "HOME" })}
             <div
@@ -172,6 +175,7 @@ export default function Nav() {
               </div>
             </div>
             {AFTER_SHOP.map(link)}
+            <SearchBox />
           </div>
         </div>
       </nav>
@@ -187,6 +191,7 @@ export default function Nav() {
           </button>
         </div>
         <div className="mobilemenu__links">
+          <SearchBox onDone={() => setMenuOpen(false)} />
           <Link href="/" className="mobilemenu__link">HOME</Link>
           <span className="mobilemenu__group">SHOP</span>
           {SHOP.map((l) => (
