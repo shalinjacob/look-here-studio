@@ -1,4 +1,5 @@
 import type { JournalPost } from "@/lib/types";
+import { giftPosts } from "@/data/giftPosts";
 
 // The "Journal" / Notes. Editorial entries. Add one and it gets a route at
 // /journal/<slug> automatically.
@@ -924,6 +925,7 @@ export const journal: JournalPost[] = [
     outline: ["Rental-friendly decor (lean-it panels, single-screw clocks, frames)", "Gifts by budget (₹3,200 to ₹9,500)", "Picking colours for someone else's home", "Link to the gift guide"],
     body: [],
   },
+  ...giftPosts,
 ];
 
 /** live posts only: drafts are never routed, listed or put in the sitemap */

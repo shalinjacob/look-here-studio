@@ -32,7 +32,15 @@ const SHOP: { href: string; label: string; sub?: { href: string; label: string }
     ],
   },
   { href: "/custom", label: "CUSTOM" },
-  { href: "/gift-guide", label: "GIFTS" },
+  {
+    href: "/gift-guide",
+    label: "GIFTS",
+    sub: [
+      { href: "/secret-santa-gifts", label: "SECRET SANTA" },
+      { href: "/christmas-gifts", label: "CHRISTMAS" },
+      { href: "/gift-guide", label: "GIFT GUIDE" },
+    ],
+  },
 ];
 
 const AFTER_SHOP = [

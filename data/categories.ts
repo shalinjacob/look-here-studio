@@ -18,6 +18,8 @@ export interface Category {
   faq: QA[];
   products: string[];
   posts: string[]; // journal slugs
+  /** a gifting page, not a product type: not listed as a category on product pages */
+  occasion?: boolean;
 }
 
 export const categories: Category[] = [
@@ -326,9 +328,101 @@ export const categories: Category[] = [
     products: ["tee-chic-sheeps", "tee-uninstall-astrology", "tee-only-fans", "tee-achaari-gend", "tee-custom-pet-parent"],
     posts: ["why-we-make-things-in-small-runs", "custom-tshirts-small-quantities-india"],
   },
+  {
+    slug: "secret-santa-gifts",
+    occasion: true,
+    name: "Secret Santa gifts",
+    metaTitle: "Unique Secret Santa Gifts Under ₹500 & ₹1,000, India",
+    metaDescription:
+      "Fridge magnets from ₹449, art prints from ₹699 and coasters from ₹549. Secret Santa gifts with no sizes to guess, made to order in Bengaluru.",
+    answer:
+      "For a Secret Santa under ₹500, get a [fridge magnet](/small-runs/fridge-magnets) ({price:cherry-bomb-magnet}) or a small set of wall stickers. Under ₹1,000, you can get an [art print](/art-prints) (from {price:fierce-fish}) or a pair of [Patterned Coasters](/objects/patterned-coasters) ({price:patterned-coasters}). None of them needs a clothing size. Everything is made to order in Bengaluru and dispatched within 10 working days, so order early.",
+    sections: [
+      {
+        heading: "What are some unique Secret Santa gifts under ₹500 in India?",
+        paras: [
+          "Fridge magnets, mostly. The [Photo Strip Frame Magnet](/objects/photo-frame-magnet) ({price:photo-frame-magnet}) has a printed Indian-textile border and a pocket for a photo strip. [Cherry Bomb](/objects/cherry-bomb-magnet) ({price:cherry-bomb-magnet}) looks like a vintage fruit-crate label, and [Starry Road to Manichithrathazhu](/objects/starry-road-trip-magnet) ({price:starry-road-trip-magnet}) is for the colleague who quotes Malayalam films. [Carnation](/objects/carnation-wall-stickers) ({price:carnation-wall-stickers}) and [Apricot Daisy](/objects/apricot-daisy-wall-stickers) ({price:apricot-daisy-wall-stickers}) wall stickers also fit the budget.",
+        ],
+      },
+      {
+        heading: "What are good Secret Santa gifts under ₹1,000 for colleagues?",
+        paras: [
+          "Things that work on a desk, a fridge or any wall. [Art prints](/art-prints) start at {price:fierce-fish}, a set of two [Patterned Coasters](/objects/patterned-coasters) is {price:patterned-coasters} and a set of four is ₹899, and [Gold Elephant Wall Decals](/objects/gold-elephant-decals) are {price:gold-elephant-decals}. The A4 quote and spice prints can come in a thin frame for ₹999, so there's nothing left for your colleague to sort out.",
+        ],
+      },
+      {
+        heading: "What do I get a colleague I barely know?",
+        paras: [
+          "Coasters or a calm print. Everyone puts a cup down somewhere, and the [Cat Nap](/objects/cat-nap-print) ({price:cat-nap-print}) or [Chilli Jar](/objects/chilli-jar-print) ({price:chilli-jar-print}) print won't start a conversation with HR. Save the ruder jokes for people who've already heard you make them.",
+        ],
+      },
+      {
+        heading: "When should I order for a Secret Santa?",
+        paras: [
+          "About three weeks before the exchange. We make each piece after you order and dispatch within 10 working days, then the courier takes a few more. Enter your pincode on a product page to see the estimated arrival date before you pay.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Can you add a gift note?", a: "Yes. Tick the gift option in your cart and add a short note; we handwrite it on a card." },
+      { q: "Can I order the same gift for a whole team?", a: "Yes. For larger or custom quantities, see [custom orders](/custom): from 5 pieces there's a quantity discount on custom work." },
+      { q: "Is delivery extra?", a: "No. Shipping is free across India." },
+    ],
+    products: ["cherry-bomb-magnet", "photo-frame-magnet", "starry-road-trip-magnet", "oval-photo-frame-magnet", "swan-revolt-magnet", "no-insurance-magnet", "carnation-wall-stickers", "apricot-daisy-wall-stickers", "rainbow-wall-stickers", "patterned-coasters", "gold-elephant-decals", "chilli-jar-print", "cat-nap-print", "outrageous-quote-poster", "fierce-fish", "tongue-out-tiger"],
+    posts: ["secret-santa-gifts-under-1000", "secret-santa-gifts-under-500", "gift-for-a-colleague-you-dont-know"],
+  },
+  {
+    slug: "christmas-gifts",
+    occasion: true,
+    name: "Christmas gifts",
+    metaTitle: "Unique Christmas Gifts in India, Made in Bengaluru",
+    metaDescription:
+      "Quirky, design-led Christmas gifts from a small Bengaluru studio: magnets, art prints, coasters, clocks and mirrors. No candles, no hampers.",
+    answer:
+      "Look Here Studio is a small design studio in Bengaluru making gifts that aren't candles, mugs or hampers: fridge magnets from {price:cherry-bomb-magnet}, art prints from {price:fierce-fish}, coasters from {price:patterned-coasters}, tees at {price:tee-only-fans}, and clocks and mirrors for bigger budgets. Everything is made to order, so for Christmas, order early and check your delivery date.",
+    sections: [
+      {
+        heading: "Where can I find quirky Christmas gifts from an Indian small business?",
+        paras: [
+          "Here. We design and make everything in our own studio in Bengaluru, mostly in small runs: a [banana in sunglasses](/objects/chilling-banana), [Mona Lisa eating porotta and beef](/objects/mona-porotta), [wavy coasters](/objects/patterned-coasters) in seven patterns. We ship free across India.",
+        ],
+      },
+      {
+        heading: "What can I gift a design-conscious person for under ₹2,000?",
+        paras: [
+          "A framed A4 print (₹999), [Patterned Coasters](/objects/patterned-coasters) in patterns you pick, the [Clear Ledge](/objects/clear-ledge) ({price:clear-ledge}), which is a shelf you can barely see, or [Trying To Get My Shit Together](/objects/trying-to-get-my-shit-together) ({price:trying-to-get-my-shit-together}), framed vinyl on block-printed fabric, if they'll enjoy the language.",
+        ],
+      },
+      {
+        heading: "I want a thoughtful gift that doesn't look like it came from Amazon. What should I get?",
+        paras: [
+          "Something with a bit of them in it. A [photo strip magnet](/objects/photo-frame-magnet) holding a strip of the two of you, a [tee with their pet's name and face](/objects/tee-custom-pet-parent) ({price:tee-custom-pet-parent}), or a [lightbox with a line only they would get](/objects/custom-lightbox) ({price:custom-lightbox}). For personalised pieces we send a proof first, so allow extra days.",
+        ],
+      },
+      {
+        heading: "What do you give someone with expensive taste?",
+        paras: [
+          "One large thing, not five small ones. [Well, Look At You](/objects/well-look-at-you) ({price:well-look-at-you}) is a glossy oxblood mirror, [Love More](/objects/love-more) ({price:love-more}) is mirror-gold lettering for a wall, and the [Layer Clock](/objects/layer-clock) ({price:layer-clock}) is the quieter choice.",
+        ],
+      },
+      {
+        heading: "Will it arrive before Christmas?",
+        paras: [
+          "Only if there's time to make it. We dispatch within 10 working days of your order, and delivery takes longer outside Bengaluru. Enter your pincode on the product page for the estimated date, and if it lands after the 25th, message us on WhatsApp before you order.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "Are you a Bengaluru business?", a: "Yes. The studio is in Horamavu, Bengaluru, and everything is made there to order." },
+      { q: "Can you add a gift note?", a: "Yes. Tick the gift option in your cart and add a short note; we handwrite it on a card." },
+      { q: "Is delivery extra?", a: "No. Shipping is free across India." },
+    ],
+    products: ["cherry-bomb-magnet", "photo-frame-magnet", "patterned-coasters", "chilling-banana", "mona-porotta", "meen-girls", "nonchalant", "outrageous-quote-poster", "gold-elephant-decals", "clear-ledge", "trying-to-get-my-shit-together", "tee-only-fans", "tee-custom-pet-parent", "layer-clock", "well-look-at-you", "love-more"],
+    posts: ["christmas-gifts-not-candles-mugs-hampers", "christmas-gifts-for-specific-taste", "christmas-gifts-for-home-lovers"],
+  },
 ];
 
 export const categoryPath = (c: Category) => (c.parent ? `/${c.parent}/${c.slug}` : `/${c.slug}`);
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug && !c.parent);
 export const getSubCategory = (parent: string, slug: string) => categories.find((c) => c.parent === parent && c.slug === slug);
-export const categoriesFor = (productSlug: string) => categories.filter((c) => !c.parent && c.products.includes(productSlug));
+export const categoriesFor = (productSlug: string) => categories.filter((c) => !c.parent && !c.occasion && c.products.includes(productSlug));
