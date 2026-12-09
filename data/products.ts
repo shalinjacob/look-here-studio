@@ -579,7 +579,7 @@ const objectsRaw: Product[] = [
     finish: "Edge-lit acrylic face",
     colour: "Oil-dark / red",
     dimensions: "A2 · 420 × 594 × 40 mm",
-    price: 9500,
+    price: 5500, // shown as ₹5,750 once delivery is built in
     currency: "INR",
     status: "available",
     images: ["/objects/old-habits.webp", "/objects/old-habits-lit.webp"],
@@ -610,7 +610,7 @@ const objectsRaw: Product[] = [
     finish: "Edge-lit acrylic face",
     colour: "Botanical / scarlet",
     dimensions: "A2 · 420 × 594 × 40 mm",
-    price: 9500,
+    price: 5500, // shown as ₹5,750 once delivery is built in
     currency: "INR",
     status: "available",
     images: ["/objects/smoke-and-feathers.webp", "/objects/smoke-and-feathers-lit.webp"],
@@ -641,7 +641,7 @@ const objectsRaw: Product[] = [
     finish: "Edge-lit acrylic face",
     colour: "Aged paper / red",
     dimensions: "A2 · 420 × 594 × 40 mm",
-    price: 9500,
+    price: 5500, // shown as ₹5,750 once delivery is built in
     currency: "INR",
     status: "available",
     images: ["/objects/pomegranate-study.webp", "/objects/pomegranate-study-lit.webp"],
@@ -672,7 +672,7 @@ const objectsRaw: Product[] = [
     finish: "Edge-lit acrylic face",
     colour: "Oxblood / green",
     dimensions: "A2 · 420 × 594 × 40 mm",
-    price: 9500,
+    price: 5500, // shown as ₹5,750 once delivery is built in
     currency: "INR",
     status: "available",
     images: ["/objects/blood-moon.webp", "/objects/blood-moon-lit.webp"],
@@ -702,7 +702,7 @@ const objectsRaw: Product[] = [
     finish: "Edge-lit acrylic face",
     colour: "Gold / tabby",
     dimensions: "A2 · 420 × 594 × 40 mm",
-    price: 9500,
+    price: 5500, // shown as ₹5,750 once delivery is built in
     currency: "INR",
     status: "available",
     images: ["/objects/sunglasses-at-court.webp", "/objects/sunglasses-at-court-lit.webp"],
@@ -733,7 +733,7 @@ const objectsRaw: Product[] = [
     finish: "Edge-lit acrylic face",
     colour: "Teal / white",
     dimensions: "A2 · 420 × 594 × 40 mm",
-    price: 9500,
+    price: 5500, // shown as ₹5,750 once delivery is built in
     currency: "INR",
     status: "available",
     images: ["/objects/still-water.webp", "/objects/still-water-lit.webp"],
@@ -764,7 +764,7 @@ const objectsRaw: Product[] = [
     finish: "Edge-lit acrylic face",
     colour: "Sky blue / wildflower",
     dimensions: "A2 · 420 × 594 × 40 mm",
-    price: 9500,
+    price: 5500, // shown as ₹5,750 once delivery is built in
     currency: "INR",
     status: "available",
     images: ["/objects/road-trip-in-bloom.webp", "/objects/road-trip-in-bloom-lit.webp"],
