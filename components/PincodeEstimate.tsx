@@ -9,10 +9,10 @@ import { freeShippingMin } from "@/config/shipping";
 import { track } from "@/lib/analytics";
 
 /** "Delivers to ___ by ___" on a product page. Shares the pincode with the cart and checkout. */
-export default function PincodeEstimate({ slug, price, localOnly }: { slug: string; price: number; localOnly?: boolean }) {
+export default function PincodeEstimate({ slug, price, localOnly, dispatchDays }: { slug: string; price: number; localOnly?: boolean; dispatchDays?: number }) {
   const { pincode } = useDelivery();
   const [now] = useState(() => Date.now());
-  const est = estimateDelivery(pincode, { slug, price, localOnly }, now);
+  const est = estimateDelivery(pincode, { slug, price, localOnly, dispatchDays }, now);
   const min = freeShippingMin(pincode);
 
   // one event per valid pincode entered, so we can see how many shoppers check delivery

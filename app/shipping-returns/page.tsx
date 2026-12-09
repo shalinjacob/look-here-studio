@@ -31,8 +31,8 @@ export default function ShippingReturnsPage() {
         <div className="pagehead__row"><span>SHIPPING &amp; RETURNS</span><span>INDIA-WIDE</span></div>
         <h1 className="pagehead__title">Getting it to you. And back, if it has to.</h1>
         <p className="pagehead__sub">
-          The short version: shipping is free across India, and delivery is already built into the price you see. Everything is
-          dispatched within 10 working days, unused standard objects can come back within 7 days, and anything that
+          The short version: shipping is free across India, and delivery is already built into the price you see. Magnets, art
+          prints and coasters are dispatched within 3 to 4 working days and everything else within 10, unused standard objects can come back within 7 days, and anything that
           arrives damaged gets replaced or refunded.
         </p>
       </div>
@@ -49,7 +49,7 @@ export default function ShippingReturnsPage() {
             {!SHIPPING_IN_PRICE && (
               <li>Large or heavy pieces (mirrors, larger frames and wall art) carry an additional handling fee per piece, added automatically in your cart. This applies even when the order qualifies for free shipping.</li>
             )}
-            <li>Every object is <strong>made to order, and dispatched within 10 working days</strong> of your order being confirmed.</li>
+            <li>Every object is <strong>made to order</strong>. Magnets, art prints and coasters are dispatched within <strong>3 to 4 working days</strong> of your order being confirmed; everything else within <strong>10 working days</strong>.</li>
             <li>Once your order ships, we send you the courier and tracking details on WhatsApp or email.</li>
             <li>Everything is packed corners-first, with acrylic and mirrors in protective film. Peel it off when it reaches you.</li>
             <li>We currently ship within India only. If you&apos;re outside India, <Link href="/contact">write to us</Link> and we&apos;ll see what we can do.</li>

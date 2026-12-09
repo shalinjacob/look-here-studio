@@ -1,4 +1,4 @@
-import { DISPATCH_WORKING_DAYS } from "@/lib/workdays";
+import { DISPATCH_WORKING_DAYS, dispatchWindow } from "@/lib/workdays";
 import type { Product } from "@/lib/types";
 
 /** what happens to an order, from payment to the door. The making steps themselves are in HOW IT'S MADE. */
@@ -13,7 +13,7 @@ export default function ProductionJourney({ product }: { product: Product }) {
         ]
       : [{ label: "YOU ORDER", note: `Nothing is made yet. Your piece starts with your order.${ownWords ? " Your own words get a proof before you pay." : ""}` }]),
     { label: "WE MAKE IT", note: "Made in our Bengaluru studio." },
-    { label: "WE DISPATCH", note: `Within ${DISPATCH_WORKING_DAYS} working days. Courier and tracking details come on WhatsApp or email.` },
+    { label: "WE DISPATCH", note: `Within ${dispatchWindow(product.dispatchDays ?? DISPATCH_WORKING_DAYS)} working days. Courier and tracking details come on WhatsApp or email.` },
     { label: "IT ARRIVES", note: "Courier time depends on your pincode." },
   ];
   return (

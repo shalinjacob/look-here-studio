@@ -23,8 +23,8 @@ export default function FaqPage() {
         <div className="pagehead__row"><span>FAQ</span><span>STRAIGHT ANSWERS</span></div>
         <h1 className="pagehead__title">Questions, answered.</h1>
         <p className="pagehead__sub">
-          Everything is made to order in Bengaluru, dispatched within 10 working days and shipped
-          across India. You can pay online or order on WhatsApp. The details are below.
+          Everything is made to order in Bengaluru and shipped
+          across India: magnets, art prints and coasters are dispatched within 3 to 4 working days, everything else within 10. You can pay online or order on WhatsApp. The details are below.
         </p>
       </div>
 

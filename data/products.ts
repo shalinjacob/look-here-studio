@@ -1,3 +1,4 @@
+import { DISPATCH_WORKING_DAYS, FAST_DISPATCH_WORKING_DAYS, dispatchWindow } from "@/lib/workdays";
 import { WISHLIST_MODE } from "@/lib/site";
 import type { Product, ProductStatus, FilterTag, Occasion } from "@/lib/types";
 import { smallRuns as smallRunsRaw } from "./smallRuns";
@@ -991,8 +992,16 @@ const bake = (p: Product): Product => {
 
 /** not ready to sell: kept here, but off every page, list and feed. Remove the slug to bring it back. */
 const NOT_READY = ["acrylic-lamp"];
-const objects: Product[] = objectsRaw.filter((p) => !NOT_READY.includes(p.slug)).map(bake);
-export const smallRuns: Product[] = smallRunsRaw.map(bake);
+/** magnets, art prints, the LED-framed Editions and coasters dispatch in 3 to 4 working days (owner, Dec 2026); everything else in 10 */
+export const isFastDispatch = (p: Pick<Product, "slug" | "category" | "subcategory" | "collection">): boolean =>
+  p.slug === "patterned-coasters" || p.collection === "editions" || (p.category === "Small Run" && ["Magnet", "Art print", "Quote print"].includes(p.subcategory));
+const withDispatch = (p: Product): Product =>
+  isFastDispatch(p)
+    ? { ...p, dispatchDays: FAST_DISPATCH_WORKING_DAYS, leadTime: `Made to order · dispatched within ${dispatchWindow(FAST_DISPATCH_WORKING_DAYS)} working days` }
+    : p;
+export const dispatchDaysFor = (p?: Pick<Product, "dispatchDays">): number => p?.dispatchDays ?? DISPATCH_WORKING_DAYS;
+const objects: Product[] = objectsRaw.filter((p) => !NOT_READY.includes(p.slug)).map(bake).map(withDispatch);
+export const smallRuns: Product[] = smallRunsRaw.map(bake).map(withDispatch);
 
 /** everything we sell: home objects + small runs */
 export const products: Product[] = [...objects, ...smallRuns];

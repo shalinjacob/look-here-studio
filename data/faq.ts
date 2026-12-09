@@ -1,3 +1,4 @@
+import { dispatchWindow } from "@/lib/workdays";
 import type { Product, QA } from "@/lib/types";
 import { formatPrice, isFinalSale, isComingSoon, needsProof } from "./products";
 import { plain } from "@/lib/richText";
@@ -76,7 +77,7 @@ export function productFaq(p: Product): QA[] {
   const faq: QA[] = [
     {
       q: `How much ${is(p)} ${nm(p)}, and how long ${PLURAL.test(p.name) ? "do" : "does"} ${it(p)} take?`,
-      a: `${formatPrice(p.price, p.currency)}${sharedNote(p) ? " (" + sharedNote(p) + ")" : ""}. ${PLURAL.test(p.name) ? "They're" : "It's"} made to order in our Bengaluru studio and dispatched within 10 working days of your order being confirmed, with free shipping across India.`,
+      a: `${formatPrice(p.price, p.currency)}${sharedNote(p) ? " (" + sharedNote(p) + ")" : ""}. ${PLURAL.test(p.name) ? "They're" : "It's"} made to order in our Bengaluru studio and dispatched within ${dispatchWindow(p.dispatchDays ?? 10)} working days of your order being confirmed, with free shipping across India.`,
     },
     {
       q: `What ${is(p)} ${nm(p)} made of, and how big ${is(p)} ${it(p)}?`,

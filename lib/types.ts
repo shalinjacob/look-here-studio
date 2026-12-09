@@ -154,6 +154,8 @@ export interface Product {
   model3dSrgb?: boolean;
   collection?: string; // collection slug
   leadTime: string;
+  /** working days until dispatch; absent means the standard 10 */
+  dispatchDays?: number;
   care: string;
   installation: string;
   featured: boolean; // show in homepage objects preview

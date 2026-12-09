@@ -24,6 +24,7 @@ export interface FeedItem {
   googleCategory: string;
   material: string;
   colour: string;
+  dispatchDays: number;
   apparel: boolean;
 }
 
@@ -54,6 +55,7 @@ export function feedItems(): FeedItem[] {
       googleCategory: googleCategory(p),
       material: p.material,
       colour: p.colour,
+      dispatchDays: p.dispatchDays ?? 10,
       apparel: p.sizeChart === "tee",
     };
     const text = `${plainSummary(p)} ${p.description} Material: ${p.material}. Finish: ${p.finish}. Size: ${p.dimensions}.`;
@@ -135,7 +137,7 @@ export function feedXml(opts: FeedOptions): string {
       ["g:product_type", it.productType],
       ["g:material", it.material],
       ...(it.colour ? ([["g:color", it.colour]] as [string, string][]) : []),
-      ["g:max_handling_time", "10"],
+      ["g:max_handling_time", String(it.dispatchDays)],
       ...(it.apparel
         ? ([["g:gender", "unisex"], ["g:age_group", "adult"]] as [string, string][])
         : []),

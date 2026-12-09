@@ -33,7 +33,7 @@ export function GET() {
 
 ## Key facts
 
-- Made to order in Bengaluru; dispatched within 10 working days of the order being confirmed.
+- Made to order in Bengaluru. Magnets, art prints and coasters are dispatched within 3 to 4 working days of the order being confirmed; everything else within 10 working days.
 - Shipping anywhere in India. ${SHIPPING_IN_PRICE ? "Free: delivery is built into every price." : `Free on orders of ₹${FREE_SHIPPING_MIN} and over; below that a flat ₹${FLAT_SHIPPING_FEE} per-order fee is included in the cart total.`} ${SHIPPING_IN_PRICE ? "" : "Large pieces carry an extra handling fee. "}India only.
 - Ordering: add objects to the cart on ${SITE_URL}, then pay online (Razorpay: UPI, cards, netbanking); the studio confirms delivery details after payment. Personalised and custom orders are proof first on WhatsApp: the buyer pays after approving the proof.
 - No cash on delivery. Orders can be cancelled within 12 hours of ordering, not after.

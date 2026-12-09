@@ -71,11 +71,11 @@ export const finalSaleReturnPolicyLd = (p: Product) =>
  * Shipping for every Offer: free over the minimum, otherwise the standard per-order fee.
  * Handling time mirrors "dispatched within 10 working days".
  */
-export const shippingDetailsLd = () => {
+export const shippingDetailsLd = (maxDays = 10) => {
   const destination = { "@type": "DefinedRegion", addressCountry: "IN" };
   const deliveryTime = {
     "@type": "ShippingDeliveryTime",
-    handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: 10, unitCode: "DAY" },
+    handlingTime: { "@type": "QuantitativeValue", minValue: 0, maxValue: maxDays, unitCode: "DAY" },
   };
   // delivery is built into the price: one free-shipping offer, no order-value condition
   if (SHIPPING_IN_PRICE) {

@@ -20,6 +20,8 @@ export interface Category {
   posts: string[]; // journal slugs
   /** a gifting page, not a product type: not listed as a category on product pages */
   occasion?: boolean;
+  /** a curated list (e.g. fast dispatch), not a product type: not listed as a category on product pages */
+  curated?: boolean;
 }
 
 export const categories: Category[] = [
@@ -329,6 +331,37 @@ export const categories: Category[] = [
     posts: ["why-we-make-things-in-small-runs", "custom-tshirts-small-quantities-india"],
   },
   {
+    slug: "ships-fast",
+    curated: true,
+    name: "Ships fast",
+    metaTitle: "Magnets, Art Prints & Coasters Dispatched in 3 to 4 Days, India",
+    metaDescription:
+      "Fridge magnets from {price:cherry-bomb-magnet}, art prints from {price:chilli-jar-print} and Patterned Coasters from {price:patterned-coasters}, dispatched within 3 to 4 working days from Bengaluru.",
+    answer:
+      "Fridge magnets, art prints (including the LED-framed [Editions](/collections/editions)) and the [Patterned Coasters](/objects/patterned-coasters) are dispatched within 3 to 4 working days of your order being confirmed, free shipping across India. Magnets start at {price:cherry-bomb-magnet}, small-run art prints at {price:chilli-jar-print}, Editions at {price:old-habits} and a pair of coasters at {price:patterned-coasters}. Everything else we make is dispatched within 10 working days.",
+    sections: [
+      {
+        heading: "What ships in 3 to 4 working days?",
+        paras: [
+          "Four kinds of piece: [fridge magnets](/small-runs/fridge-magnets), the small-run [art prints](/art-prints), the seven LED-framed [Editions](/collections/editions) and the [Patterned Coasters](/objects/patterned-coasters). Each one is still made to order in Bengaluru, just on a shorter lead time than the rest of the studio.",
+        ],
+      },
+      {
+        heading: "What takes longer?",
+        paras: [
+          "Clocks, mirrors, lights, frames, wall decals and tees are dispatched within 10 working days. Working days exclude weekends and studio holidays, and the courier takes a few more days after dispatch. Enter your pincode on any product page to see the estimated arrival date before you pay.",
+        ],
+      },
+    ],
+    faq: [
+      { q: "How fast do magnets, art prints and coasters ship?", a: "They are dispatched within 3 to 4 working days of your order being confirmed. Delivery takes a few more days depending on where you live; the product page shows an estimated arrival date for your pincode." },
+      { q: "Is shipping free?", a: "Yes. Delivery is built into every price, anywhere in India." },
+      { q: "What about everything else?", a: "Everything else is made to order and dispatched within 10 working days. See [shipping and returns](/shipping-returns)." },
+    ],
+    products: ["patterned-coasters", "outrageous-quote-poster", "chilli-jar-print", "cat-nap-print", "two-chillies-print", "spilled-peppercorns-print", "elephant-in-the-room", "mermaid-coconut", "fierce-fish", "tongue-out-tiger", "chilling-banana", "bitchaari", "meen-girls", "mona-porotta", "nice-kundi", "nonchalant", "not-taking-questions", "photo-frame-magnet", "swan-revolt-magnet", "no-insurance-magnet", "starry-road-trip-magnet", "cherry-bomb-magnet", "oval-photo-frame-magnet", "old-habits", "smoke-and-feathers", "pomegranate-study", "blood-moon", "sunglasses-at-court", "still-water", "road-trip-in-bloom"],
+    posts: [],
+  },
+  {
     slug: "secret-santa-gifts",
     occasion: true,
     name: "Secret Santa gifts",
@@ -359,7 +392,7 @@ export const categories: Category[] = [
       {
         heading: "When should I order for a Secret Santa?",
         paras: [
-          "About three weeks before the exchange. We make each piece after you order and dispatch within 10 working days, then the courier takes a few more. Enter your pincode on a product page to see the estimated arrival date before you pay.",
+          "About three weeks before the exchange. We make each piece after you order. Magnets, art prints and coasters are dispatched within 3 to 4 working days and everything else within 10, then the courier takes a few more. Enter your pincode on a product page to see the estimated arrival date before you pay.",
         ],
       },
     ],
@@ -408,7 +441,7 @@ export const categories: Category[] = [
       {
         heading: "Will it arrive before Christmas?",
         paras: [
-          "Only if there's time to make it. We dispatch within 10 working days of your order, and delivery takes longer outside Bengaluru. Enter your pincode on the product page for the estimated date, and if it lands after the 25th, message us on WhatsApp before you order.",
+          "Only if there's time to make it. Magnets, art prints and coasters are dispatched within 3 to 4 working days of your order and everything else within 10, and delivery takes longer outside Bengaluru. Enter your pincode on the product page for the estimated date, and if it lands after the 25th, message us on WhatsApp before you order.",
         ],
       },
     ],
@@ -462,4 +495,4 @@ export const categories: Category[] = [
 export const categoryPath = (c: Category) => (c.parent ? `/${c.parent}/${c.slug}` : `/${c.slug}`);
 export const getCategory = (slug: string) => categories.find((c) => c.slug === slug && !c.parent);
 export const getSubCategory = (parent: string, slug: string) => categories.find((c) => c.parent === parent && c.slug === slug);
-export const categoriesFor = (productSlug: string) => categories.filter((c) => !c.parent && !c.occasion && c.products.includes(productSlug));
+export const categoriesFor = (productSlug: string) => categories.filter((c) => !c.parent && !c.occasion && !c.curated && c.products.includes(productSlug));

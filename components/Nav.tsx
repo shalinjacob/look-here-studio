@@ -31,6 +31,7 @@ const SHOP: { href: string; label: string; sub?: { href: string; label: string }
       { href: "/small-runs/tees", label: "TEES" },
     ],
   },
+  { href: "/ships-fast", label: "SHIPS FAST" },
   { href: "/custom", label: "CUSTOM" },
   {
     href: "/gift-guide",

@@ -14,6 +14,10 @@ export const STUDIO_HOLIDAYS = [
 ];
 
 export const DISPATCH_WORKING_DAYS = 10;
+/** magnets, art prints and coasters leave the studio sooner (owner, Dec 2026: "3-4 days") */
+export const FAST_DISPATCH_WORKING_DAYS = 4;
+/** "3 to 4" for the fast range, otherwise the number of days */
+export const dispatchWindow = (days: number): string => (days === FAST_DISPATCH_WORKING_DAYS ? "3 to 4" : String(days));
 
 const IST_OFFSET_MS = 330 * 60 * 1000;
 
@@ -45,8 +49,8 @@ export function addWorkingDays(fromYmd: string, n = DISPATCH_WORKING_DAYS, holid
 }
 
 /** dispatch date for an order confirmed at `at` */
-export function dispatchDate(at: Date | number = Date.now()): string {
-  return addWorkingDays(istDate(at));
+export function dispatchDate(at: Date | number = Date.now(), days = DISPATCH_WORKING_DAYS): string {
+  return addWorkingDays(istDate(at), days);
 }
 
 /** "Mon 2 Nov 2026" */

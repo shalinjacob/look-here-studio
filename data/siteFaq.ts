@@ -20,7 +20,7 @@ export const siteFaq: { group: string; items: QA[] }[] = [
   {
     group: "Delivery",
     items: [
-      { q: "How long does delivery take?", a: "Everything is made to order and dispatched within 10 working days of your order being confirmed. Weekends and studio holidays don't count as working days. We send you the courier tracking on WhatsApp or email once it ships." },
+      { q: "How long does delivery take?", a: "Everything is made to order. Magnets, art prints and coasters are dispatched within 3 to 4 working days of your order being confirmed, and everything else within 10 working days. Weekends and studio holidays don't count as working days. We send you the courier tracking on WhatsApp or email once it ships." },
       { q: "How much is shipping?", a: SHIPPING_IN_PRICE ? "Shipping is free across India: delivery is already built into the price you see, so your total never changes at checkout. We ship within India." : "Shipping is free on orders of ₹" + FREE_SHIPPING_MIN + " and over. Below that, one flat ₹" + FLAT_SHIPPING_FEE + " delivery charge is already included in the total you see in your cart. " + (SHIPPING_IN_PRICE ? "" : "Large pieces carry an extra handling fee. ") + "We ship within India." },
       { q: "Do you ship outside India?", a: "Not currently. If you're outside India, [write to us](/contact) and we'll see what we can do." },
       { q: "Can I get it in time for a birthday or a special date?", a: "Tell us your date when you order and we'll be straight with you about whether it'll make it." },

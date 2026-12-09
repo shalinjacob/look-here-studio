@@ -84,7 +84,7 @@ export default function GiftGuidePage() {
         <h1 className="pagehead__title">Gifts that get noticed.</h1>
         <p className="pagehead__sub">
           Good gifting is just paying attention. Everything here is made to order in
-          Bengaluru and dispatched within 10 working days.
+          Bengaluru. Magnets, prints and coasters are dispatched within 3 to 4 working days, everything else within 10.
         </p>
       </div>
       <GiftLinks />

@@ -63,7 +63,7 @@ export default function ContactPage() {
           <div>
             <dt style={{ color: "var(--ink)", fontWeight: 600 }}>Where is my order?</dt>
             <dd style={{ margin: 0 }}>
-              Every object is made to order and dispatched within 10 working days of your order being confirmed.
+              Every object is made to order. Magnets, art prints and coasters are dispatched within 3 to 4 working days of your order being confirmed, and everything else within 10 working days.
               Once it ships we send the courier and tracking details by WhatsApp or email. For anything urgent, WhatsApp
               us on +91 93806 70901.
             </dd>

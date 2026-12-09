@@ -118,7 +118,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               availability: schemaAvailability(p),
               itemCondition: "https://schema.org/NewCondition",
               seller: { "@id": `${SITE_URL}/#store` },
-              shippingDetails: shippingDetailsLd(),
+              shippingDetails: shippingDetailsLd(p.dispatchDays),
               ...finalSaleReturnPolicyLd(p),
             };
             return range && range.low !== range.high
@@ -231,6 +231,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
                 slug={p.slug}
                 price={Math.min(p.price, ...(p.variants ?? []).map((v) => v.price))}
                 localOnly={p.localOnly}
+                dispatchDays={p.dispatchDays}
               />
             )}
             {!soon && CUSTOM_SIZE_SLUGS.includes(p.slug) && (

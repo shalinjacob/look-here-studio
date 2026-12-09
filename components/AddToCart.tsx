@@ -1,5 +1,6 @@
 "use client";
 
+import { DISPATCH_WORKING_DAYS } from "@/lib/workdays";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useCart, makeLine, type CartLine, type ChosenVariant } from "./cart/CartContext";
 import CheckoutModal, { RAZORPAY_KEY_ID } from "./cart/CheckoutModal";
@@ -473,7 +474,7 @@ export default function AddToCart({ product }: { product: Product }) {
           )}
         </div>
       )}
-      <Promises />
+      <Promises days={product.dispatchDays ?? DISPATCH_WORKING_DAYS} />
       {buyLines && <CheckoutModal lines={buyLines} source="buy_now" onClose={closeBuy} />}
     </div>
   );

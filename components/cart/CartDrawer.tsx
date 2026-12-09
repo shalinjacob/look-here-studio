@@ -1,5 +1,7 @@
 "use client";
 
+import { getProduct, dispatchDaysFor } from "@/data/products";
+import { dispatchWindow } from "@/lib/workdays";
 import { useEffect } from "react";
 import Link from "next/link";
 import { useCart, lineId, GIFT_NOTE_MAX, type CartLine } from "./CartContext";
@@ -209,7 +211,7 @@ export default function CartDrawer() {
                 </WaLink>
               </p>
               <div className="drawer__fine">
-                <p>Made to order · dispatched within 10 working days · {SHIPPING_SHORT}</p>
+                <p>Made to order · dispatched within {dispatchWindow(Math.max(...lines.map((l) => dispatchDaysFor(getProduct(l.slug)))))} working days · {SHIPPING_SHORT}</p>
                 <p>
                   7-day returns on unused standard objects; personalised pieces are final sale.{" "}
                   <Link href="/shipping-returns" onClick={closeCart}>Shipping &amp; returns</Link>

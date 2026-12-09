@@ -23,14 +23,14 @@ export interface DeliveryEstimate {
  */
 export function estimateDelivery(
   pincode: string,
-  item: { slug: string; price: number; localOnly?: boolean },
+  item: { slug: string; price: number; localOnly?: boolean; dispatchDays?: number },
   at: Date | number = Date.now()
 ): DeliveryEstimate | null {
   const ship = orderShipping(pincode, [{ slug: item.slug, qty: 1 }], item.price);
   const zone = shippingFor(pincode);
   if (!ship || !zone) return null;
   const [fast, slow] = TRANSIT_WORKING_DAYS[zone.zoneId] ?? [4, 7];
-  const dispatchBy = dispatchDate(at);
+  const dispatchBy = dispatchDate(at, item.dispatchDays);
   return {
     zone: ship.zone,
     fee: ship.fee,
