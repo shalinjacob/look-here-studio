@@ -2,6 +2,7 @@ import { DISPATCH_WORKING_DAYS, FAST_DISPATCH_WORKING_DAYS, dispatchWindow } fro
 import { WISHLIST_MODE } from "@/lib/site";
 import type { Product, ProductStatus, FilterTag, Occasion } from "@/lib/types";
 import { smallRuns as smallRunsRaw } from "./smallRuns";
+import { allOptionPrices } from "@/lib/pricing";
 import { SHIPPING_IN_PRICE, BULKY_EXTRA, deliveryAllowance } from "@/config/deliveryFee";
 
 // ---------------------------------------------------------------------------
@@ -1214,20 +1215,23 @@ export function plainSummary(p: Product): string {
 }
 
 /** lowest and highest price across variants and option upcharges */
-export function priceRange(p: Product): { low: number; high: number } | null {
+export function priceRange(p: Product): { low: number; high: number; count: number } | null {
   if (p.price == null) return null;
   let low = p.price;
   let high = p.price;
+  let count = 1;
   if (p.variants?.length) {
     const vs = p.variants.map((v) => v.price);
     low = Math.min(low, ...vs);
     high = Math.max(high, ...vs);
+    count = p.variants.length;
   }
   if (p.options?.length) {
-    const lowD = p.options.reduce((n, o) => n + Math.min(...o.choices.map((c) => c.priceDelta ?? 0)), 0);
-    const highD = p.options.reduce((n, o) => n + Math.max(...o.choices.map((c) => c.priceDelta ?? 0)), 0);
-    low += lowD;
-    high += highD;
+    // every size/finish combination, priced exactly as the cart prices it
+    const all = [...allOptionPrices(p)];
+    low = Math.min(...all);
+    high = Math.max(...all);
+    count = p.options.reduce((n, o) => n * o.choices.length, 1);
   }
-  return { low, high };
+  return { low, high, count };
 }

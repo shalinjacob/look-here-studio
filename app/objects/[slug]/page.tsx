@@ -122,7 +122,7 @@ export default function ProductPage({ params }: { params: { slug: string } }) {
               ...finalSaleReturnPolicyLd(p),
             };
             return range && range.low !== range.high
-              ? { "@type": "AggregateOffer", lowPrice: range.low, highPrice: range.high, ...common }
+              ? { "@type": "AggregateOffer", lowPrice: range.low, highPrice: range.high, offerCount: range.count, ...common }
               : { "@type": "Offer", price: p.price, ...common };
           })(),
         }
