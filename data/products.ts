@@ -276,8 +276,8 @@ const objectsRaw: Product[] = [
     material: "Lacquered frame, mirror glass",
     finish: "High gloss",
     colour: "", // not stated for this mirror (owner)
-    dimensions: "500 × 600 × 25 mm",
-    price: 12500,
+    dimensions: "350 × 600 × 25 mm",
+    price: 7500, // shown as ₹7,950 once delivery is built in
     currency: "INR",
     status: "available",
     images: [
@@ -294,7 +294,7 @@ const objectsRaw: Product[] = [
     featured: false,
     process: STD_PROCESS,
     seoTitle: "Wavy Mirror: Organic Wall Mirror",
-    seoDescription: "An organic wavy-edged mirror in a lacquered frame, 50 × 60 cm. A mirror shaped like a good mood. Made to order, {price}.",
+    seoDescription: "An organic wavy-edged mirror in a lacquered frame, 35 × 60 cm. A mirror shaped like a good mood. Made to order, {price}.",
   },
   {
     id: "p012",

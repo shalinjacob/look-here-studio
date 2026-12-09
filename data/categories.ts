@@ -114,7 +114,7 @@ export const categories: Category[] = [
     metaDescription:
       "Wavy, full-length and lettered statement mirrors in pink, butter yellow and oxblood, made to order in Bengaluru. Free shipping across India.",
     answer:
-      "Look Here Studio makes three statement mirrors in Bengaluru: the [Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}, 50 × 60 cm), the full-length [Ripple Mirror](/objects/ripple-mirror) in butter yellow ({price:ripple-mirror}, 80 × 160 cm) and [Well, Look At You](/objects/well-look-at-you), an oxblood wavy mirror with lettering around the rim ({price:well-look-at-you}, 60 × 60 cm). All are made to order and ship free across India.",
+      "Look Here Studio makes three statement mirrors in Bengaluru: the [Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}, 35 × 60 cm), the full-length [Ripple Mirror](/objects/ripple-mirror) in butter yellow ({price:ripple-mirror}, 80 × 160 cm) and [Well, Look At You](/objects/well-look-at-you), an oxblood wavy mirror with lettering around the rim ({price:well-look-at-you}, 60 × 60 cm). All are made to order and ship free across India.",
     sections: [
       {
         heading: "Which mirror goes where?",
