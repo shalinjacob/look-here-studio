@@ -3,7 +3,8 @@ import Link from "next/link";
 import { products, getProduct, isPurchasable, isComingSoon } from "@/data/products";
 import { publishedPosts, readingTime } from "@/data/journal";
 import type { JournalPost } from "@/lib/types";
-import { searchProducts, searchPosts } from "@/lib/search";
+import { categories, categoryPath } from "@/data/categories";
+import { searchProducts, searchPosts, searchCategories } from "@/lib/search";
 import { BRAND_NAME } from "@/lib/site";
 import ProductTile from "@/components/ProductTile";
 import SearchBox from "@/components/SearchBox";
@@ -30,7 +31,12 @@ const SUGGESTIONS = ["magnet", "art print", "mirror", "clock", "coasters", "led 
 export default function SearchPage({ searchParams }: { searchParams: { q?: string | string[] } }) {
   const q = (Array.isArray(searchParams.q) ? searchParams.q[0] : searchParams.q)?.slice(0, 80).trim() ?? "";
   const live = products.filter((p) => isPurchasable(p) || isComingSoon(p));
-  const results = q ? searchProducts(live, q) : [];
+  const direct = q ? searchProducts(live, q) : [];
+  // a matching collection page ("Christmas gifts") also brings in the products it lists
+  const pages = q ? searchCategories(categories, q).slice(0, 3) : [];
+  const seen = new Set(direct.map((p) => p.slug));
+  const viaPage = (pages[0]?.products ?? []).map((slug) => live.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => !!p && !seen.has(p.slug));
+  const results = [...direct, ...viaPage];
   const posts = q ? searchPosts(publishedPosts, q) : [];
   const total = results.length + posts.length;
   return (
@@ -42,6 +48,18 @@ export default function SearchPage({ searchParams }: { searchParams: { q?: strin
       <div style={{ margin: "clamp(20px,3vw,32px) 0" }}>
         <SearchBox defaultValue={q} large autoFocus={!q} />
       </div>
+
+      {q && pages.length > 0 && (
+        <p className="catlinks" style={{ marginBottom: "clamp(20px,3vw,32px)" }}>
+          Pages:{" "}
+          {pages.map((c, i) => (
+            <span key={c.slug + (c.parent ?? "")}>
+              {i > 0 && " · "}
+              <Link href={categoryPath(c)}>{c.name}</Link>
+            </span>
+          ))}
+        </p>
+      )}
 
       {q && results.length > 0 && (
         <div className="tilegrid">

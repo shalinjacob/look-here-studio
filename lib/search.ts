@@ -1,3 +1,4 @@
+import type { Category } from "@/data/categories";
 import type { JournalPost, Product } from "./types";
 
 // Site search: a typed word matches the start of a word in the product text (so "tee" does not find "teeth"); every word typed must appear somewhere in a product's text; products whose name or
@@ -52,5 +53,14 @@ export function searchPosts(all: JournalPost[], query: string): JournalPost[] {
     [`${p.category} ${p.excerpt} ${p.answer ?? ""}`, 5],
     [(p.sections ?? []).map((x) => x.heading).join(" "), 3],
     [[...p.body, ...(p.sections ?? []).flatMap((x) => x.paras), ...(p.faq ?? []).flatMap((f) => [f.q, f.a])].join(" "), 1],
+  ]);
+}
+
+/** collection and gift pages ("Christmas gifts", "Wall clocks"): matched on name, title and intro */
+export function searchCategories(all: Category[], query: string): Category[] {
+  return rank(all, query, (c) => [
+    [c.name, 10],
+    [`${c.metaTitle} ${c.metaDescription}`, 4],
+    [c.answer, 1],
   ]);
 }
