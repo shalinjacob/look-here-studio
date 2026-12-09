@@ -10,7 +10,6 @@ import JsonLd from "@/components/JsonLd";
 import Faq from "@/components/Faq";
 import ProductTile from "@/components/ProductTile";
 import GiftGrid, { giftPicks } from "@/components/GiftGrid";
-import ChristmasDelivery from "@/components/ChristmasDelivery";
 import { dailyOrder } from "@/lib/dailyOrder";
 import type { Product, JournalPost } from "@/lib/types";
 
@@ -68,10 +67,7 @@ export default function CategoryView({ c }: { c: Category }) {
       </div>
 
       {c.occasion ? (
-        <>
-          <ChristmasDelivery />
-          <GiftGrid slugs={c.products} />
-        </>
+        <GiftGrid slugs={c.products} />
       ) : (
         <div className="tilegrid" style={{ marginTop: "clamp(32px,5vw,56px)" }}>
           {items.map((p, i) => (
