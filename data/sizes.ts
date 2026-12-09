@@ -38,7 +38,6 @@ export const SIZES: SizeEntry[] = [
   { id: "box", label: "Custom Lightbox", slugs: ["custom-lightbox"], w: 90, h: 15, d: 6, kind: "wall" },
   { id: "coaster", label: "Patterned Coasters", slugs: ["patterned-coasters"], w: 10, h: 10, kind: "table", note: "Each coaster, approximate" },
   { id: "xo", label: "X + O", slugs: ["x-plus-o"], w: 22, h: 22, kind: "table", note: "The board; it lies flat" },
-  { id: "lamp", label: "Acrylic Lamp", slugs: ["acrylic-lamp"], w: 24, h: 26, d: 9, kind: "table" },
 ];
 
 export const inches = (cm: number) => (Math.round((cm / 2.54) * 2) / 2).toString().replace(/\.0$/, "");

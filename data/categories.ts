@@ -68,16 +68,16 @@ export const categories: Category[] = [
   },
   {
     slug: "lamps",
-    name: "Lamps & lights",
-    metaTitle: "Designer Lamps & Lightboxes, Made to Order",
-    metaDescription: "A fluorescent acrylic table lamp, a custom lightbox with your own words and a backlit quote frame. Made to order in Bengaluru, shipping across India.",
+    name: "Lights",
+    metaTitle: "Custom Lightboxes & LED Frames, Made to Order",
+    metaDescription: "A custom lightbox with your own words and a backlit quote frame. Made to order in Bengaluru, shipping across India.",
     answer:
-      "Look Here Studio makes three lights for the home in Bengaluru: the [Acrylic Lamp](/objects/acrylic-lamp) ({price:acrylic-lamp}), a slab of fluorescent orange acrylic with a globe bulb, the [Custom Lightbox](/objects/custom-lightbox) with your words in any language ({price:custom-lightbox}), and the backlit [Slim LED Quote Frame](/objects/slim-led-quote-frame) ({price:slim-led-quote-frame}).",
+      "Look Here Studio makes two lights for the home in Bengaluru: the [Custom Lightbox](/objects/custom-lightbox) with your words in any language ({price:custom-lightbox}) and the backlit [Slim LED Quote Frame](/objects/slim-led-quote-frame) ({price:slim-led-quote-frame}).",
     sections: [],
     faq: [
       { q: "Can I get my own words lit up?", a: "Yes, with the [Custom Lightbox](/objects/custom-lightbox): any text, any language, any light colour." },
     ],
-    products: ["acrylic-lamp", "custom-lightbox", "slim-led-quote-frame"],
+    products: ["custom-lightbox", "slim-led-quote-frame"],
     posts: [],
   },
   {
@@ -235,25 +235,24 @@ export const categories: Category[] = [
   {
     slug: "table-decor",
     name: "Table decor",
-    metaTitle: "Designer Table Decor: Lamp, Coasters & Table Game | Look Here Studio",
+    metaTitle: "Designer Table Decor: Coasters & Table Game | Look Here Studio",
     metaDescription:
-      "A fluorescent acrylic table lamp, wavy patterned coasters you can mix and match, and a gold-and-marble-look acrylic noughts and crosses set. Made to order in Bengaluru.",
+      "Wavy patterned coasters you can mix and match, and a gold-and-marble-look acrylic noughts and crosses set. Made to order in Bengaluru.",
     answer:
-      "For tables and shelves, Look Here Studio makes the [Acrylic Lamp](/objects/acrylic-lamp), a glowing slab of fluorescent orange acrylic ({price:acrylic-lamp}), [Patterned Coasters](/objects/patterned-coasters), wavy coasters in seven patterns that you can mix and match, in sets from {price:patterned-coasters}, and [X + O](/objects/x-plus-o), noughts and crosses in acrylic that looks like brass on marble ({price:x-plus-o}). All made to order in Bengaluru.",
+      "For tables and shelves, Look Here Studio makes [Patterned Coasters](/objects/patterned-coasters), wavy coasters in seven patterns that you can mix and match, in sets from {price:patterned-coasters}, and [X + O](/objects/x-plus-o), noughts and crosses in acrylic that looks like brass on marble ({price:x-plus-o}). All made to order in Bengaluru.",
     sections: [
       {
         heading: "What makes a good coffee-table object?",
         paras: [
-          "Something people pick up. The coasters get used every day, the X + O board starts arguments, and the lamp makes the corner glow. Read more in [Do you really need coasters?](/journal/coasters-deserve-better) and [Real brass or brass-look acrylic?](/journal/brass-gets-better-when-you-ignore-it).",
+          "Something people pick up. The coasters get used every day, and the X + O board starts arguments. Read more in [Do you really need coasters?](/journal/coasters-deserve-better) and [Real brass or brass-look acrylic?](/journal/brass-gets-better-when-you-ignore-it).",
         ],
       },
     ],
     faq: [
       { q: "Is there a good table gift under ₹5,000?", a: "Yes: [Patterned Coasters](/objects/patterned-coasters) (a set of four is ₹899) or [X + O](/objects/x-plus-o) ({price:x-plus-o})." },
-      { q: "Does the Acrylic Lamp come with a bulb?", a: "Yes, a globe bulb is included. It plugs into a regular socket." },
       { q: "Can I choose which coaster patterns I get?", a: "Yes. Choose a set of 2, 4, 6 or 7, and pick exactly which of the seven patterns go in it. A set of 7 is one of each." },
     ],
-    products: ["acrylic-lamp", "patterned-coasters", "x-plus-o"],
+    products: ["patterned-coasters", "x-plus-o"],
     posts: ["coasters-deserve-better", "brass-gets-better-when-you-ignore-it", "acrylic-is-not-plastic"],
   },
   {

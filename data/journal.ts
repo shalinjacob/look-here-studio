@@ -87,7 +87,6 @@ export const journal: JournalPost[] = [
         heading: "What can acrylic do that wood or brass can't?",
         paras: [
           "It carries colour all the way through, so there's no paint to chip. It glows at the cut edge, catching light and channelling it to the edges. And it can be translucent, so an acrylic object changes completely depending on what's behind it and what time of day it is.",
-          "That edge glow is the whole idea behind the [Acrylic Lamp](/objects/acrylic-lamp): a single 20 mm slab of fluorescent orange acrylic that lights up where the light catches it.",
         ],
       },
       {
@@ -106,9 +105,9 @@ export const journal: JournalPost[] = [
     faq: [
       { q: "Is acrylic the same as plastic?", a: "Acrylic (PMMA) is a type of plastic, but cast acrylic sheet is rigid, glass-clear and coloured right through, unlike thin everyday plastics." },
       { q: "Does acrylic scratch?", a: "It can. Clean it with a soft, slightly damp cloth and avoid anything abrasive." },
-      { q: "Which Look Here objects are made of acrylic?", a: "The [Acrylic Lamp](/objects/acrylic-lamp), the [Layered Wall Clock](/objects/layered-wall-clock), [Love More](/objects/love-more) (mirror-gold acrylic) and the face of the [Layer Clock](/objects/layer-clock), among others." },
+      { q: "Which Look Here objects are made of acrylic?", a: "The [Layered Wall Clock](/objects/layered-wall-clock), [Love More](/objects/love-more) (mirror-gold acrylic) and the face of the [Layer Clock](/objects/layer-clock), among others." },
     ],
-    products: ["acrylic-lamp", "layered-wall-clock", "love-more"],
+    products: ["layered-wall-clock", "love-more", "layer-clock"],
   },
   {
     slug: "in-defence-of-the-slightly-wrong",
@@ -366,8 +365,8 @@ export const journal: JournalPost[] = [
       {
         heading: "Gift ideas by budget",
         paras: [
-          "Under ₹5,000: [Patterned Coasters](/objects/patterned-coasters) (a set of two is {price:patterned-coasters}) or [X + O](/objects/x-plus-o) ({price:x-plus-o}). Under ₹10,000: the [Layer Clock](/objects/layer-clock) ({price:layer-clock}), the [Acrylic Lamp](/objects/acrylic-lamp) ({price:acrylic-lamp}) or a [Custom Lightbox](/objects/custom-lightbox) ({price:custom-lightbox}). Statement gifts: the [Pink Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}) or [Love More](/objects/love-more) ({price:love-more}).",
-          "Want it done for you? Our [ready-made edits](/gift-guide) put three objects together, at their usual prices.",
+          "Under ₹5,000: [Patterned Coasters](/objects/patterned-coasters) (a set of two is {price:patterned-coasters}) or [X + O](/objects/x-plus-o) ({price:x-plus-o}). Under ₹10,000: the [Layer Clock](/objects/layer-clock) ({price:layer-clock}) or a [Custom Lightbox](/objects/custom-lightbox) ({price:custom-lightbox}). Statement gifts: the [Pink Wavy Mirror](/objects/pink-wavy-mirror) ({price:pink-wavy-mirror}) or [Love More](/objects/love-more) ({price:love-more}).",
+          "Want it done for you? Our [ready-made edits](/gift-guide) put a few objects together, at their usual prices.",
         ],
       },
       {

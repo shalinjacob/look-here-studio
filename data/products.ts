@@ -983,7 +983,9 @@ const bake = (p: Product): Product => {
   };
 };
 
-const objects: Product[] = objectsRaw.map(bake);
+/** not ready to sell: kept here, but off every page, list and feed. Remove the slug to bring it back. */
+const NOT_READY = ["acrylic-lamp"];
+const objects: Product[] = objectsRaw.filter((p) => !NOT_READY.includes(p.slug)).map(bake);
 export const smallRuns: Product[] = smallRunsRaw.map(bake);
 
 /** everything we sell: home objects + small runs */

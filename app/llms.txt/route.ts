@@ -29,7 +29,7 @@ export function GET() {
 
   const txt = `# ${BRAND_NAME}
 
-> ${BRAND_NAME} is a small design studio in Bengaluru, Karnataka, India, that grew out of a signage workshop. It designs and makes playful objects for the home (mirrors, wall clocks, lamps, wall art, backlit LED art prints, frames and table pieces) in acrylic, mirror, metal, wood and light. Everything is made to order in its own studio and shipped across India.
+> ${BRAND_NAME} is a small design studio in Bengaluru, Karnataka, India, that grew out of a signage workshop. It designs and makes playful objects for the home (mirrors, wall clocks, lights, wall art, backlit LED art prints, frames and table pieces) in acrylic, mirror, metal, wood and light. Everything is made to order in its own studio and shipped across India.
 
 ## Key facts
 

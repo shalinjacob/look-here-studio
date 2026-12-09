@@ -5,11 +5,11 @@ import ThumbRotator, { type Thumb } from "./ThumbRotator";
 
 // Shown first (these fill the two rows on load); the rest of the range swaps in over time.
 const FIRST = [
-  "patterned-coasters", "layer-clock", "pink-wavy-mirror", "acrylic-lamp", "x-plus-o", "four-letter-words",
+  "patterned-coasters", "layer-clock", "pink-wavy-mirror", "layered-wall-clock", "x-plus-o", "four-letter-words",
   "custom-lightbox", "old-habits", "clear-ledge", "trying-to-get-my-shit-together", "no-insurance-magnet", "gold-elephant-decals",
 ];
 const MORE = [
-  "layered-wall-clock", "ripple-mirror", "love-more", "slim-led-quote-frame", "smoke-and-feathers", "hearts-and-crosses",
+  "ripple-mirror", "love-more", "slim-led-quote-frame", "smoke-and-feathers", "hearts-and-crosses",
   "strip-frame", "square-frame", "swan-revolt-magnet", "carnation-wall-stickers", "poppy-wall-stickers", "tee-chic-sheeps",
   "tee-uninstall-astrology", "cat-nap-print", "chilli-jar-print", "photo-frame-magnet",
 ];

@@ -22,8 +22,8 @@ export const edits: GiftEdit[] = [
   {
     slug: "the-coffee-table",
     title: "The Coffee Table",
-    blurb: "Everything the coffee table needs. Coasters, a little light, and something to argue over.",
-    slugs: ["patterned-coasters", "acrylic-lamp", "x-plus-o"],
+    blurb: "For the coffee table: coasters to use every day, and something to argue over.",
+    slugs: ["patterned-coasters", "x-plus-o"],
   },
   {
     slug: "the-gallery-wall",

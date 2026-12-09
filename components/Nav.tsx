@@ -13,7 +13,7 @@ const SHOP: { href: string; label: string; sub?: { href: string; label: string }
     label: "OBJECTS",
     sub: [
       { href: "/art-prints", label: "ART PRINTS" },
-      { href: "/lamps", label: "LAMPS & LIGHTS" },
+      { href: "/lamps", label: "LIGHTS" },
       { href: "/wall-clocks", label: "CLOCKS" },
       { href: "/mirrors", label: "MIRRORS" },
       { href: "/objects/patterned-coasters", label: "COASTERS" },

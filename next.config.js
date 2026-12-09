@@ -56,7 +56,9 @@ const nextConfig = {
       // Column Light, Wave Shelf, Sculptural Lamp withdrawn (Oct 2026)
       { source: "/objects/column-light", destination: "/objects", permanent: true },
       { source: "/objects/wave-shelf", destination: "/objects/clear-ledge", permanent: true },
-      { source: "/objects/sculptural-lamp", destination: "/objects/acrylic-lamp", permanent: true },
+      { source: "/objects/sculptural-lamp", destination: "/lamps", permanent: false },
+      // Acrylic Lamp not ready yet (Dec 2026): temporary, so the address can come back
+      { source: "/objects/acrylic-lamp", destination: "/lamps", permanent: false },
       // /collections has no index page of its own (Google probes it from /collections/editions)
       { source: "/collections", destination: "/collections/editions", permanent: true },
       // journal post renamed (Diwali wording dropped)
