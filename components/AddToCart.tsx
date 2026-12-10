@@ -1,6 +1,5 @@
 "use client";
 
-import { DISPATCH_WORKING_DAYS } from "@/lib/workdays";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useCart, makeLine, type CartLine, type ChosenVariant } from "./cart/CartContext";
 import CheckoutModal, { RAZORPAY_KEY_ID } from "./cart/CheckoutModal";
@@ -10,7 +9,7 @@ import { GALLERY_SHOW } from "./ProductGallery";
 import { SITE_URL, ONLINE_PAYMENT } from "@/lib/site";
 import { buildWhatsAppLink, WA_SELECTION_EVENT } from "@/lib/whatsapp";
 import PetTeePreview from "./PetTeePreview";
-import Promises from "./Promises";
+import DispatchTimeline from "@/components/DispatchTimeline";
 import { petText } from "@/lib/petTee";
 import { priceForPicks } from "@/lib/pricing";
 
@@ -474,7 +473,7 @@ export default function AddToCart({ product }: { product: Product }) {
           )}
         </div>
       )}
-      <Promises days={product.dispatchDays ?? DISPATCH_WORKING_DAYS} />
+      <DispatchTimeline product={product} />
       {buyLines && <CheckoutModal lines={buyLines} source="buy_now" onClose={closeBuy} />}
     </div>
   );

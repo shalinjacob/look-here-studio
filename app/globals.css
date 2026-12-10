@@ -1196,6 +1196,15 @@ input { font: inherit; }
 .promises { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 6px; font-family: var(--mono); font-size: 12px; line-height: 1.6; color: var(--body); }
 .promises li::before { content: "✓"; margin-right: 8px; color: var(--ink); }
 .promises--band { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 48px; margin: 0; padding-block: 16px; border-block: 1px solid var(--line); letter-spacing: .08em; text-align: center; }
+/* dispatch timeline under the buy buttons */
+.timeline { margin-top: 18px; font-family: var(--mono); }
+.timeline__head { margin: 0 0 12px; font-size: 11px; letter-spacing: .08em; color: var(--muted); }
+.timeline__steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
+.timeline__steps li { position: relative; display: grid; gap: 4px; align-content: start; padding: 18px 10px 0 0; }
+.timeline__steps li::before { content: ""; position: absolute; top: 0; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--ink); }
+.timeline__steps li:not(:last-child)::after { content: ""; position: absolute; top: 4px; left: 9px; right: 0; border-top: 1px solid var(--ink); }
+.timeline__day { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--ink); }
+.timeline__label { font-size: 12px; line-height: 1.5; color: var(--body); }
 /* order journey: 4 or 5 steps both fill the row */
 .pdp__process.pdp__journey { grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); }
 
