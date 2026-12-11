@@ -28,6 +28,30 @@ function startGtag() {
   window.gtag("config", GA_ID);
 }
 
+/** same for the Meta Pixel: fbq queues calls until fbevents.js arrives */
+function startPixel() {
+  if (!PIXEL_ID || window.fbq) return;
+  const w = window as unknown as { _fbq?: unknown };
+  const n = function (...args: unknown[]) {
+    if (n.callMethod) n.callMethod(...args);
+    else n.queue.push(args);
+  } as ((...args: unknown[]) => void) & {
+    callMethod?: (...args: unknown[]) => void;
+    queue: unknown[];
+    push: unknown;
+    loaded: boolean;
+    version: string;
+  };
+  n.queue = [];
+  n.push = n;
+  n.loaded = true;
+  n.version = "2.0";
+  window.fbq = n;
+  w._fbq = w._fbq || n;
+  window.fbq("init", PIXEL_ID);
+  window.fbq("track", "PageView");
+}
+
 /** drop the tracking cookies when someone changes their mind */
 function clearTrackingCookies() {
   const host = window.location.hostname.replace(/^www\./, "");
@@ -51,7 +75,10 @@ export default function Analytics() {
     } catch {
       /* storage blocked: ask again each visit */
     }
-    if (saved === "yes") startGtag();
+    if (saved === "yes") {
+      startGtag();
+      startPixel();
+    }
     setChoice(saved);
     setOpen(!saved);
     const reopen = () => setOpen(true);
@@ -72,7 +99,10 @@ export default function Analytics() {
       window.location.reload();
       return;
     }
-    if (v === "yes") startGtag();
+    if (v === "yes") {
+      startGtag();
+      startPixel();
+    }
     setChoice(v);
   };
 
@@ -89,11 +119,7 @@ export default function Analytics() {
               {`(function(w,d,s,u){if(w.oaiq)return;var q=function(){q.q.push(arguments)};q.q=[];w.oaiq=q;var js=d.createElement(s);js.async=true;js.src=u;var f=d.getElementsByTagName(s)[0];f.parentNode.insertBefore(js,f)})(window,document,"script","https://bzrcdn.openai.com/sdk/oaiq.min.js");oaiq("init",{pixelId:${JSON.stringify(OAI_PIXEL_ID)}});`}
             </Script>
           )}
-          {PIXEL_ID && (
-            <Script id="meta-pixel" strategy="afterInteractive">
-              {`!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',${JSON.stringify(PIXEL_ID)});fbq('track','PageView');`}
-            </Script>
-          )}
+          {PIXEL_ID && <Script src="https://connect.facebook.net/en_US/fbevents.js" strategy="afterInteractive" />}
         </>
       )}
       {open && (

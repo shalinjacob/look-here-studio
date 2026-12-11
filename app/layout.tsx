@@ -6,6 +6,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import CartDrawer from "@/components/cart/CartDrawer";
 import Analytics from "@/components/Analytics";
+import { Analytics as VisitCounter } from "@vercel/analytics/react";
 import FloatingWhatsApp from "@/components/FloatingWhatsApp";
 import "./globals.css";
 import { SITE_URL, ogImage } from "@/lib/site";
@@ -96,6 +97,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <FloatingWhatsApp />
         </CartProvider>
         <Analytics />
+        {/* cookie-free visit count, so it runs whatever the cookie choice */}
+        <VisitCounter />
       </body>
     </html>
   );

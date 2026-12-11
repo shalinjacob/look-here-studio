@@ -6,7 +6,7 @@ import { fitMeta } from "@/lib/seo";
 import JsonLd from "@/components/JsonLd";
 import BusinessDetails, { Grievances } from "@/components/BusinessDetails";
 import { pageLd } from "@/lib/structuredData";
-const UPDATED = "8 December 2026";
+const UPDATED = "11 December 2026";
 
 export const metadata: Metadata = fitMeta({
   alternates: { canonical: "/privacy" },
@@ -36,6 +36,7 @@ export default function PrivacyPage() {
             <li><strong>WhatsApp messages</strong>: our order conversations with you.</li>
             <li><strong>Sign-ups</strong>: your email, and your WhatsApp number if you choose to give it, when you join the Founding List or ask to hear about an object.</li>
             <li><strong>Messages</strong>: what you send us through the contact form, email or WhatsApp.</li>
+            <li><strong>Visit counts</strong>: our host counts page views without cookies (page, referring site, country and device type), so it does not follow you across sites or from one day to the next.</li>
             <li><strong>Usage data</strong>, only if you accept cookies: pages viewed, objects added to cart and where your visit came from.</li>
           </ul>
 
