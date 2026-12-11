@@ -61,6 +61,7 @@ export default function HomePage() {
       <JsonLd data={orgLd} />
       <div className="home">
         <Hero />
+        <FreshCoasters />
         <div className="wrap">
           <Promises className="promises--band" />
         </div>
@@ -69,7 +70,6 @@ export default function HomePage() {
             <GiftLinks className="giftlinks--home" />
           </div>
         </section>
-        <FreshCoasters />
         <ObjectsPreview />
         <WhyLookHere />
         <CurrentDrop />
