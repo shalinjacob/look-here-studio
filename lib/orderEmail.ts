@@ -29,13 +29,18 @@ async function send(key: string, mail: Record<string, unknown>) {
     },
     body: JSON.stringify({ from: process.env.CONTACT_FROM || `${BRAND_NAME} <onboarding@resend.dev>`, ...mail }),
   });
-  if (!res.ok) throw new Error(`resend ${res.status} ${await res.text().catch(() => "")}`);
+  if (res.ok) return;
+  const detail = await res.text().catch(() => "");
+  // same key, different bytes: this email already went out (checkout and webhook both report a payment)
+  if (res.status === 409 && detail.includes("invalid_idempotent_request")) return;
+  throw new Error(`resend ${res.status} ${detail}`);
 }
 
-export async function sendOrderEmails(o: OrderRecord, previews: { label: string; base64: string }[] = []) {
+/** true when both emails are sent (or had already been) */
+export async function sendOrderEmails(o: OrderRecord, previews: { label: string; base64: string }[] = []): Promise<boolean> {
   if (!process.env.RESEND_API_KEY) {
     console.error("[order] RESEND_API_KEY is not set: no order emails sent");
-    return;
+    return false;
   }
   const ref = orderRef(o.orderId);
   const b64 = (bytes: Uint8Array) => Buffer.from(bytes).toString("base64");
@@ -52,7 +57,8 @@ export async function sendOrderEmails(o: OrderRecord, previews: { label: string;
   const invoice = await pdf(`invoice-${ref}.pdf`, invoicePdf);
   const label = await pdf(`label-${ref}.pdf`, labelPdf);
 
-  const studio = send(`studio-${o.orderId}`, {
+  // its own key when there are previews, so a webhook that arrives first cannot swallow them
+  const studio = send(`studio-${previews.length ? "previews-" : ""}${o.orderId}`, {
     to: (process.env.ORDER_NOTIFY_TO || EMAIL).split(",").map((x) => x.trim()),
     reply_to: o.email || undefined,
     subject: `New paid order: ${o.name || "customer"} · ${rupees(o.total)}`,
@@ -100,4 +106,5 @@ export async function sendOrderEmails(o: OrderRecord, previews: { label: string;
 
   const failed = (await Promise.allSettled([studio, customer])).filter((r) => r.status === "rejected");
   failed.forEach((r) => console.error(`[order] email failed for ${o.orderId}:`, (r as PromiseRejectedResult).reason));
+  return failed.length === 0;
 }
