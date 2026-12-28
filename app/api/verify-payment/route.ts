@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import crypto from "crypto";
 import Razorpay from "razorpay";
-import { EMAIL } from "@/lib/site";
+import { sendOrderEmails } from "@/lib/orderEmail";
+import { readOrder } from "@/lib/orderRecord";
 
 export const runtime = "nodejs";
 
@@ -30,58 +31,15 @@ export async function POST(req: Request) {
   }
 
   console.log(`[razorpay] payment verified order=${orderId} payment=${paymentId}`);
-  // Tell the studio who paid for what (best effort: never fails the payment itself).
+  // Email the customer and the studio (best effort: never fails the payment itself).
   try {
-    await notifyStudio(orderId, paymentId, cleanPreviews(b.previews));
+    const rzp = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID!, key_secret: secret });
+    const order = await rzp.orders.fetch(orderId);
+    await sendOrderEmails(readOrder(orderId, paymentId, order), cleanPreviews(b.previews));
   } catch (e) {
-    console.error("[razorpay] studio notification failed:", e);
+    console.error("[razorpay] order emails failed:", e);
   }
   return NextResponse.json({ success: true, order_id: orderId, payment_id: paymentId });
-}
-
-// Reads the order back from Razorpay (so the details are the ones that were paid for)
-// and emails them to the studio (hello@lookherestudio.in by default; ORDER_NOTIFY_TO overrides)
-// via Resend. Needs RESEND_API_KEY; without it the order is still in the Razorpay dashboard.
-async function notifyStudio(orderId: string, paymentId: string, previews: Preview[]) {
-  const to = process.env.ORDER_NOTIFY_TO || EMAIL; // hello@lookherestudio.in unless overridden
-  if (!process.env.RESEND_API_KEY) return;
-  const rzp = new Razorpay({ key_id: process.env.RAZORPAY_KEY_ID!, key_secret: process.env.RAZORPAY_KEY_SECRET! });
-  const order = await rzp.orders.fetch(orderId);
-  const n = (order.notes ?? {}) as Record<string, string>;
-  const items = [n.items_1, n.items_2, n.items_3, n.items_4].filter(Boolean).join("");
-  const text = [
-    `PAID ONLINE: ₹${(Number(order.amount) / 100).toLocaleString("en-IN")} (items ₹${n.items_total ?? "?"} + shipping ₹${n.shipping_fee ?? "?"}, ${n.shipping_zone ?? "?"})`,
-    `Razorpay order ${orderId} · payment ${paymentId}`,
-    "",
-    ...(n.traffic_source ? [`Came from: ${n.traffic_source}`] : []),
-    `Items: ${items || "—"}`,
-    `Gift: ${n.gift ?? "no"}${n.gift_note ? ` — note: ${n.gift_note}` : ""}`,
-    "",
-    `Name: ${n.name ?? "—"}`,
-    `Phone: ${n.phone ?? "—"}`,
-    `Email: ${n.email ?? "—"}`,
-    `Address: ${n.address ?? "—"}`,
-    `City: ${n.city ?? "—"} ${n.pincode ?? ""}`,
-    ...(previews.length
-      ? ["", `Customer previews attached (${previews.length}):`, ...previews.map((p, i) => `${i + 1}. ${p.label}`)]
-      : []),
-  ].join("\n");
-  const from = process.env.CONTACT_FROM || "Look Here Studio <onboarding@resend.dev>";
-  const res = await fetch("https://api.resend.com/emails", {
-    method: "POST",
-    headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
-    body: JSON.stringify({
-      from,
-      to: to.split(",").map((x) => x.trim()),
-      reply_to: n.email || undefined,
-      subject: `New paid order: ${n.name ?? "customer"} · ₹${(Number(order.amount) / 100).toLocaleString("en-IN")}`,
-      text,
-      ...(previews.length
-        ? { attachments: previews.map((p, i) => ({ filename: `preview-${i + 1}.jpg`, content: p.base64 })) }
-        : {}),
-    }),
-  });
-  if (!res.ok) throw new Error(`resend ${res.status}`);
 }
 
 interface Preview {

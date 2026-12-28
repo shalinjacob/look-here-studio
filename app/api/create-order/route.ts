@@ -3,6 +3,7 @@ import Razorpay from "razorpay";
 import { priceCart } from "@/lib/razorpayPricing";
 import { attributionLabel } from "@/lib/attribution";
 import { cleanCustomer } from "@/lib/orderDetails";
+import { itemNotes } from "@/lib/orderRecord";
 import { getProduct } from "@/data/products";
 import { orderShipping, shippingForCart, localOnlyBlocked } from "@/config/shipping";
 
@@ -60,14 +61,17 @@ export async function POST(req: Request) {
         city: c.city,
         pincode: c.pincode,
         shipping_fee: String(ship.fee),
-        shipping_extra_large_items: String(shipInfo.extra),
-        shipping_free: ship.free ? "yes" : "no",
         shipping_zone: ship.zone,
         items_total: String(priced.total),
         traffic_source: attributionLabel(body.attribution as never) || (body.source === "chatgpt" ? "chatgpt" : ""),
-        gift: body.gift === true ? "yes" : "no",
-        gift_note: body.gift === true ? String(body.giftNote ?? "").slice(0, 200) : "",
-        ...itemNotes(body.lines as { slug: string; variant?: string; qty: number }[]),
+        gift: body.gift === true ? `yes: ${String(body.giftNote ?? "").slice(0, 200)}` : "no",
+        ...itemNotes(
+          (body.lines as { slug: string; variant?: string; qty: number; price: number }[]).map((l) => ({
+            name: `${getProduct(l.slug)?.name ?? l.slug}${l.variant ? ` (${String(l.variant).slice(0, 80)})` : ""}`,
+            qty: Number(l.qty),
+            price: Number(l.price),
+          }))
+        ),
       },
     });
     return NextResponse.json({ order_id: order.id, amount: order.amount, currency: order.currency });
@@ -79,14 +83,4 @@ export async function POST(req: Request) {
       { status }
     );
   }
-}
-
-/** Razorpay notes hold 256 chars per key: split the item list across items_1..items_4 */
-function itemNotes(lines: { slug: string; variant?: string; qty: number }[]) {
-  const text = lines
-    .map((l) => `${getProduct(l.slug)?.name ?? l.slug}${l.variant ? ` (${String(l.variant).slice(0, 80)})` : ""} x${l.qty}`)
-    .join("; ");
-  const out: Record<string, string> = {};
-  for (let i = 0; i < 4 && text.length > i * 250; i++) out[`items_${i + 1}`] = text.slice(i * 250, (i + 1) * 250);
-  return out;
 }
