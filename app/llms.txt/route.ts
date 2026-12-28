@@ -58,6 +58,7 @@ ${smallRunLines}
 ## Gifting
 
 - [Gift guide](${SITE_URL}/gift-guide): gifts sorted by budget, person and occasion.
+- [The Extremely Specific Gift Shop](${SITE_URL}/gifts): a gift for each very particular kind of person.
 ${edits.map((e) => `- [${e.title}](${SITE_URL}/gift-guide/edits/${e.slug}): ${e.blurb}`).join("\n")}
 
 ## Journal

@@ -39,6 +39,7 @@ const SHOP: { href: string; label: string; sub?: { href: string; label: string }
     label: "GIFTS",
     sub: [
       { href: "/gift-guide", label: "GIFT GUIDE" },
+      { href: "/gifts", label: "EXTREMELY SPECIFIC GIFTS" },
     ],
   },
 ];

@@ -17,6 +17,7 @@ export default function ShareLinksPage() {
     { name: "Homepage", path: "/" },
     { name: "Small Runs (all)", path: "/small-runs" },
     { name: "Gift guide", path: "/gift-guide" },
+    { name: "Extremely specific gifts", path: "/gifts" },
   ];
   return (
     <main className="wrap" style={{ paddingBlock: "clamp(32px,6vw,72px)" }}>

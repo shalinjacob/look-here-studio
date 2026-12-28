@@ -80,6 +80,7 @@ export function pageContext(pathname: string): PageContext {
   if (path === "/objects") return { type: "listing", pageName: "our objects", url };
   if (path === "/custom") return { type: "listing", pageName: "custom orders", url };
   if (path === "/gift-guide") return { type: "listing", pageName: "the gift guide", url };
+  if (path === "/gifts") return { type: "listing", pageName: "the Extremely Specific Gift Shop", url };
   if (parts[0] === "collections" && parts[1]) {
     const c = getCollection(parts[1]);
     return { type: "listing", pageName: `the ${c ? titleCase(c.name.toLowerCase()) : titleCase(parts[1])} collection`, url };
