@@ -222,13 +222,12 @@ const drafts: Draft[] = [
   },
 ];
 
-const SANTA = { href: "/secret-santa-gifts", label: "SHOP SECRET SANTA GIFTS" };
 const XMAS = { href: "/christmas-gifts", label: "SHOP CHRISTMAS GIFTS" };
 const EVERYTHING = { href: "/gifts-for-people-who-have-everything", label: "SHOP HARD-TO-BUY-FOR GIFTS" };
 
 export const giftPosts: JournalPost[] = drafts.map((d, i) => ({
   ...d,
-  giftPage: d.slug.startsWith("christmas-") ? XMAS : /secret-santa|colleague/.test(d.slug) ? SANTA : EVERYTHING,
+  giftPage: d.slug.startsWith("christmas-") ? XMAS : EVERYTHING,
   index: String(15 + i).padStart(3, "0"),
   date: DATE,
   category: "Gift guide",

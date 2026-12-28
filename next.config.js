@@ -40,6 +40,8 @@ const nextConfig = {
       { source: "/objects/tee-less-sense", destination: "/small-runs", permanent: true },
       { source: "/objects/tee-little-joys", destination: "/small-runs", permanent: true },
       { source: "/objects/tee-more-room", destination: "/small-runs", permanent: true },
+      // Secret Santa page off until next season (Dec 2026): temporary, so the address can come back
+      { source: "/secret-santa-gifts", destination: "/gift-guide", permanent: false },
       // Festival 01 / Diwali range removed (Sep-Oct 2026): send old links somewhere useful
       { source: "/collections/festival-01", destination: "/gift-guide", permanent: true },
       { source: "/collections/festival", destination: "/gift-guide", permanent: true },

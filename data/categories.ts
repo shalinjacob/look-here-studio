@@ -362,49 +362,6 @@ export const categories: Category[] = [
     posts: [],
   },
   {
-    slug: "secret-santa-gifts",
-    occasion: true,
-    name: "Secret Santa gifts",
-    metaTitle: "Unique Secret Santa Gifts Under ₹500 & ₹1,000, India",
-    metaDescription:
-      "Fridge magnets from ₹449, art prints from ₹699 and coasters from ₹549. Secret Santa gifts with no sizes to guess, made to order in Bengaluru.",
-    answer:
-      "For a Secret Santa under ₹500, get a [fridge magnet](/small-runs/fridge-magnets) ({price:cherry-bomb-magnet}) or a small set of wall stickers. Under ₹1,000, you can get an [art print](/art-prints) (from {price:fierce-fish}) or a pair of [Patterned Coasters](/objects/patterned-coasters) ({price:patterned-coasters}). None of them needs a clothing size. Everything is made to order in Bengaluru and dispatched within 10 working days, so order early.",
-    sections: [
-      {
-        heading: "What are some unique Secret Santa gifts under ₹500 in India?",
-        paras: [
-          "Fridge magnets, mostly. The [Photo Strip Frame Magnet](/objects/photo-frame-magnet) ({price:photo-frame-magnet}) has a printed Indian-textile border and a pocket for a photo strip. [Cherry Bomb](/objects/cherry-bomb-magnet) ({price:cherry-bomb-magnet}) looks like a vintage fruit-crate label, and [Starry Road to Manichithrathazhu](/objects/starry-road-trip-magnet) ({price:starry-road-trip-magnet}) is for the colleague who quotes Malayalam films. [Carnation](/objects/carnation-wall-stickers) ({price:carnation-wall-stickers}) and [Apricot Daisy](/objects/apricot-daisy-wall-stickers) ({price:apricot-daisy-wall-stickers}) wall stickers also fit the budget.",
-        ],
-      },
-      {
-        heading: "What are good Secret Santa gifts under ₹1,000 for colleagues?",
-        paras: [
-          "Things that work on a desk, a fridge or any wall. [Art prints](/art-prints) start at {price:fierce-fish}, a set of two [Patterned Coasters](/objects/patterned-coasters) is {price:patterned-coasters} and a set of four is {price:patterned-coasters@four}, and [Gold Elephant Wall Decals](/objects/gold-elephant-decals) are {price:gold-elephant-decals}. The A4 quote and spice prints can come in a thin frame for {price:outrageous-quote-poster@framed}, so there's nothing left for your colleague to sort out.",
-        ],
-      },
-      {
-        heading: "What do I get a colleague I barely know?",
-        paras: [
-          "Coasters or a calm print. Everyone puts a cup down somewhere, and the [Cat Nap](/objects/cat-nap-print) ({price:cat-nap-print}) or [Chilli Jar](/objects/chilli-jar-print) ({price:chilli-jar-print}) print won't start a conversation with HR. Save the ruder jokes for people who've already heard you make them.",
-        ],
-      },
-      {
-        heading: "When should I order for a Secret Santa?",
-        paras: [
-          "About three weeks before the exchange. We make each piece after you order. Magnets, art prints and coasters are dispatched within 3 to 4 working days and everything else within 10, then the courier takes a few more. Enter your pincode on a product page to see the estimated arrival date before you pay.",
-        ],
-      },
-    ],
-    faq: [
-      { q: "Can you add a gift note?", a: "Yes. Tick the gift option in your cart and add a short note; we handwrite it on a card." },
-      { q: "Can I order the same gift for a whole team?", a: "Yes. For larger or custom quantities, see [custom orders](/custom): from 5 pieces there's a quantity discount on custom work." },
-      { q: "Is delivery extra?", a: "No. Shipping is free across India." },
-    ],
-    products: ["cherry-bomb-magnet", "photo-frame-magnet", "starry-road-trip-magnet", "oval-photo-frame-magnet", "swan-revolt-magnet", "no-insurance-magnet", "carnation-wall-stickers", "apricot-daisy-wall-stickers", "rainbow-wall-stickers", "patterned-coasters", "gold-elephant-decals", "chilli-jar-print", "cat-nap-print", "outrageous-quote-poster", "fierce-fish", "tongue-out-tiger", "clear-ledge", "trying-to-get-my-shit-together", "lotus-wall-stickers", "tee-only-fans", "x-plus-o"],
-    posts: ["secret-santa-gifts-under-1000", "secret-santa-gifts-under-500", "gift-for-a-colleague-you-dont-know"],
-  },
-  {
     slug: "christmas-gifts",
     occasion: true,
     name: "Christmas gifts",

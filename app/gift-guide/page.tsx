@@ -79,7 +79,7 @@ export default function GiftGuidePage() {
       <div className="pagehead" style={{ padding: 0 }}>
         <div className="pagehead__row">
           <span>THE GIFT GUIDE</span>
-          <span>SANTA, BUT WITH TASTE</span>
+          <span>PRESENTS, BUT WITH TASTE</span>
         </div>
         <h1 className="pagehead__title">Gifts that get noticed.</h1>
         <p className="pagehead__sub">
