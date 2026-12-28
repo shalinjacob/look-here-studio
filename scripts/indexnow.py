@@ -8,7 +8,7 @@ KEY = "a18782bdb05ebb722081e938ea2bc5fc"  # public on purpose: public/<key>.txt 
 
 urls = [f"https://{HOST}{p}" for p in sys.argv[1:]]
 if not urls:
-    sys.exit("give at least one path, e.g. /christmas-gifts")
+    sys.exit("give at least one path, e.g. /gift-guide")
 body = json.dumps({"host": HOST, "key": KEY, "keyLocation": f"https://{HOST}/{KEY}.txt", "urlList": urls}).encode()
 req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body, headers={"Content-Type": "application/json; charset=utf-8"})
 with urllib.request.urlopen(req, timeout=30) as r:

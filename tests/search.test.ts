@@ -26,12 +26,6 @@ test("tshirt finds the tees", () => {
 });
 
 test("journal search finds articles by title and by words in the body", () => {
-  assert.ok(searchPosts(publishedPosts, "secret santa").length >= 2);
   assert.equal(searchPosts(publishedPosts, "zzzqqq").length, 0);
   assert.ok(searchPosts(publishedPosts, "acrylic")[0]?.title.toLowerCase().includes("acrylic"));
-});
-
-test("christmas finds the Christmas gifts page and the journal", () => {
-  assert.equal(searchCategories(categories, "christmas")[0]?.slug, "christmas-gifts");
-  assert.ok(searchPosts(publishedPosts, "christmas").length > 0);
 });

@@ -362,55 +362,6 @@ export const categories: Category[] = [
     posts: [],
   },
   {
-    slug: "christmas-gifts",
-    occasion: true,
-    name: "Christmas gifts",
-    metaTitle: "Unique Christmas Gifts in India, Made in Bengaluru",
-    metaDescription:
-      "Quirky, design-led Christmas gifts from a small Bengaluru studio: magnets, art prints, coasters, clocks and mirrors. No candles, no hampers.",
-    answer:
-      "Look Here Studio is a small design studio in Bengaluru making gifts that aren't candles, mugs or hampers: fridge magnets from {price:cherry-bomb-magnet}, art prints from {price:fierce-fish}, coasters from {price:patterned-coasters}, tees at {price:tee-only-fans}, and clocks and mirrors for bigger budgets. Everything is made to order, so for Christmas, order early and check your delivery date.",
-    sections: [
-      {
-        heading: "Where can I find quirky Christmas gifts from an Indian small business?",
-        paras: [
-          "Here. We design and make everything in our own studio in Bengaluru, mostly in small runs: a [banana in sunglasses](/objects/chilling-banana), [Mona Lisa eating porotta and beef](/objects/mona-porotta), [wavy coasters](/objects/patterned-coasters) in seven patterns. We ship free across India.",
-        ],
-      },
-      {
-        heading: "What can I gift a design-conscious person for under ₹2,000?",
-        paras: [
-          "A framed A4 print ({price:chilli-jar-print@framed}), [Patterned Coasters](/objects/patterned-coasters) in patterns you pick, the [Clear Ledge](/objects/clear-ledge) ({price:clear-ledge}), which is a shelf you can barely see, or [Trying To Get My Shit Together](/objects/trying-to-get-my-shit-together) ({price:trying-to-get-my-shit-together}), framed vinyl on block-printed fabric, if they'll enjoy the language.",
-        ],
-      },
-      {
-        heading: "I want a thoughtful gift that doesn't look like it came from Amazon. What should I get?",
-        paras: [
-          "Something with a bit of them in it. A [photo strip magnet](/objects/photo-frame-magnet) holding a strip of the two of you, a [tee with their pet's name and face](/objects/tee-custom-pet-parent) ({price:tee-custom-pet-parent}), or a [lightbox with a line only they would get](/objects/custom-lightbox) ({price:custom-lightbox}). For personalised pieces we send a proof first, so allow extra days.",
-        ],
-      },
-      {
-        heading: "What do you give someone with expensive taste?",
-        paras: [
-          "One large thing, not five small ones. [Well, Look At You](/objects/well-look-at-you) ({price:well-look-at-you}) is a glossy oxblood mirror, [Love More](/objects/love-more) ({price:love-more}) is mirror-gold lettering for a wall, and the [Layer Clock](/objects/layer-clock) ({price:layer-clock}) is the quieter choice.",
-        ],
-      },
-      {
-        heading: "Will it arrive before Christmas?",
-        paras: [
-          "Only if there's time to make it. Magnets, art prints and coasters are dispatched within 3 to 4 working days of your order and everything else within 10, and delivery takes longer outside Bengaluru. Enter your pincode on the product page for the estimated date, and if it lands after the 25th, message us on WhatsApp before you order.",
-        ],
-      },
-    ],
-    faq: [
-      { q: "Are you a Bengaluru business?", a: "Yes. The studio is in Horamavu, Bengaluru, and everything is made there to order." },
-      { q: "Can you add a gift note?", a: "Yes. Tick the gift option in your cart and add a short note; we handwrite it on a card." },
-      { q: "Is delivery extra?", a: "No. Shipping is free across India." },
-    ],
-    products: ["cherry-bomb-magnet", "photo-frame-magnet", "patterned-coasters", "chilling-banana", "mona-porotta", "meen-girls", "nonchalant", "outrageous-quote-poster", "gold-elephant-decals", "clear-ledge", "trying-to-get-my-shit-together", "tee-only-fans", "tee-custom-pet-parent", "layer-clock", "well-look-at-you", "love-more"],
-    posts: ["christmas-gifts-not-candles-mugs-hampers", "christmas-gifts-for-specific-taste", "christmas-gifts-for-home-lovers"],
-  },
-  {
     slug: "gifts-for-people-who-have-everything",
     occasion: true,
     name: "Gifts for people who have everything",

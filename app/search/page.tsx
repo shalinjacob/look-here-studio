@@ -32,7 +32,7 @@ export default function SearchPage({ searchParams }: { searchParams: { q?: strin
   const q = (Array.isArray(searchParams.q) ? searchParams.q[0] : searchParams.q)?.slice(0, 80).trim() ?? "";
   const live = products.filter((p) => isPurchasable(p) || isComingSoon(p));
   const direct = q ? searchProducts(live, q) : [];
-  // a matching collection page ("Christmas gifts") also brings in the products it lists
+  // a matching collection page ("Wall clocks") also brings in the products it lists
   const pages = q ? searchCategories(categories, q).slice(0, 3) : [];
   const seen = new Set(direct.map((p) => p.slug));
   const viaPage = (pages[0]?.products ?? []).map((slug) => live.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => !!p && !seen.has(p.slug));

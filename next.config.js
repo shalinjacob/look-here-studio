@@ -42,6 +42,13 @@ const nextConfig = {
       { source: "/objects/tee-more-room", destination: "/small-runs", permanent: true },
       // Secret Santa page off until next season (Dec 2026): temporary, so the address can come back
       { source: "/secret-santa-gifts", destination: "/gift-guide", permanent: false },
+      // Christmas pages and posts removed (Dec 2026)
+      { source: "/christmas-gifts", destination: "/gift-guide", permanent: false },
+      { source: "/journal/secret-santa-gifts-under-1000", destination: "/journal", permanent: false },
+      { source: "/journal/secret-santa-gifts-under-500", destination: "/journal", permanent: false },
+      { source: "/journal/christmas-gifts-not-candles-mugs-hampers", destination: "/journal", permanent: false },
+      { source: "/journal/christmas-gifts-for-specific-taste", destination: "/journal", permanent: false },
+      { source: "/journal/christmas-gifts-for-home-lovers", destination: "/journal", permanent: false },
       // Festival 01 / Diwali range removed (Sep-Oct 2026): send old links somewhere useful
       { source: "/collections/festival-01", destination: "/gift-guide", permanent: true },
       { source: "/collections/festival", destination: "/gift-guide", permanent: true },

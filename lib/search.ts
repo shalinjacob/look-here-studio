@@ -56,7 +56,7 @@ export function searchPosts(all: JournalPost[], query: string): JournalPost[] {
   ]);
 }
 
-/** collection and gift pages ("Christmas gifts", "Wall clocks"): matched on name, title and intro */
+/** collection and gift pages ("Wall clocks"): matched on name, title and intro */
 export function searchCategories(all: Category[], query: string): Category[] {
   return rank(all, query, (c) => [
     [c.name, 10],
